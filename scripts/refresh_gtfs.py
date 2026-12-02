@@ -56,6 +56,40 @@ def fetch_bytes(url, limit):
 def resolve_url(dataset):
     source = dataset["source"]
     resolver = source.get("resolver")
+    if resolver == "ckan_switching_gtfs":
+        today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        catalogues = source.get("catalogues", [])
+        eligible = [item for item in catalogues if item.get("effective_from", "") <= today]
+        if not eligible:
+            raise ValueError("No Swiss timetable catalogue is effective for today's date")
+        selected = max(eligible, key=lambda item: item.get("effective_from", ""))
+        raw, _, _ = fetch_bytes(selected["catalogue_url"], 10 * 1024 * 1024)
+        catalogue = json.loads(raw.decode("utf-8"))
+        if not catalogue.get("success"):
+            raise ValueError(f"Swiss CKAN metadata request failed for {selected.get('name', 'selected timetable')}")
+        resources = catalogue.get("result", {}).get("resources", [])
+        prefix = selected.get("name_prefix", "")
+        candidates = []
+        for item in resources:
+            name = item.get("name") or item.get("url") or ""
+            match = re.search(re.escape(prefix) + r"(\\d{8})\\.zip$", name, re.I)
+            url = item.get("url", "")
+            if not match or not url.startswith("https://data.opentransportdata.swiss/"):
+                continue
+            date = match.group(1)
+            size = item.get("size")
+            if size and int(size) > int(source.get("max_download_bytes", MAX_DEFAULT)):
+                continue
+            candidates.append((date, str(item.get("last_modified") or item.get("created") or ""), url))
+        if not candidates:
+            raise ValueError(f"No Swiss GTFS resource found for {prefix}")
+        candidates.sort(reverse=True)
+        date, updated, url = candidates[0]
+        source["selected_timetable"] = selected.get("name")
+        source["selected_resource_date"] = date
+        source["source_updated"] = updated or date
+        return url, source["source_updated"]
+
     if resolver == "ckan_latest_gtfs":
         raw, _, _ = fetch_bytes(source["catalogue_url"], 10 * 1024 * 1024)
         catalogue = json.loads(raw.decode("utf-8"))
@@ -536,7 +570,10 @@ def publish_dataset(dataset, today):
     if interval_days and last_checked and current_asset_exists:
         checked_at = dt.datetime.fromisoformat(last_checked.replace("Z", "+00:00"))
         elapsed = (dt.datetime.now(dt.timezone.utc) - checked_at).total_seconds()
-        if elapsed < interval_days * 86400:
+        today_for_interval = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        current_end = (current or {}).get("service_end")
+        current_not_expired = not current_end or current_end >= today_for_interval
+        if elapsed < interval_days * 86400 and current_not_expired:
             print(f"{code}: skipped; source was checked {elapsed / 86400:.1f} days ago (interval {interval_days} days)", flush=True)
             return False
 
@@ -604,7 +641,7 @@ def publish_dataset(dataset, today):
     tag = f"gtfs-{code}-{today}-{digest[:8]}"
     licence = dataset.get("licence", {}).get("identifier") or "licence-pending"
     attribution = dataset.get("attribution", "")
-    notes = "\\n".join([
+    notes = "\n".join([
         f"Country: {dataset['country_name']} ({code})",
         f"Source: {source.get('publisher', 'Unknown')}",
         f"Source URL: {final_url}",
