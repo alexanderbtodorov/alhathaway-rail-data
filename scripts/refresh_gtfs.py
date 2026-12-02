@@ -72,7 +72,7 @@ def resolve_url(dataset):
         candidates = []
         for item in resources:
             name = item.get("name") or item.get("url") or ""
-            match = re.search(re.escape(prefix) + r"(\\d{8})\\.zip$", name, re.I)
+            match = re.search(re.escape(prefix) + r"(\d{8})\.zip$", name, re.I)
             url = item.get("url", "")
             if not match or not url.startswith("https://data.opentransportdata.swiss/"):
                 continue
