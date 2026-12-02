@@ -141,6 +141,15 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - The published feed currently contains 18 validated passenger rail routes. It covers VIA Rail intercity services, including cross-border segments; it is not a complete feed for all Canadian commuter rail operators. Bus routes in the source are excluded.
 - Attribution: **Contains information licensed under the Open Government Licence – Canada (version 2.0). Source: VIA Rail Canada.**
 
+### New Zealand — NZ
+
+- Publisher: Auckland Transport.
+- Dataset and download: [Auckland Transport GTFS data](https://at.govt.nz/about-us/at-data/gtfs-data/) · [Current GTFS ZIP](https://gtfs.at.govt.nz/gtfs.zip).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+- The validated 2 December 2026 archive contains 1 passenger rail route, 12 trips, 15 stops and 72 stop-time records, with service from 25 November 2026 through 21 March 2027. The source also contains buses and ferries, which are excluded.
+- **Coverage limitation:** this is Auckland regional rail only. It is not a national New Zealand timetable and does not include Great Journeys intercity services or other regional networks.
+- Attribution: **Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to passenger rail services. Auckland Transport does not endorse this derived service.**
+
 ## Approved sources awaiting automated publication
 
 ### Estonia — EE
@@ -159,6 +168,16 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - Update frequency: approximately every 14 days. The source is multimodal and includes trains, buses, metro, tram and ferries; the Al Hathaway dataset retains passenger rail services only.
 - The latest independently indexed feed version covers 20 November 2026 through 10 February 2027 and contains approximately 1,622 routes across 25 agencies before rail filtering. The Al Hathaway pipeline will verify the live archive and actual rail-only service counts before publication.
 - Planned attribution: **Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0. Modified by filtering the national multimodal feed to passenger railway services.**
+
+### Australia — AU (Victoria only)
+
+- Publisher: Department of Transport and Planning, Victoria (Transport Victoria).
+- Dataset: [Official GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+- The official outer ZIP contains separate operational folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Tram), and bus/coach modes. The Al Hathaway pipeline extracts only `1/google_transit.zip` and `2/google_transit.zip`, merges the regional and metropolitan passenger rail subfeeds, and excludes tram, bus and coach data.
+- The source is updated weekly or as needed and contains a rolling period of approximately 30 days. The file is large (approximately 251 MiB before extraction), so the pipeline checks it weekly.
+- **Coverage limitation:** this is Victoria-only coverage, not a national Australian timetable. Other states and territories are not included.
+- Planned attribution: **Source: Department of Transport and Planning, Victoria – GTFS Schedule – CC BY 4.0. Modified by extracting the regional and metropolitan train subfeeds only. The Department does not endorse this derived service.**
 
 ## Approved sources awaiting a sufficiently long current timetable
 
@@ -187,33 +206,12 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - **France (FR):** SNCF timetable data is available under ODbL 1.0 plus specific National Access Point conditions. Those conditions include republication obligations for certain derived databases. It is not mirrored until a compliant publication path is confirmed. [Dataset](https://transport.data.gouv.fr/datasets/horaires-sncf) · [ODbL conditions](https://doc.transport.data.gouv.fr/le-point-d-acces-national/cadre-juridique/conditions-dutilisation-des-donnees/licence-odbl).
 - **Czechia (CZ):** [CZPTT GTFS](https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip) combines timetable data with station-location sources carrying different terms, including ODbL and CC BY-SA. The combined redistribution obligations and quality have not yet been resolved.
 - **Hungary (HU):** MÁV's GTFS database is free of charge, but access requires a company request and acceptance of the applicable terms. [Request form](https://www.mavcsoport.hu/gtfs-igenybejelento).
-- **Denmark (DK):** Rejseplanen's GTFS is available under CC BY 4.0 after free registration. A stable direct download endpoint and access are still pending. [Dataset](https://datavejviser-indtastning.digst.govcloud.dk/dataset/rejseplanen-gtfs).
 - **Sweden (SE):** Trafiklab's national GTFS is updated regularly, but an API key is required and the access/licence conditions must be confirmed. [GTFS Sweden](https://www.trafiklab.se/sv/api/gtfs-datasets/gtfs-sweden/).
 - **United Kingdom (GB):** Rail timetable data requires free registration and annual licence acceptance, with additional terms. Registration and terms review are pending. [Rail timetables](https://data.europa.eu/data/datasets/rail-timetables).
 - **Montenegro (ME) and Bosnia and Herzegovina (BA):** the available community archive combines several countries and operators. Country-specific extraction and underlying operator redistribution rights are not yet confirmed.
 - **Portugal (PT):** CP publishes a current GTFS feed, but the official publisher's licence is not indicated in the available source records. [CP GTFS](https://publico.cp.pt/gtfs/gtfs.zip).
 - **Slovakia (SK):** the official data.gov.sk catalogue lists CC0 1.0, while a secondary catalogue reports CC BY 1.0; attribution would be retained. However, the candidate [ŽSR GTFS URL](https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip) returned a 221,763-byte response that is not a ZIP/GTFS archive. The feed is disabled until a valid current archive and service period are confirmed.
-- **Estonia (EE) and Italy (IT):** available rail data is fragmented by operator or region; source coverage and licence terms must be assessed separately before combining.
-- **Australia:** additional passenger-rail sources are being assessed for national or clearly labelled regional coverage; no incomplete countrywide coverage is represented as national.
-
-### New Zealand — NZ
-
-- Publisher: Auckland Transport.
-- Dataset and download: [Auckland Transport GTFS data](https://at.govt.nz/about-us/at-data/gtfs-data/) · [Current GTFS ZIP](https://gtfs.at.govt.nz/gtfs.zip).
-- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
-- The validated 2 December 2026 archive contains 1 passenger rail route, 12 trips, 15 stops and 72 stop-time records, with service from 25 November 2026 through 21 March 2027. The source also contains buses and ferries, which are excluded.
-- **Coverage limitation:** this is Auckland regional rail only. It is not a national New Zealand timetable and does not include Great Journeys intercity services or other regional networks.
-- Attribution: **Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to passenger rail services. Auckland Transport does not endorse this derived service.**
-
-### Australia — AU (Victoria only)
-
-- Publisher: Department of Transport and Planning, Victoria (Transport Victoria).
-- Dataset: [Official GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule).
-- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
-- The official outer ZIP contains separate operational folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Tram), and bus/coach modes. The Al Hathaway pipeline extracts only `1/google_transit.zip` and `2/google_transit.zip`, merges the regional and metropolitan passenger rail subfeeds, and excludes tram, bus and coach data.
-- The source is updated weekly or as needed and contains a rolling period of approximately 30 days. The file is large (approximately 251 MiB before extraction), so the pipeline checks it weekly.
-- **Coverage limitation:** this is Victoria-only coverage, not a national Australian timetable. Other states and territories are not included.
-- Planned attribution: **Source: Department of Transport and Planning, Victoria – GTFS Schedule – CC BY 4.0. Modified by extracting the regional and metropolitan train subfeeds only. The Department does not endorse this derived service.**
+- **Italy (IT):** available rail data is fragmented by operator or region; source coverage and licence terms must be assessed separately before combining.
 
 ## Bulgaria — BG
 
