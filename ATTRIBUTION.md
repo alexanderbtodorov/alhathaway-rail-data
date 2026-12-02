@@ -175,7 +175,16 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - **Portugal (PT):** CP publishes a current GTFS feed, but the official publisher's licence is not indicated in the available source records. [CP GTFS](https://publico.cp.pt/gtfs/gtfs.zip).
 - **Slovakia (SK):** the official data.gov.sk catalogue lists CC0 1.0, while a secondary catalogue reports CC BY 1.0; attribution would be retained. However, the candidate [ŽSR GTFS URL](https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip) returned a 221,763-byte response that is not a ZIP/GTFS archive. The feed is disabled until a valid current archive and service period are confirmed.
 - **Estonia (EE) and Italy (IT):** available rail data is fragmented by operator or region; source coverage and licence terms must be assessed separately before combining.
-- **Australia and New Zealand:** additional passenger-rail sources are being assessed for national or clearly labelled regional coverage; no incomplete countrywide coverage is represented as national.
+- **Australia:** additional passenger-rail sources are being assessed for national or clearly labelled regional coverage; no incomplete countrywide coverage is represented as national.
+
+### New Zealand — NZ
+
+- Publisher: Auckland Transport.
+- Dataset and download: [Auckland Transport GTFS data](https://at.govt.nz/about-us/at-data/gtfs-data/) · [Current GTFS ZIP](https://gtfs.at.govt.nz/gtfs.zip).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+- The validated 2 December 2026 archive contains 1 passenger rail route, 12 trips, 15 stops and 72 stop-time records, with service from 25 November 2026 through 21 March 2027. The source also contains buses and ferries, which are excluded.
+- **Coverage limitation:** this is Auckland regional rail only. It is not a national New Zealand timetable and does not include Great Journeys intercity services or other regional networks.
+- Attribution: **Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to passenger rail services. Auckland Transport does not endorse this derived service.**
 
 ## Bulgaria — BG
 
