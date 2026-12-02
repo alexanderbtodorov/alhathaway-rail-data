@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T12:56:01.467218+00:00",
+  "generated_at": "2026-12-02",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -135,31 +135,31 @@
       "country_name": "Netherlands",
       "status": "source_verified_not_published",
       "enabled_for_mirroring": true,
-      "transport_scope": "NS passenger railway timetable only; not a full all-operator national feed.",
+      "transport_scope": "National multimodal OVapi/NDOV GTFS source, transformed to rail-only before publication. Includes multiple Dutch passenger rail operators.",
       "source": {
-        "publisher": "NS timetable via NDOV-loket / openOV",
-        "page_url": "https://data.ndovloket.nl/ns/",
-        "download_url": "https://data.ndovloket.nl/ns/ns-latest.zip",
+        "publisher": "OVapi / NDOV-loket",
+        "page_url": "https://gtfs.ovapi.nl/nl/",
+        "download_url": "https://gtfs.ovapi.nl/nl/gtfs-nl.zip",
         "format": "GTFS static ZIP",
+        "source_updated": "2026-12-01",
+        "source_file_size_mb": 278,
         "update_frequency": "daily",
         "timezone": "Europe/Amsterdam",
-        "max_download_bytes": 50000000
+        "max_download_bytes": 450000000,
+        "transform": "rail_only",
+        "note": "The source is multimodal. The automated pipeline filters routes, trips, stop times, stops, service calendars and related data to rail only before release."
       },
       "licence": {
         "name": "Creative Commons Zero 1.0 Universal",
         "identifier": "CC0-1.0",
         "url": "https://data.ndovloket.nl/LICENTIE-CC0.TXT"
       },
-      "attribution": "Data source: NS / NDOV-loket (CC0 1.0).",
+      "attribution": "Data source: OVapi / NDOV-loket (CC0 1.0).",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": {
-        "at": "2026-12-02T12:55:54.441959+00:00",
-        "result": "failed",
-        "error": "Missing required GTFS file(s): agency.txt, stops.txt, routes.txt, trips.txt, stop_times.txt"
-      }
+      "last_attempt": null
     },
     {
       "country_code": "FI",
