@@ -493,24 +493,27 @@
     {
       "country_code": "HR",
       "country_name": "Croatia",
-      "status": "pending_licence_confirmation",
-      "enabled_for_mirroring": false,
-      "transport_scope": "HŽPP passenger railway timetable.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "HŽ Putnički prijevoz passenger rail timetable; only railway routes retained from the published GTFS feed.",
       "source": {
-        "publisher": "HŽ Putnički prijevoz",
-        "page_url": "https://www.hzpp.hr/vozni-red",
+        "publisher": "HŽ Putnički prijevoz d.o.o.",
+        "page_url": "https://www.hzpp.hr/en/timetable",
         "download_url": "https://www.hzpp.hr/GTFS_files.zip",
         "format": "GTFS static ZIP",
+        "update_frequency": "daily at 01:00",
         "timezone": "Europe/Zagreb",
         "max_download_bytes": 50000000,
-        "note": "Public availability is not treated as redistribution permission; obtain explicit licence confirmation first."
+        "check_interval_days": 1,
+        "transform": "rail_only",
+        "note": "Official HŽPP timetable page links a GTFS download. The Croatian Open Data Portal states that catalogued datasets default to a Creative Commons Attribution licence unless another licence is specified; reuse is permitted commercially and non-commercially with source attribution. The CKAN record lists public access and daily refresh."
       },
       "licence": {
-        "name": "Pending confirmation",
-        "identifier": null,
-        "url": null
+        "name": "Creative Commons Attribution (CC BY), default data.gov.hr reuse licence",
+        "identifier": "CC-BY",
+        "url": "https://www.data.gov.hr/en/cesto-postavljana-pitanja"
       },
-      "attribution": "Attribution pending licence confirmation.",
+      "attribution": "Source: HŽ Putnički prijevoz d.o.o., via the Croatian Open Data Portal; CC BY. Adapted by filtering to railway routes. HŽPP does not endorse this derived service.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
