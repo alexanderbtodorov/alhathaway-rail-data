@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: refresh-international-gtfs-v3
+  group: refresh-international-gtfs-v2
   cancel-in-progress: true
 
 jobs:
