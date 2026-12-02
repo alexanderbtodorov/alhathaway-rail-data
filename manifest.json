@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T18:15:51.045115+00:00",
+  "generated_at": "2026-12-02T18:19:50.284902+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -502,7 +502,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T18:15:17.284836+00:00",
+        "at": "2026-12-02T18:19:23.784178+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -537,7 +537,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T18:15:26.494008+00:00",
+        "at": "2026-12-02T18:19:37.572867+00:00",
         "result": "failed",
         "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
       }
@@ -1674,7 +1674,7 @@
         "min_service_days": 14,
         "transform": "rail_only",
         "note": "Official Auckland Transport multimodal GTFS. The current feed listing is valid from 12 November 2026 through 7 February 2027 and includes buses, ferries and rail; only passenger rail route types are retained. This represents Auckland regional rail only, not the full New Zealand passenger railway network.",
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-02T18:19:50.284885+00:00",
         "last_modified": "Wed, 02 Dec 2026 09:45:03 GMT"
       },
       "licence": {
@@ -1684,37 +1684,6 @@
       },
       "attribution": "Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to Auckland regional passenger rail services. Auckland Transport does not endorse this derived service.",
       "previous_release_asset": {
-        "tag": "gtfs-NZ-20261202-2d8f0709",
-        "name": "gtfs-NZ-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NZ-20261202-2d8f0709/gtfs-NZ-20261202.zip",
-        "sha256": "2d8f07094e27ce211e6519f84205e3cf62dc6b11dd153f577766f1d8f27d0099",
-        "size_bytes": 3921,
-        "retrieved_at": "2026-12-02T18:11:34.377756+00:00",
-        "source_url": "https://gtfs.at.govt.nz/gtfs.zip",
-        "source_last_modified": "Wed, 02 Dec 2026 09:45:03 GMT",
-        "source_updated": null,
-        "zip_entries": 10,
-        "route_count": 1,
-        "rail_route_count": 1,
-        "service_start": "2026-11-25",
-        "service_end": "2027-03-21",
-        "merge": null,
-        "rail_filter": {
-          "rail_route_count": 1,
-          "trip_count": 12,
-          "stop_count": 15,
-          "stop_time_count": 72
-        },
-        "transform_stats": {
-          "rail_filter": {
-            "rail_route_count": 1,
-            "trip_count": 12,
-            "stop_count": 15,
-            "stop_time_count": 72
-          }
-        }
-      },
-      "release_asset": {
         "tag": "gtfs-NZ-20261202-b4af298b",
         "name": "gtfs-NZ-20261202.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NZ-20261202-b4af298b/gtfs-NZ-20261202.zip",
@@ -1745,12 +1714,43 @@
           }
         }
       },
-      "sha256": "b4af298b1b230120b2da624d95034d327302b8bcf1cf156d658b745e4e8e5b23",
-      "validated_at": "2026-12-02T18:15:51.045090+00:00",
+      "release_asset": {
+        "tag": "gtfs-NZ-20261202-f6fb3e23",
+        "name": "gtfs-NZ-20261202.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NZ-20261202-f6fb3e23/gtfs-NZ-20261202.zip",
+        "sha256": "f6fb3e2342c69c6c5519f960a474d55221bad436ec18d133003822e8e7c55b24",
+        "size_bytes": 3921,
+        "retrieved_at": "2026-12-02T18:19:50.284856+00:00",
+        "source_url": "https://gtfs.at.govt.nz/gtfs.zip",
+        "source_last_modified": "Wed, 02 Dec 2026 09:45:03 GMT",
+        "source_updated": null,
+        "zip_entries": 10,
+        "route_count": 1,
+        "rail_route_count": 1,
+        "service_start": "2026-11-25",
+        "service_end": "2027-03-21",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 1,
+          "trip_count": 12,
+          "stop_count": 15,
+          "stop_time_count": 72
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 1,
+            "trip_count": 12,
+            "stop_count": 15,
+            "stop_time_count": 72
+          }
+        }
+      },
+      "sha256": "f6fb3e2342c69c6c5519f960a474d55221bad436ec18d133003822e8e7c55b24",
+      "validated_at": "2026-12-02T18:19:50.284880+00:00",
       "last_attempt": {
-        "at": "2026-12-02T18:15:51.045093+00:00",
+        "at": "2026-12-02T18:19:50.284883+00:00",
         "result": "published",
-        "sha256": "b4af298b1b230120b2da624d95034d327302b8bcf1cf156d658b745e4e8e5b23"
+        "sha256": "f6fb3e2342c69c6c5519f960a474d55221bad436ec18d133003822e8e7c55b24"
       }
     }
   ],
