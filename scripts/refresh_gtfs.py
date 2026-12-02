@@ -571,9 +571,21 @@ def publish_dataset(dataset, today):
     if len(payload) < 1000 or payload[:2] != b"PK":
         raise ValueError("Source did not return a ZIP archive")
     stats = validate_gtfs(payload)
-    today_iso = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    today_date = dt.datetime.now(dt.timezone.utc).date()
+    today_iso = today_date.isoformat()
     if stats.get("service_end") and stats["service_end"] < today_iso:
         raise ValueError(f"GTFS service period already ended on {stats['service_end']}")
+    min_service_days = int(source.get("min_service_days", 0))
+    if min_service_days:
+        service_end = stats.get("service_end")
+        if not service_end:
+            raise ValueError(f"GTFS service_end is missing; at least {min_service_days} days of validity are required")
+        days_remaining = (dt.date.fromisoformat(service_end) - today_date).days
+        if days_remaining < min_service_days:
+            raise ValueError(
+                f"GTFS has only {days_remaining} days of service remaining; "
+                f"at least {min_service_days} days are required before publication"
+            )
     digest = hashlib.sha256(payload).hexdigest()
 
     if current and current.get("sha256") == digest and current_asset_exists:
