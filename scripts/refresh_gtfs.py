@@ -624,13 +624,25 @@ def publish_dataset(dataset, today):
     limit = int(source.get("max_download_bytes", MAX_DEFAULT))
     transform_stats = {}
     download_urls = source.get("download_urls") or []
+    nested_members = source.get("nested_gtfs_members") or []
     if download_urls:
         source_payloads, resolved_urls, modified_headers = [], [], []
-        for source_url in download_urls:
+        nested_source_index = int(source.get("nested_gtfs_source_index", 0))
+        if nested_members and not (0 <= nested_source_index < len(download_urls)):
+            raise ValueError("nested_gtfs_source_index is outside the configured download_urls list")
+        for source_index, source_url in enumerate(download_urls):
             print(f"{code}: downloading {source_url}", flush=True)
             source_payload, resolved_url, modified = fetch_bytes(source_url, limit)
-            source_payloads.append(source_payload)
-            resolved_urls.append(resolved_url)
+            if nested_members and source_index == nested_source_index:
+                nested_payloads = extract_nested_gtfs(source_payload, nested_members)
+                source_payloads.extend(nested_payloads)
+                resolved_urls.append(
+                    resolved_url + " [members: " + ", ".join(nested_members) + "]"
+                )
+                print(f"{code}: extracted {len(nested_payloads)} nested GTFS source(s)", flush=True)
+            else:
+                source_payloads.append(source_payload)
+                resolved_urls.append(resolved_url)
             modified_headers.append(modified or "not supplied")
         if len(source_payloads) > 1:
             payload, merge_stats = merge_gtfs_feeds(source_payloads)
@@ -640,16 +652,13 @@ def publish_dataset(dataset, today):
         final_url = "; ".join(resolved_urls)
         last_modified = "; ".join(modified_headers)
         source_update = None
-        print(f"{code}: downloaded {len(source_payloads)} source feed(s); merged size {len(payload)} bytes", flush=True)
+        print(f"{code}: downloaded and assembled {len(source_payloads)} GTFS source(s); merged size {len(payload)} bytes", flush=True)
     else:
         url, source_update = resolve_url(dataset)
         print(f"{code}: downloading {url}", flush=True)
         payload, final_url, last_modified = fetch_bytes(url, limit)
         print(f"{code}: downloaded {len(payload)} bytes; validating", flush=True)
-    nested_members = source.get("nested_gtfs_members") or []
-    if nested_members:
-        if download_urls:
-            raise ValueError("nested_gtfs_members cannot be combined with download_urls")
+    if nested_members and not download_urls:
         nested_payloads = extract_nested_gtfs(payload, nested_members)
         if len(nested_payloads) > 1:
             payload, merge_stats = merge_gtfs_feeds(nested_payloads)
