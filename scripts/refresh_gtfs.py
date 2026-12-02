@@ -66,7 +66,7 @@ def resolve_url(dataset):
         candidates = []
         for item in resources:
             name = item.get("name") or item.get("url") or ""
-            match = re.search(re.escape(prefix) + r"(\\d{8})\\.zip$", name, re.I)
+            match = re.search(re.escape(prefix) + r"(\d{8})\.zip$", name, re.I)
             url = item.get("url", "")
             if not match or not url.startswith("https://data.opentransportdata.swiss/"):
                 continue
@@ -94,7 +94,7 @@ def resolve_url(dataset):
     for item in catalogue.get("resources", []):
         url = item.get("url", "")
         title = item.get("title", "") or urllib.parse.urlparse(url).path.rsplit("/", 1)[-1]
-        match = re.search(r"gtfs-(\\d{8})-(\\d{8})\\.zip$", title, re.I)
+        match = re.search(r"gtfs-(\d{8})-(\d{8})\.zip$", title, re.I)
         if not match or not url.startswith("https://download.data.public.lu/"):
             continue
         start, end = match.groups()
