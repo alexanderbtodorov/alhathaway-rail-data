@@ -14,12 +14,25 @@
     "manifest_url": "https://raw.githubusercontent.com/alexanderbtodorov/alhathaway-rail-data/main/manifest.json"
   },
   "country_order": [
+    "RS",
+    "RO",
+    "GR",
+    "MK",
+    "TR",
+    "ME",
+    "BA",
+    "HR",
+    "SI",
+    "HU",
+    "AT",
     "LU",
     "BE",
     "NL",
     "FI",
-    "GR",
-    "MK",
+    "CZ",
+    "SK",
+    "DE",
+    "PL",
     "FR"
   ],
   "excluded_countries": {
@@ -49,7 +62,8 @@
         "service_start": "2026-11-25",
         "service_end": "2026-12-31",
         "last_checked_at": "2026-12-02T12:55:44.976717+00:00",
-        "last_modified": "Thu, 26 Nov 2026 05:49:22 GMT"
+        "last_modified": "Thu, 26 Nov 2026 05:49:22 GMT",
+        "transform": "rail_only"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -207,7 +221,8 @@
         "timezone": "Europe/Athens",
         "max_download_bytes": 50000000,
         "last_checked_at": "2026-12-02T12:55:59.108879+00:00",
-        "last_modified": "Wed, 02 Dec 2026 01:01:17 GMT"
+        "last_modified": "Wed, 02 Dec 2026 01:01:17 GMT",
+        "transform": "rail_only"
       },
       "licence": {
         "name": "Open Database License 1.0",
@@ -395,6 +410,269 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": null
+    },
+    {
+      "country_code": "SI",
+      "country_name": "Slovenia",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "National multimodal GTFS published by DUJPP; automated rail-only extraction before release.",
+      "source": {
+        "publisher": "DUJPP – Družba za upravljanje javnega potniškega prometa",
+        "page_url": "https://nap.si/en/datasets_details?id=8db7cc40-3770-d834-5e15-81a0a7763f58",
+        "download_url": "https://dujpp.si/gtfs/dujpp-ijpp.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "up to yearly",
+        "timezone": "Europe/Ljubljana",
+        "max_download_bytes": 150000000,
+        "transform": "rail_only",
+        "note": "Official national GTFS includes scheduled rail and bus. Only rail routes, trips, stops and stop times are mirrored."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+        "identifier": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "attribution": "Source: DUJPP – National Timetables (GTFS), Slovenia – CC BY-SA 4.0.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "AT",
+      "country_name": "Austria",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "ÖBB timetable feed; includes ÖBB passenger services and selected additional operators, not every Austrian rail operator.",
+      "source": {
+        "publisher": "ÖBB-Personenverkehr AG",
+        "page_url": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
+        "download_url": "https://static.web.oebb.at/open-data/soll-fahrplan-gtfs/GTFS_Fahrplan_2026.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "annually",
+        "timezone": "Europe/Vienna",
+        "max_download_bytes": 200000000,
+        "transform": "rail_only",
+        "service_end": "2026-12-12",
+        "note": "Current official 2026 dataset covers 14 Dec 2025–12 Dec 2026. The new timetable period must be picked up when published; expired feeds are rejected."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: ÖBB-Personenverkehr AG – GTFS Fahrplan – CC BY 4.0.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "RS",
+      "country_name": "Serbia",
+      "status": "pending_source_terms_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "Srbija Voz passenger railway timetable; community-generated GTFS from the operator's public timetable source.",
+      "source": {
+        "publisher": "Srbija Voz via vekejsn GTFS generators",
+        "page_url": "https://vozovi.rs/en/o-nama",
+        "generator_url": "https://gitlab.com/vekejsn/gtfs-generators",
+        "source_api_url": "https://w3.srbvoz.rs/",
+        "download_url": "https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/srbijavoz-gtfs/latest/srbijavoz_gtfs.zip",
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Belgrade",
+        "max_download_bytes": 30000000,
+        "note": "The public generator README identifies w3.srbvoz.rs as the source, but no explicit redistribution licence for the underlying timetable data has been confirmed. Do not mirror until terms are confirmed."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution and redistribution permission pending confirmation from Srbija Voz / data owner.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "HU",
+      "country_name": "Hungary",
+      "status": "pending_access_request",
+      "enabled_for_mirroring": false,
+      "transport_scope": "MÁV passenger railway GTFS; official data is free of charge but access requires a company request.",
+      "source": {
+        "publisher": "MÁV-csoport",
+        "page_url": "https://www.mavcsoport.hu/gtfs-igenybejelento",
+        "download_url": null,
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Budapest",
+        "access_mode": "company_request_form",
+        "free_of_charge": true,
+        "note": "MÁV says its regularly updated GTFS timetable database is free, but its request form requires company name, address, contact person, phone and email. No automatic scraping or mirroring before access and terms are approved."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution and reuse conditions pending the MÁV data-access response.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "ME",
+      "country_name": "Montenegro",
+      "status": "pending_source_terms_and_country_split",
+      "enabled_for_mirroring": false,
+      "transport_scope": "Cross-border ŽPCG services appear in a merged community feed; no standalone, licensed country feed confirmed yet.",
+      "source": {
+        "publisher": "ŽPCG / community merged railway feed",
+        "page_url": "https://mobilitydatabase.org/feeds/gtfs/mdb-2927",
+        "download_url": "https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/srbijavoz-merged-gtfs/latest/srbijavoz_merged.zip",
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Podgorica",
+        "max_download_bytes": 30000000,
+        "note": "Merged feed also covers Serbia, Hungary and Bosnia and Herzegovina. Country partitioning and underlying data redistribution rights must be confirmed before mirroring."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution and redistribution permission pending confirmation from ŽPCG / data owner.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "BA",
+      "country_name": "Bosnia and Herzegovina",
+      "status": "pending_source_terms_and_country_split",
+      "enabled_for_mirroring": false,
+      "transport_scope": "No standalone national railway feed confirmed; a community merged feed lists cross-border coverage in Bosnia and Herzegovina.",
+      "source": {
+        "publisher": "Bosnia and Herzegovina rail operators / community merged feed",
+        "page_url": "https://mobilitydatabase.org/feeds/gtfs/mdb-2927",
+        "download_url": "https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/srbijavoz-merged-gtfs/latest/srbijavoz_merged.zip",
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Sarajevo",
+        "max_download_bytes": 30000000,
+        "note": "Merged feed also covers Serbia, Montenegro and Hungary. Country partitioning and underlying data redistribution rights must be confirmed before mirroring."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution and redistribution permission pending confirmation from the underlying rail operators.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "status": "pending_source_terms_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "National rail GTFS generated by JrUtil from CIS JŘ timetable data; producer warns that source quality may be imperfect.",
+      "source": {
+        "publisher": "JrUtil / Czech national railway timetables (CZPTT)",
+        "page_url": "https://data.jr.ggu.cz/",
+        "download_url": "https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip",
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Prague",
+        "max_download_bytes": 200000000,
+        "note": "Transitland metadata reports CC0-1.0, but the producer page does not clearly state the underlying timetable-data licence. Confirm with the producer before redistribution; validate service accuracy."
+      },
+      "licence": {
+        "name": "Pending primary-source confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution and redistribution permission pending primary-source licence confirmation.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    }
+  ],
+  "priority_tiers": [
+    {
+      "name": "Balkans and Bulgaria's neighbours",
+      "countries": [
+        "RS",
+        "RO",
+        "GR",
+        "MK",
+        "TR",
+        "ME",
+        "BA",
+        "HR",
+        "SI",
+        "HU"
+      ]
+    },
+    {
+      "name": "Central Europe",
+      "countries": [
+        "AT",
+        "CZ",
+        "SK",
+        "DE",
+        "PL",
+        "CH",
+        "NL",
+        "BE",
+        "LU"
+      ]
+    },
+    {
+      "name": "Rest of Europe",
+      "countries": [
+        "FR",
+        "IT",
+        "ES",
+        "PT",
+        "GB",
+        "IE",
+        "DK",
+        "SE",
+        "NO",
+        "FI",
+        "EE",
+        "LV",
+        "LT",
+        "IS",
+        "UA",
+        "MD",
+        "AL",
+        "XK",
+        "CY",
+        "MT"
+      ]
+    },
+    {
+      "name": "Other continents",
+      "regions": [
+        "North America",
+        "South America",
+        "Asia",
+        "Africa",
+        "Oceania"
+      ]
     }
   ]
 }
