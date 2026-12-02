@@ -21,8 +21,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "manifest.json"
 DIST = ROOT / "dist"
 USER_AGENT = "AlHathaway-Rail-Data/1.0 (+https://alhathaway.net/trains/)"
-# Include standard/extended rail plus urban-rail/S-Bahn route classes; exclude metro/underground and tram.
-RAIL_TYPES = {2, *range(100, 118), 400, 403, 404}
+# Standard and extended passenger-rail route classes. Metro/subway, monorail,
+# aerial lift, funicular, tram and bus are excluded unless a source explicitly
+# supplies an additional rail-only route type in its own manifest entry.
+RAIL_TYPES = {2, *range(100, 118)}
 REQUIRED = ("agency.txt", "stops.txt", "routes.txt", "trips.txt", "stop_times.txt")
 MAX_DEFAULT = 100 * 1024 * 1024
 
@@ -749,17 +751,104 @@ def prune_releases(manifest):
                 run_gh(["release", "delete", tag, "--yes"])
 
 
+def source_configuration(source):
+    runtime_fields = {
+        "last_checked_at", "last_modified", "source_updated",
+        "selected_timetable", "selected_resource_date",
+    }
+    return {key: value for key, value in (source or {}).items() if key not in runtime_fields}
+
+
+def merge_runtime_manifest(latest_manifest, run_manifest):
+    """
+    Preserve manual source/licence/catalogue edits made while a refresh was running,
+    while merging only the run's validation and release results into unchanged sources.
+    """
+    runtime_dataset_fields = (
+        "status", "release_asset", "previous_release_asset",
+        "sha256", "validated_at", "last_attempt",
+    )
+    runtime_source_fields = (
+        "last_checked_at", "last_modified", "source_updated",
+        "selected_timetable", "selected_resource_date",
+    )
+    run_by_code = {
+        item.get("country_code"): item
+        for item in run_manifest.get("datasets", [])
+        if item.get("country_code")
+    }
+    for latest in latest_manifest.get("datasets", []):
+        code = latest.get("country_code")
+        result = run_by_code.get(code)
+        if not result or not latest.get("enabled_for_mirroring"):
+            continue
+        same_source = source_configuration(latest.get("source")) == source_configuration(result.get("source"))
+        same_licence = latest.get("licence") == result.get("licence")
+        same_attribution = latest.get("attribution") == result.get("attribution")
+        same_scope = latest.get("transport_scope") == result.get("transport_scope")
+        if not (same_source and same_licence and same_attribution and same_scope):
+            print(f"{code}: preserved newer manual source/licence configuration during manifest merge", flush=True)
+            continue
+        for field in runtime_dataset_fields:
+            if field in result:
+                latest[field] = result[field]
+            else:
+                latest.pop(field, None)
+        target_source = latest.setdefault("source", {})
+        result_source = result.get("source") or {}
+        for field in runtime_source_fields:
+            if field in result_source:
+                target_source[field] = result_source[field]
+            else:
+                target_source.pop(field, None)
+    latest_manifest["generated_at"] = run_manifest.get("generated_at") or dt.datetime.now(dt.timezone.utc).isoformat()
+    return latest_manifest
+
+
+def sync_manifest_to_main(run_manifest):
+    subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=ROOT, check=True)
+    subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], cwd=ROOT, check=True)
+
+    for attempt in range(1, 4):
+        subprocess.run(["git", "fetch", "origin", "main"], cwd=ROOT, check=True)
+        # Discard only this runner's local manifest commit, if any. The validated
+        # run results remain in memory and are merged into the newest remote manifest.
+        subprocess.run(["git", "reset", "--hard", "origin/main"], cwd=ROOT, check=True)
+        latest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        merged = merge_runtime_manifest(latest, run_manifest)
+        prune_releases(merged)
+        MANIFEST_PATH.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        subprocess.run(["git", "add", "manifest.json"], cwd=ROOT, check=True)
+        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
+        if diff.returncode == 0:
+            print("Manifest is already current; no commit is needed.", flush=True)
+            return
+        subprocess.run(["git", "commit", "-m", "Update verified GTFS release manifest"], cwd=ROOT, check=True)
+        pushed = subprocess.run(
+            ["git", "push", "origin", "HEAD:main"],
+            cwd=ROOT, text=True, capture_output=True,
+        )
+        if pushed.returncode == 0:
+            print("Updated the main manifest successfully.", flush=True)
+            return
+        print(
+            f"Manifest push attempt {attempt} raced with another update; retrying against latest main. "
+            f"{(pushed.stderr or pushed.stdout)[-500:]}",
+            file=sys.stderr, flush=True,
+        )
+    raise RuntimeError("Could not update manifest after three concurrent-update retries")
+
+
 def main():
     if not os.environ.get("GH_TOKEN"):
         raise SystemExit("GH_TOKEN is required")
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
-    changed = False
     for dataset in manifest.get("datasets", []):
         if not dataset.get("enabled_for_mirroring"):
             continue
         try:
-            changed = publish_dataset(dataset, today) or changed
+            publish_dataset(dataset, today)
         except Exception as exc:
             dataset["last_attempt"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "failed", "error": str(exc)[:1000]}
             asset = dataset.get("release_asset") or {}
@@ -770,17 +859,8 @@ def main():
                 dataset["status"] = "source_verified_not_published"
             print(f"{dataset.get('country_code')}: FAILED - {exc}", file=sys.stderr)
     manifest["generated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
-    MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     run_gh(["release", "list", "--limit", "1"])
-    prune_releases(manifest)
-    subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=ROOT, check=True)
-    subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], cwd=ROOT, check=True)
-    subprocess.run(["git", "add", "manifest.json"], cwd=ROOT, check=True)
-    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
-    if diff.returncode != 0:
-        subprocess.run(["git", "commit", "-m", "Update verified GTFS release manifest"], cwd=ROOT, check=True)
-        subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=ROOT, check=True)
-        subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=ROOT, check=True)
+    sync_manifest_to_main(manifest)
     print("GTFS refresh completed. Existing published datasets remain available when an upstream source fails.")
 
 
