@@ -55,7 +55,34 @@ def fetch_bytes(url, limit):
 
 def resolve_url(dataset):
     source = dataset["source"]
-    if source.get("resolver") != "data_public_lu_latest":
+    resolver = source.get("resolver")
+    if resolver == "ckan_latest_gtfs":
+        raw, _, _ = fetch_bytes(source["catalogue_url"], 10 * 1024 * 1024)
+        catalogue = json.loads(raw.decode("utf-8"))
+        if not catalogue.get("success"):
+            raise ValueError("CKAN package metadata request failed")
+        resources = catalogue.get("result", {}).get("resources", [])
+        prefix = source.get("name_prefix", "")
+        candidates = []
+        for item in resources:
+            name = item.get("name") or item.get("url") or ""
+            match = re.search(re.escape(prefix) + r"(\\d{8})\\.zip$", name, re.I)
+            url = item.get("url", "")
+            if not match or not url.startswith("https://data.opentransportdata.swiss/"):
+                continue
+            date = match.group(1)
+            size = item.get("size")
+            if size and int(size) > int(source.get("max_download_bytes", MAX_DEFAULT)):
+                continue
+            candidates.append((date, str(item.get("last_modified") or item.get("created") or ""), url))
+        if not candidates:
+            raise ValueError("No current Swiss GTFS resource found in CKAN metadata")
+        candidates.sort(reverse=True)
+        date, updated, url = candidates[0]
+        source["source_updated"] = updated or date
+        return url, source["source_updated"]
+
+    if resolver != "data_public_lu_latest":
         url = source.get("download_url")
         if not url:
             raise ValueError("No download URL configured")
@@ -67,7 +94,7 @@ def resolve_url(dataset):
     for item in catalogue.get("resources", []):
         url = item.get("url", "")
         title = item.get("title", "") or urllib.parse.urlparse(url).path.rsplit("/", 1)[-1]
-        match = re.search(r"gtfs-(\d{8})-(\d{8})\.zip$", title, re.I)
+        match = re.search(r"gtfs-(\\d{8})-(\\d{8})\\.zip$", title, re.I)
         if not match or not url.startswith("https://download.data.public.lu/"):
             continue
         start, end = match.groups()
