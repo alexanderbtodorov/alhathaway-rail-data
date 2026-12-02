@@ -1778,24 +1778,33 @@
     {
       "country_code": "PT",
       "country_name": "Portugal",
-      "status": "pending_licence_confirmation",
-      "enabled_for_mirroring": false,
-      "transport_scope": "Comboios de Portugal (CP) passenger railway GTFS; Fertagus is a separate, smaller open-data feed.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Partial Portugal passenger rail coverage: Fertagus suburban trains on the Lisbon–Setúbal corridor only. Comboios de Portugal (CP) national services are not included because the publisher's GTFS reuse licence has not been confirmed.",
       "source": {
-        "publisher": "Comboios de Portugal (CP)",
-        "page_url": "https://www.cp.pt/",
-        "feed_catalogue": "https://www.transit.land/data/feeds/f-eyc-cp",
-        "download_url": "https://publico.cp.pt/gtfs/gtfs.zip",
+        "publisher": "Fertagus, via Portugal's National Access Point (NAP Portugal)",
+        "page_url": "https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/185",
+        "download_url": "https://www.fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip",
         "format": "GTFS static ZIP",
+        "update_frequency": "at timetable changes; automated checks weekly",
         "timezone": "Europe/Lisbon",
-        "note": "Current CP GTFS is available and covers passenger rail, but the official publisher's licence is not indicated. Do not mirror until terms are confirmed. Fertagus has a separate CC BY 4.0 feed but does not represent the national network."
+        "max_download_bytes": 50000000,
+        "check_interval_days": 7,
+        "min_service_days": 30,
+        "transform": "rail_only",
+        "note": "Official Fertagus GTFS for commuter rail on the Lisbon–Setúbal corridor. The feed is published by Fertagus and listed in Portugal's National Access Point (NAP) as 'Fertagus GTFS'. NAP publisher terms are confirmed as CC BY 4.0. The current independently indexed feed covers 14 September 2026 through 14 March 2027 with 3 rail routes, 260 trips and 14 stops. This is partial Portugal coverage only; CP national rail timetables are excluded until their reuse licence is confirmed."
       },
       "licence": {
-        "name": "Pending confirmation",
-        "identifier": null,
-        "url": null
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "attribution": "Attribution and redistribution permission pending confirmation from CP."
+      "attribution": "Source: Fertagus – Fertagus GTFS timetable and stops – CC BY 4.0, listed in Portugal's National Access Point. Modified by filtering to passenger rail services only. Fertagus does not endorse this derived service.",
+      "last_attempt": null,
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null
     },
     {
       "country_code": "LT",
@@ -2279,11 +2288,11 @@
         "rail_filter": {
           "rail_route_count": 113,
           "route_type_counts": {
+            "0": 4,
             "2": 113,
-            "400": 34,
             "3": 2604,
             "4": 11,
-            "0": 4,
+            "400": 34,
             "701": 155,
             "712": 163
           },
@@ -2335,11 +2344,11 @@
           "rail_filter": {
             "rail_route_count": 113,
             "route_type_counts": {
+              "0": 4,
               "2": 113,
-              "400": 34,
               "3": 2604,
               "4": 11,
-              "0": 4,
+              "400": 34,
               "701": 155,
               "712": 163
             },
