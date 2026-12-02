@@ -32,7 +32,7 @@ def fetch_bytes(url, limit):
         "Accept": "application/zip, application/octet-stream, application/json, */*",
         "Accept-Encoding": "gzip, deflate",
     })
-    with urllib.request.urlopen(request, timeout=180) as response:
+    with urllib.request.urlopen(request, timeout=600) as response:
         chunks, total = [], 0
         while True:
             chunk = response.read(1024 * 1024)
