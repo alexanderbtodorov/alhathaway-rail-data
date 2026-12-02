@@ -56,6 +56,22 @@ def fetch_bytes(url, limit):
         return payload, response.geturl(), response.headers.get("Last-Modified")
 
 
+def localized_text(value):
+    """Return a usable string from CKAN multilingual metadata fields."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        for language in ("en", "de", "fr", "it"):
+            candidate = value.get(language)
+            if isinstance(candidate, str) and candidate.strip():
+                return candidate
+        for candidate in value.values():
+            if isinstance(candidate, str) and candidate.strip():
+                return candidate
+        return ""
+    return "" if value is None else str(value)
+
+
 def resolve_url(dataset):
     source = dataset["source"]
     resolver = source.get("resolver")
@@ -107,7 +123,7 @@ def resolve_url(dataset):
         prefix = selected.get("name_prefix", "")
         candidates = []
         for item in resources:
-            name = item.get("name") or item.get("url") or ""
+            name = localized_text(item.get("name")) or localized_text(item.get("url"))
             match = re.search(re.escape(prefix) + r"(\d{8})\.zip$", name, re.I)
             url = item.get("url", "")
             if not match or not url.startswith("https://data.opentransportdata.swiss/"):
@@ -135,7 +151,7 @@ def resolve_url(dataset):
         prefix = source.get("name_prefix", "")
         candidates = []
         for item in resources:
-            name = item.get("name") or item.get("url") or ""
+            name = localized_text(item.get("name")) or localized_text(item.get("url"))
             match = re.search(re.escape(prefix) + r"(\d{8})\.zip$", name, re.I)
             url = item.get("url", "")
             if not match or not url.startswith("https://data.opentransportdata.swiss/"):
