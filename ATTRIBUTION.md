@@ -97,6 +97,16 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - Scope excludes Cercanías and FEVE. Required attribution: **Powered by MITRAMS**, with a link to the [Spanish Ministry of Transport](https://www.transportes.gob.es/).
 - Attribution: **Powered by MITRAMS – Source: Renfe-Operadora.**
 
+### Portugal — PT (Fertagus only; partial coverage)
+
+- Publisher: Fertagus.
+- Official record: [Portugal National Access Point — Fertagus GTFS](https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/185).
+- Official download: [Fertagus GTFS ZIP](https://www.fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The Fertagus GTFS licence is recorded as CC BY 4.0 in the operator's NAP reuse record.
+- The validated 2 December 2026 archive contains **3 passenger rail routes, 260 trips and 14 stops**, with service from **14 September 2026 through 14 March 2027**.
+- **Coverage limitation:** Fertagus commuter trains on the Lisbon–Setúbal corridor only. Comboios de Portugal (CP) national services are not included because CP's GTFS reuse licence is not stated in the available official source record.
+- Attribution: **Source: Fertagus – Fertagus GTFS timetable and stops – CC BY 4.0, listed in Portugal's National Access Point. Modified by filtering to passenger rail services only. Fertagus does not endorse this derived service.**
+
 ### Norway — NO
 
 - Publisher: Entur.
@@ -152,11 +162,15 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 ### Canada — CA
 
-- Publisher: VIA Rail Canada.
-- Dataset and download: [VIA Rail developer resources](https://www.viarail.ca/en/developer-resources) · [GTFS ZIP](https://www.viarail.ca/sites/all/files/gtfs/viarail.zip).
-- Licence: [Open Government Licence – Canada (version 2.0)](https://open.canada.ca/en/open-government-licence-canada).
-- The published feed currently contains 18 validated passenger rail routes. It covers VIA Rail intercity services, including cross-border segments; it is not a complete feed for all Canadian commuter rail operators. Bus routes in the source are excluded.
-- Attribution: **Contains information licensed under the Open Government Licence – Canada (version 2.0). Source: VIA Rail Canada.**
+- Publishers: VIA Rail Canada Inc.; exo (Greater Montréal public transit authority).
+- Official datasets and downloads:
+  - [VIA Rail developer resources](https://www.viarail.ca/en/developer-resources) · [VIA Rail GTFS ZIP](https://www.viarail.ca/sites/all/files/gtfs/viarail.zip)
+  - [exo open data](https://client.exo.quebec/fr/a-propos/donnees-ouvertes) · [exo commuter-train GTFS ZIP](https://exo.quebec/uploads/ressources-telechargeables/a-propos/donnees-ouvertes/trains/google_transit.zip)
+- Licences:
+  - VIA Rail: [Open Government Licence – Canada (version 2.0)](https://open.canada.ca/en/open-government-licence-canada).
+  - exo: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). exo's official open-data page identifies the GTFS data as CC-BY.
+- The validated merged feed contains **23 passenger rail routes, 345 trips and 491 stops**. It covers VIA Rail intercity services and exo commuter trains in Greater Montréal. GO Transit, UP Express and other Canadian commuter networks are not included; this is partial Canadian coverage, not a complete national rail timetable.
+- Attribution: **Contains information licensed under the Open Government Licence – Canada (version 2.0). Source: VIA Rail Canada. Source: exo – Greater Montréal commuter train GTFS – CC BY 4.0. Modified by filtering the source feeds to passenger railway services only. Neither provider endorses this derived service.**
 
 ### United States — US (Amtrak-operated intercity rail only)
 
@@ -195,16 +209,14 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 ## Approved sources awaiting automated publication
 
-### Portugal — PT (Fertagus only; partial coverage)
+### Malaysia — MY (KTMB national rail; short rolling window)
 
-- Publisher: Fertagus.
-- Official record: [Portugal National Access Point — Fertagus GTFS](https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/185).
-- Official download: [Fertagus GTFS ZIP](https://www.fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip).
-- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The Fertagus GTFS licence is recorded as CC BY 4.0 in the operator's NAP reuse record.
-- The latest independently indexed archive covers **14 September 2026 through 14 March 2027**, with 3 rail routes, 260 trips and 14 stops. The pipeline will validate the live archive and retain passenger railway services only.
-- **Coverage limitation:** Fertagus commuter trains on the Lisbon–Setúbal corridor only. Comboios de Portugal (CP) national services are not included because CP's GTFS reuse licence is not stated in the available official source record.
-- Planned attribution: **Source: Fertagus – Fertagus GTFS timetable and stops – CC BY 4.0, listed in Portugal's National Access Point. Modified by filtering to passenger rail services only. Fertagus does not endorse this derived service.**
-
+- Publisher: Keretapi Tanah Melayu Berhad (KTMB), via Malaysia's Public Sector Open Data / data.gov.my.
+- Dataset and download: [Official GTFS Static API documentation](https://developer.data.gov.my/realtime-api/gtfs-static) · [KTMB GTFS ZIP endpoint](https://api.data.gov.my/gtfs-static/ktmb).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+- The government API documentation identifies KTMB as the national railway operator and specifies a daily update at 00:01 Malaysia time. The current feed provides a short rolling service window of about 15 days; the pipeline is configured for daily checks and will publish only when at least 10 service days remain.
+- Only KTMB passenger trains are included. Prasarana LRT/MRT/monorail and bus services are excluded.
+- Planned attribution: **Source: Keretapi Tanah Melayu Berhad (KTMB), via Malaysia Public Sector Open Data (data.gov.my) – GTFS Static – CC BY 4.0. Modified by filtering the national feed to passenger railway services only.**
 
 
 ## Approved sources awaiting a sufficiently long current timetable
