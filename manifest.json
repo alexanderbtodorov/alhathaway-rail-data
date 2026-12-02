@@ -1661,7 +1661,7 @@
       "country_name": "New Zealand",
       "status": "published",
       "enabled_for_mirroring": true,
-      "transport_scope": "Auckland regional passenger rail only. This is partial New Zealand coverage; Great Journeys intercity services and other regional networks are not included.",
+      "transport_scope": "Auckland regional passenger rail, including suburban train services classified as Metro in the local GTFS. This is partial New Zealand coverage; Great Journeys intercity services and other regional networks are not included.",
       "source": {
         "publisher": "Auckland Transport",
         "page_url": "https://at.govt.nz/about-us/at-data/gtfs-data/",
@@ -1673,9 +1673,13 @@
         "check_interval_days": 1,
         "min_service_days": 14,
         "transform": "rail_only",
-        "note": "Official Auckland Transport multimodal GTFS. The current feed listing is valid from 12 November 2026 through 7 February 2027 and includes buses, ferries and rail; only passenger rail route types are retained. This represents Auckland regional rail only, not the full New Zealand passenger railway network.",
-        "last_checked_at": "2026-12-02T18:19:50.284885+00:00",
-        "last_modified": "Wed, 02 Dec 2026 09:45:03 GMT"
+        "note": "Official Auckland Transport multimodal GTFS. The current feed listing is valid from 12 November 2026 through 7 February 2027 and includes buses, ferries and rail. Auckland's suburban train routes are encoded with GTFS route types 401/402, so those types are included for New Zealand only; global filtering continues to exclude metro/underground. Other modes are excluded. This represents Auckland regional rail only, not the full New Zealand passenger railway network.",
+        "last_checked_at": null,
+        "last_modified": "Wed, 02 Dec 2026 09:45:03 GMT",
+        "extra_rail_types": [
+          401,
+          402
+        ]
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
