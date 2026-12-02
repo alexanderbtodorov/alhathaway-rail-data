@@ -2115,7 +2115,7 @@
       "country_name": "United States",
       "status": "source_verified_not_published",
       "enabled_for_mirroring": true,
-      "transport_scope": "Amtrak intercity passenger rail and selected partner rail services across the United States, with cross-border service into Canada. This is not a complete national feed of all US commuter, regional and intercity operators.",
+      "transport_scope": "Amtrak-operated intercity passenger rail services across the United States, including cross-border routes into Canada. Partner rail agencies and all bus routes are excluded. This is not a complete national feed of all US commuter, regional and intercity operators.",
       "source": {
         "publisher": "Amtrak (National Railroad Passenger Corporation)",
         "page_url": "https://www.amtrak.com/tickets",
@@ -2130,14 +2130,17 @@
         "access_mode": "public_feed_conditional_commercial_use",
         "terms_page": "https://community.openstreetmap.org/t/gtfs-data-for-amtrak-us/98342/7",
         "terms_evidence_url": "https://github.com/user-attachments/files/24483097/Response.-.26-FOI-00215.pdf",
-        "note": "Official Amtrak GTFS static feed, publicly downloadable without registration or API key. A requester published Amtrak's written FOIA response 26-FOI-00215 dated 7 January 2026 stating that Amtrak currently has no restrictions on GTFS use and does not require a licence for commercial use where the user intends to benefit Amtrak and drive Amtrak consumer engagement. The Al Hathaway World Railway Navigator links visitors to Amtrak's official ticketing page to support that condition. The upstream feed includes multiple agencies and bus services; only passenger rail route types are retained. The feed covers Amtrak intercity service and selected partner rail services in the US and Canada, not the entire US rail network. Do not imply Amtrak endorsement."
+        "note": "Official Amtrak GTFS static feed, publicly downloadable without registration or API key. The pipeline retains only route_type 2 services belonging to the agency named 'Amtrak' and excludes all partner agencies and bus routes. A requester published Amtrak's written FOIA response 26-FOI-00215 dated 7 January 2026 stating that Amtrak currently has no restrictions on GTFS use and does not require a licence for commercial use where the user intends to benefit Amtrak and drive Amtrak consumer engagement. The Al Hathaway World Railway Navigator links visitors to Amtrak's official ticketing page to support that condition. This covers Amtrak-operated intercity services in the US and cross-border routes into Canada, not the full US rail network. Do not imply Amtrak endorsement.",
+        "include_agency_names": [
+          "Amtrak"
+        ]
       },
       "licence": {
         "name": "Amtrak FOIA response 26-FOI-00215 – conditional commercial reuse; not a standard open-data licence",
         "identifier": "AMTRAK-FOIA-26-FOI-00215-CONDITIONAL",
         "url": "https://github.com/user-attachments/files/24483097/Response.-.26-FOI-00215.pdf"
       },
-      "attribution": "Source: Amtrak GTFS Schedule Feed. Reuse based on Amtrak's written FOIA response 26-FOI-00215 (7 January 2026), subject to the condition that the use benefits Amtrak and drives consumer engagement. The Al Hathaway World Railway Navigator links directly to Amtrak's official ticketing page. Amtrak does not endorse this derived service."
+      "attribution": "Source: Amtrak GTFS Schedule Feed, filtered to agency 'Amtrak' and passenger rail services only. Reuse based on Amtrak's written FOIA response 26-FOI-00215 (7 January 2026), subject to the condition that the use benefits Amtrak and drives consumer engagement. The Al Hathaway World Railway Navigator links directly to Amtrak's official ticketing page. Amtrak does not endorse this derived service."
     }
   ],
   "priority_tiers": [
