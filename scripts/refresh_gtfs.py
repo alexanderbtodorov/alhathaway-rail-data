@@ -296,7 +296,7 @@ def run_gh(args, capture=False):
 
 
 
-def filter_rail_gtfs(payload, extra_rail_types=None, include_agency_ids=None):
+def filter_rail_gtfs(payload, extra_rail_types=None, include_agency_ids=None, include_agency_names=None):
     """Reduce a multimodal GTFS archive to rail-only data without holding stop_times in memory."""
     with zipfile.ZipFile(io.BytesIO(payload)) as source_zip:
         names = source_zip.namelist()
@@ -310,8 +310,24 @@ def filter_rail_gtfs(payload, extra_rail_types=None, include_agency_ids=None):
                 return list(csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline="")))
 
         routes = read_rows("routes.txt")
+        agency_rows = read_rows("agency.txt")
         rail_types = set(RAIL_TYPES) | {int(value) for value in (extra_rail_types or [])}
         included_agencies = {str(value) for value in (include_agency_ids or [])}
+        included_agency_names = {
+            str(value).strip().casefold() for value in (include_agency_names or [])
+        }
+        if included_agency_names:
+            included_agencies.update(
+                row.get("agency_id")
+                for row in agency_rows
+                if row.get("agency_name", "").strip().casefold() in included_agency_names
+                and row.get("agency_id")
+            )
+            if not included_agencies:
+                raise ValueError(
+                    "None of the configured agency names were found in agency.txt: "
+                    + ", ".join(sorted(included_agency_names))
+                )
         rail_routes = set()
         route_type_counts = {}
         for row in routes:
@@ -394,7 +410,6 @@ def filter_rail_gtfs(payload, extra_rail_types=None, include_agency_ids=None):
                             writer.writerow(row)
                     text.close()
 
-            agency_rows = read_rows("agency.txt")
             target.writestr(
                 "agency.txt",
                 csv_text(
@@ -422,6 +437,7 @@ def filter_rail_gtfs(payload, extra_rail_types=None, include_agency_ids=None):
             "route_type_counts": route_type_counts,
             "included_route_types": sorted(rail_types),
             "included_agency_ids": sorted(included_agencies),
+            "included_agency_names": sorted(included_agency_names),
             "trip_count": trip_count,
             "stop_count": len(stops),
             "stop_time_count": stop_time_count,
@@ -722,7 +738,7 @@ def publish_dataset(dataset, today):
             flush=True,
         )
     if source.get("transform") == "rail_only":
-        payload, rail_stats = filter_rail_gtfs(payload, source.get("extra_rail_types", []), source.get("include_agency_ids", []))
+        payload, rail_stats = filter_rail_gtfs(payload, source.get("extra_rail_types", []), source.get("include_agency_ids", []), source.get("include_agency_names", []))
         transform_stats["rail_filter"] = rail_stats
     if len(payload) < 1000 or payload[:2] != b"PK":
         raise ValueError("Source did not return a ZIP archive")
