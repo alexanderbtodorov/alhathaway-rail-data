@@ -205,6 +205,16 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - **Coverage limitation:** this is Auckland regional rail only. It is not a national New Zealand timetable and does not include Great Journeys intercity services or other regional networks.
 - Attribution: **Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to passenger rail services. Auckland Transport does not endorse this derived service.**
 
+### Australia — AU (Victoria only)
+
+- Publisher: Department of Transport and Planning, Victoria (Transport Victoria).
+- Dataset: [Official GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+- The official outer ZIP contains separate operational folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Tram), and bus/coach modes. The Al Hathaway pipeline extracts only `1/google_transit.zip` and `2/google_transit.zip`, merges the regional and metropolitan passenger rail subfeeds, and excludes tram, bus and coach data.
+- The source is updated weekly or as needed and contains a rolling period of approximately 30 days. The file is large (approximately 251 MiB before extraction), so the pipeline checks it weekly.
+- **Coverage limitation:** this is Victoria-only coverage, not a national Australian timetable. Other states and territories are not included.
+- Planned attribution: **Source: Department of Transport and Planning, Victoria – GTFS Schedule – CC BY 4.0. Modified by extracting the regional and metropolitan train subfeeds only. The Department does not endorse this derived service.**
+
 ## Bulgaria — BG
 
 Bulgaria is intentionally excluded from this repository. The website continues to use its separate BGNAP/BDZ integration and independent cache.
