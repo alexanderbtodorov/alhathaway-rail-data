@@ -857,37 +857,34 @@
     {
       "country_code": "CH",
       "country_name": "Switzerland",
-      "status": "pending_endpoint_access",
-      "enabled_for_mirroring": false,
-      "transport_scope": "National multimodal GTFS for the 2027 timetable year; pipeline retains rail services only.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Swiss national passenger rail timetable extracted from the national multimodal GTFS; buses, trams, metro, boats and cableways are excluded.",
       "source": {
-        "publisher": "Business office SKI / opentransportdata.swiss",
+        "publisher": "Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT)",
         "page_url": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-        "catalogue_url": "https://data.opentransportdata.swiss/api/3/action/package_show?id=timetable-2027-gtfs2020",
+        "catalogue_url": "https://ckan.opendata.swiss/api/3/action/package_show?id=timetable-2027-gtfs2020",
         "resolver": "ckan_latest_gtfs",
         "name_prefix": "GTFS_FP2027_",
         "format": "GTFS static ZIP",
         "update_frequency": "twice weekly",
         "timezone": "Europe/Zurich",
         "max_download_bytes": 600000000,
+        "check_interval_days": 3,
         "transform": "rail_only",
-        "note": "The official 2027 dataset is documented and its terms permit file-based reuse, but the CKAN API returned HTTP 403 from GitHub Actions. The public dataset page's currently visible resource link is stale. Do not retry daily or mirror until a reliable current download endpoint is confirmed."
+        "note": "Official national 2027 GTFS for all Swiss public transport, valid 13 December 2026 to 11 December 2027 and refreshed twice weekly. File-based open data is free and does not require registration or payment. The terms permit processing and publication, require source citation, and require raw data to be refreshed at the same frequency. The pipeline uses the public opendata.swiss CKAN mirror for metadata discovery, then downloads the official resource from data.opentransportdata.swiss. Only passenger rail route types are retained."
       },
       "licence": {
-        "name": "opentransportdata.swiss Open Data Terms of Use",
+        "name": "opentransportdata.swiss General Terms and Conditions of Use (file-based open data)",
         "identifier": "ODMC-TOU-2026",
         "url": "https://opentransportdata.swiss/en/terms-of-use/"
       },
-      "attribution": "Source: opentransportdata.swiss – Timetable 2027 (GTFS2020).",
+      "attribution": "Source: opentransportdata.swiss – Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT). Adapted by Al Hathaway by filtering the national GTFS to passenger rail services.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": {
-        "at": "2026-12-02T13:35:41.709823+00:00",
-        "result": "failed",
-        "error": "HTTP Error 403: Forbidden"
-      }
+      "last_attempt": null
     },
     {
       "country_code": "IE",
