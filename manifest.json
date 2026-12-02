@@ -1674,7 +1674,7 @@
         "min_service_days": 14,
         "transform": "rail_only",
         "note": "Official Auckland Transport multimodal GTFS. The current feed listing is valid from 12 November 2026 through 7 February 2027 and includes buses, ferries and rail; only passenger rail route types are retained. This represents Auckland regional rail only, not the full New Zealand passenger railway network.",
-        "last_checked_at": "2026-12-02T18:15:51.045096+00:00",
+        "last_checked_at": null,
         "last_modified": "Wed, 02 Dec 2026 09:45:03 GMT"
       },
       "licence": {
