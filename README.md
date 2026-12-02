@@ -22,12 +22,13 @@ The repository and selected sources must remain free to use. No paid services or
 
 The following country feeds have verified GitHub Release assets:
 
-**LU, BE, NL, FI, GR, MK, SI, AT, IE, PL, ES, NO, CH, DK, LV, MD, DE, US, CA, NZ and AU.**
+**LU, BE, NL, FI, GR, MK, SI, AT, IE, PL, ES, NO, CH, DK, LV, MD, DE, PT, US, CA, NZ and AU.**
 
 - **Germany (DE):** national long-distance and regional rail GTFS feeds are merged; the published dataset currently contains 1,159 validated rail routes. Bus, tram and metro services are excluded.
-- **Canada (CA):** VIA Rail intercity GTFS under the Open Government Licence – Canada 2.0; the published feed currently contains 18 validated passenger rail routes. It is not a complete commuter-rail feed for all Canadian operators.
+- **Canada (CA):** VIA Rail intercity services plus exo commuter trains in Greater Montréal. The merged feed contains 23 passenger rail routes, 345 trips and 491 stops. VIA Rail uses the Open Government Licence – Canada 2.0; exo uses CC BY 4.0. GO Transit and other commuter networks are not included.
 - **New Zealand (NZ):** Auckland Transport regional GTFS under CC BY 4.0. The validated archive currently contains 1 rail route, 12 trips and 15 stops, valid through 21 March 2027. This is partial Auckland coverage only, not a national New Zealand timetable; Great Journeys and other regional rail operators are not included.
 - **Australia (AU):** four official sources provide partial coverage of Victoria, South East Queensland, metropolitan Adelaide and Perth. The validated merged archive contains 113 passenger rail routes, 39,185 trips and 1,010 stops, valid through 9 April 2027. Three sources use CC BY 4.0; Transperth uses the Public Transport Authority of Western Australia's redistribution licence and requires a free-source notice. It is not a national Australian timetable.
+- **Switzerland (CH):** official SBB/SKI national GTFS under the opentransportdata.swiss file-based open-data terms; the validated 2027 timetable contains 721 passenger rail routes, 89,698 trips and 8,414 stops, valid from 13 December 2026 through 11 December 2027. Bus, tram, metro, boat and cableway services are excluded.
 - **Norway (NO):** official Entur national GTFS, filtered to passenger rail services under NLOD 2.0.
 - **Denmark (DK):** official Rejseplanen GTFS under CC BY 4.0; the validated archive contains 39 passenger rail routes, 23,682 trips and 546 stops, valid through 24 February 2027. Bus, metro, tram and ferry services are excluded.
 - **Moldova (MD):** CFM passenger-rail GTFS, reusable with attribution; the current timetable covers 22 November 2026 through 31 December 2027.
@@ -39,7 +40,6 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 
 - **Estonia (EE):** the official Public Transport Register data is freely reusable with attribution and a 7-day maximum data age, but the documented peatus.ee GTFS download currently redirects to an application-closed page. The source remains disabled until an official direct ZIP endpoint is restored; no unverified community mirror is used.
 - **Malaysia (MY):** official KTMB national GTFS is available free under CC BY 4.0 and is documented to update daily. Automated ZIP/GTFS validation is in progress; only passenger trains are included, not urban LRT/MRT or buses.
-- **Portugal (PT):** official Fertagus commuter-rail GTFS for the Lisbon–Setúbal corridor is listed in the National Access Point and is licensed CC BY 4.0. Automated validation is pending. This is partial Portugal coverage; CP's national timetable is not included because its reuse licence is not stated.
 - **Taiwan (TW):** the official TDX API requires a registered access token. The public Transitland mirror returned HTTP 401, so automated mirroring is disabled until authorised access is available.
 
 - **Croatia (HR):** official HŽPP GTFS and CC BY reuse terms are identified. The currently available annual feed has fewer than 30 days remaining, so publication waits for the replacement timetable.
