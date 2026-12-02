@@ -22,7 +22,7 @@ The repository and selected sources must remain free to use. No paid services or
 
 The following country feeds have verified GitHub Release assets:
 
-**LU, BE, NL, FI, GR, MK, SI, AT, IE, PL, ES, NO, DK, LV, MD, DE, CA and NZ.**
+**LU, BE, NL, FI, GR, MK, SI, AT, IE, PL, ES, NO, DK, LV, MD, DE, CA, NZ and AU.**
 
 - **Germany (DE):** national long-distance and regional rail GTFS feeds are merged; the published dataset currently contains 1,159 validated rail routes. Bus, tram and metro services are excluded.
 - **Canada (CA):** VIA Rail intercity GTFS under the Open Government Licence – Canada 2.0; the published feed currently contains 18 validated passenger rail routes. It is not a complete commuter-rail feed for all Canadian operators.
@@ -35,15 +35,11 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 
 ## Countries being prepared
 
-- **Australia (AU):** three official CC BY 4.0 sources are configured: Victoria regional/metropolitan trains, South East Queensland rail and Adelaide Metro rail. The pipeline extracts two nested Victoria train feeds and merges them with the Queensland and Adelaide feeds; this is partial coverage, not a national Australian timetable. Automated validation is pending.
-
 - **Estonia (EE):** the official Public Transport Register data is freely reusable with attribution and a 7-day maximum data age, but the documented peatus.ee GTFS download currently redirects to an application-closed page. The source remains disabled until an official direct ZIP endpoint is restored; no unverified community mirror is used.
-
-- **Denmark (DK):** official Rejseplanen static GTFS is verified under CC BY 4.0, with a public download URL and an approximately 14-day update cycle. The feed is multimodal and will be filtered to passenger rail; publication is pending automated ZIP/GTFS validation and a 30-day minimum service window.
 
 - **Croatia (HR):** official HŽPP GTFS and CC BY reuse terms are identified. The currently available annual feed has fewer than 30 days remaining, so publication waits for the replacement timetable.
 - **Romania (RO):** seven-operator GTFS source identified with OGL-ROU-1.0 / CC BY 4.0 source licensing. The 2025/26 edition ends on 12 December 2026; the pipeline checks daily for the 2026/27 edition and requires at least 30 days of service validity.
-- **Switzerland (CH):** file-based open data terms permit free reuse with attribution, but the automated metadata/download endpoint is not yet resolved. The country remains disabled until a working endpoint is confirmed.
+- **Switzerland (CH):** official file-based open data terms permit free reuse without registration, with source attribution and semiweekly refresh. The official CKAN endpoints are corrected and the pipeline now selects the 2027 timetable before the 13 December changeover; ZIP/GTFS validation is pending.
 
 **New Zealand (NZ)** is published for Auckland regional rail only; do not treat it as national coverage. **Slovakia (SK)** remains pending: the candidate ŽSR URL returned a non-ZIP response, so no invalid timetable was published. Other countries remain pending where redistribution rights, access, source quality, country separation or technical coverage are not yet sufficiently confirmed. A generator's software licence is never treated as a licence for the timetable data it processes.
 
