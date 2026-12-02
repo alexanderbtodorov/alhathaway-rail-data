@@ -46,7 +46,8 @@
     "SE",
     "NO",
     "EE",
-    "GB"
+    "GB",
+    "CA"
   ],
   "excluded_countries": {
     "BG": {
@@ -879,8 +880,8 @@
     {
       "country_code": "CH",
       "country_name": "Switzerland",
-      "status": "source_verified_not_published",
-      "enabled_for_mirroring": true,
+      "status": "pending_download_endpoint_confirmation",
+      "enabled_for_mirroring": false,
       "transport_scope": "Swiss national passenger rail timetable extracted from the national multimodal GTFS; buses, trams, metro, boats and cableways are excluded.",
       "source": {
         "publisher": "Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT)",
@@ -907,7 +908,7 @@
         "check_interval_days": 3,
         "min_service_days": 5,
         "transform": "rail_only",
-        "note": "Use the current national timetable year until its final service day (2026 through 12 December), then automatically switch to the next timetable year from 13 December 2026. The official file-based open data is free and requires no registration or payment. The terms permit processing and publication, require source citation, and require raw data to be refreshed at the same frequency. The pipeline downloads the newest resource from the selected official CKAN catalogue and retains only passenger rail route types."
+        "note": "File-based reuse terms are verified as free, no-registration open data with attribution and source-frequency refresh requirements. Automated metadata discovery has returned a non-JSON response from the public CKAN mirror and HTTP 403 from the source host; keep disabled until a working stable download endpoint is confirmed."
       },
       "licence": {
         "name": "opentransportdata.swiss General Terms and Conditions of Use (file-based open data)",
@@ -1568,22 +1569,54 @@
     {
       "country_code": "SK",
       "country_name": "Slovakia",
-      "status": "pending_rail_feed_discovery",
-      "enabled_for_mirroring": false,
-      "transport_scope": "ZSSK passenger railway timetable; a national rail-only GTFS source has not yet been confirmed.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "ŽSR national passenger rail timetable; the published GTFS is filtered to passenger railway route types only.",
       "source": {
-        "publisher": "Železničná spoločnosť Slovensko (ZSSK)",
-        "page_url": "https://www.zssk.sk/en/",
-        "format": "GTFS or official timetable export",
+        "publisher": "Železnice Slovenskej republiky (ŽSR)",
+        "page_url": "https://data.slovensko.sk/dataset/grafikon-vlakovej-dopravy-vo-formate-gtfs",
+        "download_url": "https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "when the national timetable changes; daily checks during the December timetable transition",
         "timezone": "Europe/Bratislava",
-        "note": "Community catalogues currently expose several bus feeds but no confirmed current national ZSSK railway GTFS feed."
+        "max_download_bytes": 50000000,
+        "check_interval_days": 1,
+        "min_service_days": 30,
+        "transform": "rail_only",
+        "note": "Official data.gov.sk catalogue metadata identifies CC0 1.0. A secondary catalogue reports CC BY 1.0 for the current feed; attribution is retained as a precaution. The catalogue metadata is older than the direct ŽSR feed endpoint, so the pipeline validates the actual service period and will not publish a feed with fewer than 30 days remaining."
       },
       "licence": {
-        "name": "Pending confirmation",
-        "identifier": null,
-        "url": null
+        "name": "CC0 1.0 Universal (official data.gov.sk catalogue; attribution retained as a precaution)",
+        "identifier": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "attribution": "Attribution and redistribution permission pending confirmation from ZSSK."
+      "attribution": "Source: Železnice Slovenskej republiky (ŽSR), national GTFS dataset via data.gov.sk. CC0 1.0; attribution retained.",
+      "last_attempt": null
+    },
+    {
+      "country_code": "CA",
+      "country_name": "Canada",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "VIA Rail Canada intercity passenger rail services, including cross-border segments. This is not a complete feed for all Canadian commuter rail operators.",
+      "source": {
+        "publisher": "VIA Rail Canada",
+        "page_url": "https://www.viarail.ca/en/developer-resources",
+        "download_url": "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "as published by VIA Rail; monitor daily",
+        "timezone": "America/Toronto",
+        "max_download_bytes": 25000000,
+        "check_interval_days": 1,
+        "transform": "rail_only",
+        "note": "VIA Rail's official developer resources provide a free static GTFS file. The published feed includes intercity rail and some bus routes; only passenger rail route types are retained. The source listing showed a current file updated 20 November 2026 with service through 31 December 2030."
+      },
+      "licence": {
+        "name": "Open Government Licence – Canada (version 2.0)",
+        "identifier": "OGL-CANADA-2.0",
+        "url": "https://open.canada.ca/en/open-government-licence-canada"
+      },
+      "attribution": "Contains information licensed under the Open Government Licence – Canada (version 2.0). Source: VIA Rail Canada."
     }
   ],
   "priority_tiers": [
