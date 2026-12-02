@@ -947,29 +947,29 @@
         "rail_filter": {
           "rail_route_count": 721,
           "route_type_counts": {
-            "109": 181,
-            "106": 350,
-            "900": 46,
+            "100": 1,
+            "101": 42,
             "102": 41,
             "103": 45,
-            "101": 42,
-            "117": 36,
-            "107": 10,
             "105": 3,
-            "100": 1,
+            "106": 350,
+            "107": 10,
+            "109": 181,
+            "116": 12,
+            "117": 36,
+            "202": 1,
             "401": 2,
-            "715": 83,
             "700": 2887,
-            "1500": 6,
             "702": 12,
             "705": 200,
-            "202": 1,
             "710": 2,
-            "1400": 54,
+            "715": 83,
+            "900": 46,
+            "1000": 63,
             "1300": 302,
             "1303": 2,
-            "116": 12,
-            "1000": 63
+            "1400": 54,
+            "1500": 6
           },
           "included_route_types": [
             2,
@@ -1002,29 +1002,29 @@
           "rail_filter": {
             "rail_route_count": 721,
             "route_type_counts": {
-              "109": 181,
-              "106": 350,
-              "900": 46,
+              "100": 1,
+              "101": 42,
               "102": 41,
               "103": 45,
-              "101": 42,
-              "117": 36,
-              "107": 10,
               "105": 3,
-              "100": 1,
+              "106": 350,
+              "107": 10,
+              "109": 181,
+              "116": 12,
+              "117": 36,
+              "202": 1,
               "401": 2,
-              "715": 83,
               "700": 2887,
-              "1500": 6,
               "702": 12,
               "705": 200,
-              "202": 1,
               "710": 2,
-              "1400": 54,
+              "715": 83,
+              "900": 46,
+              "1000": 63,
               "1300": 302,
               "1303": 2,
-              "116": 12,
-              "1000": 63
+              "1400": 54,
+              "1500": 6
             },
             "included_route_types": [
               2,
@@ -2078,15 +2078,16 @@
       "country_name": "Australia",
       "status": "published",
       "enabled_for_mirroring": true,
-      "transport_scope": "Partial Australian passenger rail coverage from three jurisdictions: Victoria (regional and metropolitan trains), South East Queensland (Translink rail) and metropolitan Adelaide (Adelaide Metro rail). Other states and territories are not included.",
+      "transport_scope": "Partial Australian passenger rail coverage from four jurisdictions: Victoria (regional and metropolitan trains), South East Queensland (Translink rail), metropolitan Adelaide (Adelaide Metro rail) and Perth metropolitan rail (Transperth). Other states and territories are not included.",
       "source": {
-        "publisher": "Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia",
+        "publisher": "Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia; Public Transport Authority, Western Australia (Transperth)",
         "page_url": "https://opendata.transport.vic.gov.au/dataset/gtfs-schedule",
         "download_url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
         "download_urls": [
           "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
           "https://gtfsrt.api.translink.com.au/gtfs/SEQ_SCH_GTFS.zip",
-          "https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip"
+          "https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip",
+          "https://www.transperth.wa.gov.au/LinkClick.aspx?link=%2FTimetablePDFs%2FGoogleTransit%2FProduction%2Fgoogle_transit.zip&mid=1470&portalid=0&tabid=267"
         ],
         "nested_gtfs_members": [
           "1/google_transit.zip",
@@ -2094,27 +2095,29 @@
         ],
         "nested_gtfs_source_index": 0,
         "format": "GTFS static ZIPs; Victoria source is an outer bundle with nested mode-specific GTFS ZIPs",
-        "update_frequency": "weekly combined refresh; source providers update independently",
+        "update_frequency": "weekly automated checks; publisher update cadence varies by source",
         "timezone": "Australia/Melbourne",
         "max_download_bytes": 400000000,
         "check_interval_days": 7,
         "min_service_days": 14,
         "transform": "rail_only",
-        "note": "All three official sources are free and published under CC BY 4.0. Victoria's outer bundle contains separate mode folders; the pipeline extracts only 1/google_transit.zip (Regional Train) and 2/google_transit.zip (Metropolitan Train). It then merges the Queensland Translink SEQ GTFS and Adelaide Metro GTFS, filtering all four inputs to passenger railway services only. Queensland source: https://translink.com.au/about-translink/open-data. Adelaide source: https://www.adelaidemetro.com.au/developer-info. This is partial coverage of Victoria, South East Queensland and metropolitan Adelaide, not a national Australian timetable. The previous Victoria resource identifier returned HTTP 404; the official dataset's current resource identifier is 8af7737c-5c9e-4022-aa98-911aa04370a7 (reporting period ends 27 November 2026).",
-        "last_checked_at": "2026-12-02T19:21:34.489420+00:00",
-        "last_modified": "Sat, 28 Nov 2026 00:02:14 GMT; Wed, 02 Dec 2026 16:54:09 GMT; Wed, 02 Dec 2026 03:28:31 GMT"
+        "note": "Victoria, South East Queensland and Adelaide sources are available under CC BY 4.0. Victoria's outer bundle contains separate mode folders; the pipeline extracts only 1/google_transit.zip (Regional Train) and 2/google_transit.zip (Metropolitan Train). These are merged with the Translink SEQ GTFS and Adelaide Metro GTFS. A fourth official feed from Transperth (Western Australia) is added under the Public Transport Authority spatial-data licence, which expressly permits use, reproduction and redistribution and requires any downstream recipient to be told the data is available free of charge from www.transperth.wa.gov.au; PTA trademarks and copyrighted materials must not be used in association with the data. All four sources are filtered to passenger railway services only. This is partial coverage of Victoria, South East Queensland, metropolitan Adelaide and Perth, not a national Australian timetable. The Transperth source does not publish an explicit refresh interval, so it is checked weekly.",
+        "last_checked_at": null,
+        "last_modified": null,
+        "source_pages": [
+          "https://opendata.transport.vic.gov.au/dataset/gtfs-schedule",
+          "https://translink.com.au/about-translink/open-data",
+          "https://www.adelaidemetro.com.au/developer-info",
+          "https://www.transperth.wa.gov.au/About/Spatial-Data-Access"
+        ]
       },
       "licence": {
-        "name": "Creative Commons Attribution 4.0 International",
-        "identifier": "CC-BY-4.0",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
+        "name": "Mixed source terms: CC BY 4.0 (Victoria, Queensland and Adelaide) plus Public Transport Authority Western Australia spatial-data licence (Transperth)",
+        "identifier": "MIXED-CC-BY-4.0-AND-PTA-WA-TERMS",
+        "url": "https://www.transperth.wa.gov.au/About/Spatial-Data-Access"
       },
-      "attribution": "Sources: Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia – CC BY 4.0. Modified by extracting/merging passenger rail subfeeds only. Source agencies do not endorse this derived service.",
-      "last_attempt": {
-        "at": "2026-12-02T19:21:34.489418+00:00",
-        "result": "published",
-        "sha256": "2e54f97903b07ef50d841134f020e9a54bba858c7a192b7b5c3f26eec99b50d6"
-      },
+      "attribution": "Sources: Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia (CC BY 4.0); Public Transport Authority, Western Australia (Transperth spatial-data licence). Modified by extracting and merging passenger rail subfeeds only. For Transperth data, state that it is available free of charge from www.transperth.wa.gov.au. Source agencies do not endorse this derived service.",
+      "last_attempt": null,
       "release_asset": {
         "tag": "gtfs-AU-20261202-2e54f979",
         "name": "gtfs-AU-20261202.zip",
