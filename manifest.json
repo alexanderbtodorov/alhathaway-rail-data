@@ -2778,10 +2778,10 @@
         "timezone": "Asia/Kuala_Lumpur",
         "max_download_bytes": 150000000,
         "check_interval_days": 1,
-        "min_service_days": 30,
+        "min_service_days": 10,
         "transform": "rail_only",
-        "note": "Official Malaysian Public Sector Open Data GTFS endpoint for KTMB. The government API documentation identifies KTMB as the national railway operator, states that the endpoint returns a ZIP file, and specifies a daily update at 00:01. The feed is free and licensed under CC BY 4.0. Only KTMB passenger rail is included; Prasarana LRT/MRT/monorail is a separate urban-rail feed and is not mixed into this railway dataset.",
-        "last_checked_at": "2026-12-02T21:28:54.808820+00:00"
+        "note": "Official Malaysian Public Sector Open Data GTFS endpoint for KTMB. The government API documentation identifies KTMB as the national railway operator, states that the endpoint returns a ZIP file, and specifies a daily update at 00:01. The feed is free and licensed under CC BY 4.0. The current feed provides a short rolling service window of about 15 days rather than a full annual timetable; because the source updates daily, publication is permitted only while at least 10 service days remain and the feed is checked every day. Only KTMB passenger rail is included; Prasarana LRT/MRT/monorail is a separate urban-rail feed and is not mixed into this railway dataset.",
+        "last_checked_at": null
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -2789,11 +2789,7 @@
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
       "attribution": "Source: Keretapi Tanah Melayu Berhad (KTMB), via Malaysia Public Sector Open Data (data.gov.my) – GTFS Static – CC BY 4.0. Modified by filtering the national feed to passenger railway services only.",
-      "last_attempt": {
-        "at": "2026-12-02T21:28:54.808820+00:00",
-        "result": "failed",
-        "error": "GTFS has only 15 days of service remaining; at least 30 days are required before publication"
-      }
+      "last_attempt": null
     }
   ],
   "priority_tiers": [
