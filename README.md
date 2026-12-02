@@ -37,7 +37,7 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 
 - **Australia (AU):** three official CC BY 4.0 sources are configured: Victoria regional/metropolitan trains, South East Queensland rail and Adelaide Metro rail. The pipeline extracts two nested Victoria train feeds and merges them with the Queensland and Adelaide feeds; this is partial coverage, not a national Australian timetable. Automated validation is pending.
 
-- **Estonia (EE):** official national Public Transport Register GTFS is freely reusable with attribution; public websites/apps must refresh it at least every 7 days. The pipeline is configured for daily refresh and rail-only filtering; automated validation is pending.
+- **Estonia (EE):** the official Public Transport Register data is freely reusable with attribution and a 7-day maximum data age, but the documented peatus.ee GTFS download currently redirects to an application-closed page. The source remains disabled until an official direct ZIP endpoint is restored; no unverified community mirror is used.
 
 - **Denmark (DK):** official Rejseplanen static GTFS is verified under CC BY 4.0, with a public download URL and an approximately 14-day update cycle. The feed is multimodal and will be filtered to passenger rail; publication is pending automated ZIP/GTFS validation and a 30-day minimum service window.
 
