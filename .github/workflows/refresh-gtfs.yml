@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "manifest.json"
       - "scripts/**"
       - ".github/workflows/refresh-gtfs.yml"
   workflow_dispatch:
