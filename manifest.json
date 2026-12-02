@@ -2162,11 +2162,11 @@
         "rail_filter": {
           "rail_route_count": 113,
           "route_type_counts": {
+            "0": 4,
             "2": 113,
-            "400": 34,
             "3": 2604,
             "4": 11,
-            "0": 4,
+            "400": 34,
             "701": 155,
             "712": 163
           },
@@ -2218,11 +2218,11 @@
           "rail_filter": {
             "rail_route_count": 113,
             "route_type_counts": {
+              "0": 4,
               "2": 113,
-              "400": 34,
               "3": 2604,
               "4": 11,
-              "0": 4,
+              "400": 34,
               "701": 155,
               "712": 163
             },
@@ -2518,8 +2518,8 @@
     {
       "country_code": "TW",
       "country_name": "Taiwan",
-      "status": "source_verified_not_published",
-      "enabled_for_mirroring": true,
+      "status": "pending_api_key",
+      "enabled_for_mirroring": false,
       "transport_scope": "National Taiwan passenger-rail services represented in the TDX multimodal feed, including the rail operators supplied with route_type 2 or extended passenger-rail route types. Metro, bus, ferry and other non-rail modes are excluded. This does not claim coverage of every tourist or heritage railway.",
       "source": {
         "publisher": "Ministry of Transportation and Communications, Taiwan – Transportation Data eXchange (TDX)",
@@ -2534,7 +2534,7 @@
         "check_interval_days": 1,
         "min_service_days": 30,
         "transform": "rail_only",
-        "note": "Official Taiwan Ministry of Transportation and Communications TDX national GTFS. The official TDX API requires a registered token, but the public Transitland feed archive provides a static mirror at https://gtfs-source-feeds.transit.land/taiwan-tdx.zip; Transitland fetches the source using its own token and removes two oversized GTFS-Fares v2 tables. The latest indexed mirror version fetched 1 December 2026 covers 1 November 2026 through 28 January 2027. The Al Hathaway pipeline retains passenger rail route types only; metro, bus, ferry, taxi and other non-rail services are excluded. Daily validation is configured. Required attribution text: Ministry of Transportation and Communications Transportation Data Circulation Service Platform.",
+        "note": "The official Taiwan TDX national GTFS requires a registered API token. The public Transitland static mirror endpoint configured for testing returned HTTP 401 on 2 December 2026. Do not retry unauthenticated access or use an alternative community mirror until the official API key and applicable access terms are available. The dataset remains disabled; no Taiwan timetable is published.",
         "last_checked_at": "2026-12-02T20:52:30.880904+00:00"
       },
       "licence": {
@@ -2544,9 +2544,9 @@
       },
       "attribution": "Source: Ministry of Transportation and Communications Transportation Data Circulation Service Platform (TDX), Taiwan. Reused under the Taiwan Open Government Data License, Version 1.0; downloaded through the public Transitland static GTFS mirror. Modified by filtering the national multimodal GTFS to passenger rail services. Required attribution: Ministry of Transportation and Communications Transportation Data Circulation Service Platform.",
       "last_attempt": {
-        "at": "2026-12-02T20:52:30.880904+00:00",
+        "at": "2026-12-02T21:27:28.243Z",
         "result": "failed",
-        "error": "HTTP Error 401: Unauthorized"
+        "error": "Public Transitland static mirror returned HTTP 401; official TDX API requires a registered token."
       }
     },
     {
