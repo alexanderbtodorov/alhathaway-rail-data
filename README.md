@@ -22,10 +22,11 @@ The repository and selected sources must remain free to use. No paid services or
 
 The following country feeds have verified GitHub Release assets:
 
-**LU, BE, NL, FI, GR, MK, SI, AT, IE, PL, ES, NO, LV, MD, DE and CA.**
+**LU, BE, NL, FI, GR, MK, SI, AT, IE, PL, ES, NO, LV, MD, DE, CA and NZ.**
 
 - **Germany (DE):** national long-distance and regional rail GTFS feeds are merged; the published dataset currently contains 1,159 validated rail routes. Bus, tram and metro services are excluded.
 - **Canada (CA):** VIA Rail intercity GTFS under the Open Government Licence – Canada 2.0; the published feed currently contains 18 validated passenger rail routes. It is not a complete commuter-rail feed for all Canadian operators.
+- **New Zealand (NZ):** Auckland Transport regional GTFS under CC BY 4.0. The validated archive currently contains 1 rail route, 12 trips and 15 stops, valid through 21 March 2027. This is partial Auckland coverage only, not a national New Zealand timetable; Great Journeys and other regional rail operators are not included.
 - **Norway (NO):** official Entur national GTFS, filtered to passenger rail services under NLOD 2.0.
 - **Moldova (MD):** CFM passenger-rail GTFS, reusable with attribution; the current timetable covers 22 November 2026 through 31 December 2027.
 - **Bulgaria (BG):** deliberately not part of this repository; it remains on its independent BGNAP/BDZ integration.
@@ -38,7 +39,7 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 - **Romania (RO):** seven-operator GTFS source identified with OGL-ROU-1.0 / CC BY 4.0 source licensing. The 2025/26 edition ends on 12 December 2026; the pipeline checks daily for the 2026/27 edition and requires at least 30 days of service validity.
 - **Switzerland (CH):** file-based open data terms permit free reuse with attribution, but the automated metadata/download endpoint is not yet resolved. The country remains disabled until a working endpoint is confirmed.
 
-**Slovakia (SK)** remains pending: the candidate ŽSR URL returned a non-ZIP response, so no invalid timetable was published. Other countries remain pending where redistribution rights, access, source quality, country separation or technical coverage are not yet sufficiently confirmed. A generator's software licence is never treated as a licence for the timetable data it processes.
+**New Zealand (NZ)** is published for Auckland regional rail only; do not treat it as national coverage. **Slovakia (SK)** remains pending: the candidate ŽSR URL returned a non-ZIP response, so no invalid timetable was published. Other countries remain pending where redistribution rights, access, source quality, country separation or technical coverage are not yet sufficiently confirmed. A generator's software licence is never treated as a licence for the timetable data it processes.
 
 ## Country separation and priority
 
