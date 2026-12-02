@@ -60,12 +60,36 @@ def resolve_url(dataset):
     source = dataset["source"]
     resolver = source.get("resolver")
     if resolver == "ckan_switching_gtfs":
-        today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        today_date = dt.datetime.now(dt.timezone.utc).date()
+        today = today_date.isoformat()
         catalogues = source.get("catalogues", [])
         eligible = [item for item in catalogues if item.get("effective_from", "") <= today]
-        if not eligible:
-            raise ValueError("No Swiss timetable catalogue is effective for today's date")
-        selected = max(eligible, key=lambda item: item.get("effective_from", ""))
+        upcoming = sorted(
+            (item for item in catalogues if item.get("effective_from", "") > today),
+            key=lambda item: item.get("effective_from", ""),
+        )
+        if eligible:
+            selected = max(eligible, key=lambda item: item.get("effective_from", ""))
+        elif upcoming:
+            selected = upcoming[0]
+        else:
+            raise ValueError("No Swiss timetable catalogue is available for today's date or a future effective period")
+
+        # Prefer the next officially published timetable shortly before the annual
+        # changeover, rather than publishing an almost-expired feed for a few days.
+        # The upcoming feed's own GTFS calendar is still validated below, including
+        # its service start/end dates and minimum remaining service window.
+        if upcoming:
+            next_start = dt.date.fromisoformat(upcoming[0]["effective_from"])
+            days_to_changeover = (next_start - today_date).days
+            minimum_window = int(source.get("min_service_days", 0))
+            if 0 <= days_to_changeover < minimum_window:
+                selected = upcoming[0]
+                print(
+                    f"CH: selecting upcoming official timetable {selected.get('name')} "
+                    f"{days_to_changeover} days before its effective date",
+                    flush=True,
+                )
         raw, catalogue_final_url, catalogue_last_modified = fetch_bytes(selected["catalogue_url"], 10 * 1024 * 1024)
         try:
             catalogue = json.loads(raw.decode("utf-8-sig"))
