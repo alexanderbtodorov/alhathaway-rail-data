@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T17:59:00.379305+00:00",
+  "generated_at": "2026-12-02T18:02:39.875743+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -501,7 +501,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T17:58:43.656230+00:00",
+        "at": "2026-12-02T18:02:18.232722+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -536,7 +536,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T17:58:56.349054+00:00",
+        "at": "2026-12-02T18:02:30.250379+00:00",
         "result": "failed",
         "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
       }
@@ -1591,12 +1591,16 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "attribution": "Source: Železnice Slovenskej republiky (ŽSR), national GTFS dataset via data.gov.sk. CC0 1.0; attribution retained.",
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-02T18:02:36.865463+00:00",
+        "result": "failed",
+        "error": "File is not a zip file"
+      }
     },
     {
       "country_code": "CA",
       "country_name": "Canada",
-      "status": "source_verified_not_published",
+      "status": "published",
       "enabled_for_mirroring": true,
       "transport_scope": "VIA Rail Canada intercity passenger rail services, including cross-border segments. This is not a complete feed for all Canadian commuter rail operators.",
       "source": {
@@ -1609,14 +1613,55 @@
         "max_download_bytes": 25000000,
         "check_interval_days": 1,
         "transform": "rail_only",
-        "note": "VIA Rail's official developer resources provide a free static GTFS file. The published feed includes intercity rail and some bus routes; only passenger rail route types are retained. The source listing showed a current file updated 20 November 2026 with service through 31 December 2030."
+        "note": "VIA Rail's official developer resources provide a free static GTFS file. The published feed includes intercity rail and some bus routes; only passenger rail route types are retained. The source listing showed a current file updated 20 November 2026 with service through 31 December 2030.",
+        "last_checked_at": "2026-12-02T18:02:39.875725+00:00",
+        "last_modified": "Fri, 20 Nov 2026 13:11:16 GMT"
       },
       "licence": {
         "name": "Open Government Licence – Canada (version 2.0)",
         "identifier": "OGL-CANADA-2.0",
         "url": "https://open.canada.ca/en/open-government-licence-canada"
       },
-      "attribution": "Contains information licensed under the Open Government Licence – Canada (version 2.0). Source: VIA Rail Canada."
+      "attribution": "Contains information licensed under the Open Government Licence – Canada (version 2.0). Source: VIA Rail Canada.",
+      "previous_release_asset": null,
+      "release_asset": {
+        "tag": "gtfs-CA-20261202-d93dc75b",
+        "name": "gtfs-CA-20261202.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CA-20261202-d93dc75b/gtfs-CA-20261202.zip",
+        "sha256": "d93dc75bb696f08ae96e2aea7ed30ff8eae3a817de04d27749146415c61cdd79",
+        "size_bytes": 30522,
+        "retrieved_at": "2026-12-02T18:02:39.875694+00:00",
+        "source_url": "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
+        "source_last_modified": "Fri, 20 Nov 2026 13:11:16 GMT",
+        "source_updated": null,
+        "zip_entries": 9,
+        "route_count": 18,
+        "rail_route_count": 18,
+        "service_start": "2026-01-01",
+        "service_end": "2030-12-31",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 18,
+          "trip_count": 83,
+          "stop_count": 385,
+          "stop_time_count": 1442
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 18,
+            "trip_count": 83,
+            "stop_count": 385,
+            "stop_time_count": 1442
+          }
+        }
+      },
+      "sha256": "d93dc75bb696f08ae96e2aea7ed30ff8eae3a817de04d27749146415c61cdd79",
+      "validated_at": "2026-12-02T18:02:39.875718+00:00",
+      "last_attempt": {
+        "at": "2026-12-02T18:02:39.875721+00:00",
+        "result": "published",
+        "sha256": "d93dc75bb696f08ae96e2aea7ed30ff8eae3a817de04d27749146415c61cdd79"
+      }
     }
   ],
   "priority_tiers": [
