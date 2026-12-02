@@ -678,13 +678,15 @@ def publish_dataset(dataset, today):
 
     interval_days = int(source.get("check_interval_days", 0))
     last_checked = source.get("last_checked_at")
-    if interval_days and last_checked and current_asset_exists:
+    if interval_days and last_checked:
         checked_at = dt.datetime.fromisoformat(last_checked.replace("Z", "+00:00"))
         elapsed = (dt.datetime.now(dt.timezone.utc) - checked_at).total_seconds()
         today_for_interval = dt.datetime.now(dt.timezone.utc).date().isoformat()
         current_end = (current or {}).get("service_end")
         current_not_expired = not current_end or current_end >= today_for_interval
-        if elapsed < interval_days * 86400 and current_not_expired:
+        # Apply the interval to failed/unpublished sources too. If a published
+        # asset has expired, bypass the interval and attempt an immediate refresh.
+        if elapsed < interval_days * 86400 and (not current_asset_exists or current_not_expired):
             print(f"{code}: skipped; source was checked {elapsed / 86400:.1f} days ago (interval {interval_days} days)", flush=True)
             return False
 
@@ -900,12 +902,31 @@ def merge_runtime_manifest(latest_manifest, run_manifest):
         result = run_by_code.get(code)
         if not result or not latest.get("enabled_for_mirroring"):
             continue
-        same_source = source_configuration(latest.get("source")) == source_configuration(result.get("source"))
+        latest_source_config = source_configuration(latest.get("source"))
+        run_source_config = source_configuration(result.get("source"))
+        source_diff_keys = sorted(
+            key for key in set(latest_source_config) | set(run_source_config)
+            if latest_source_config.get(key) != run_source_config.get(key)
+        )
+        same_source = not source_diff_keys
         same_licence = latest.get("licence") == result.get("licence")
         same_attribution = latest.get("attribution") == result.get("attribution")
         same_scope = latest.get("transport_scope") == result.get("transport_scope")
         if not (same_source and same_licence and same_attribution and same_scope):
-            print(f"{code}: preserved newer manual source/licence configuration during manifest merge", flush=True)
+            mismatches = []
+            if source_diff_keys:
+                mismatches.append("source fields: " + ", ".join(source_diff_keys))
+            if not same_licence:
+                mismatches.append("licence")
+            if not same_attribution:
+                mismatches.append("attribution")
+            if not same_scope:
+                mismatches.append("transport_scope")
+            print(
+                f"{code}: preserved newer manual source/licence configuration during manifest merge "
+                f"({'; '.join(mismatches)})",
+                flush=True,
+            )
             continue
         for field in runtime_dataset_fields:
             if field in result:
@@ -968,7 +989,9 @@ def main():
         try:
             publish_dataset(dataset, today)
         except Exception as exc:
-            dataset["last_attempt"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "failed", "error": str(exc)[:1000]}
+            attempt_at = dt.datetime.now(dt.timezone.utc).isoformat()
+            dataset["last_attempt"] = {"at": attempt_at, "result": "failed", "error": str(exc)[:1000]}
+            dataset.setdefault("source", {})["last_checked_at"] = attempt_at
             asset = dataset.get("release_asset") or {}
             today_iso = dt.datetime.now(dt.timezone.utc).date().isoformat()
             if asset.get("service_end") and asset["service_end"] < today_iso:
