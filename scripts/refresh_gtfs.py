@@ -388,6 +388,33 @@ def csv_text(records, predicate=None):
             writer.writerow(row)
     return buffer.getvalue().encode("utf-8")
 
+def extract_nested_gtfs(payload, member_paths):
+    """Extract one or more nested GTFS ZIPs from a publisher's outer bundle."""
+    extracted = []
+    with zipfile.ZipFile(io.BytesIO(payload)) as outer:
+        entries = {
+            name.replace("\\", "/").lower(): name
+            for name in outer.namelist()
+            if not name.endswith("/")
+        }
+        for member_path in member_paths:
+            wanted = member_path.replace("\\", "/").strip("/").lower()
+            matches = [
+                original for normalized, original in entries.items()
+                if normalized == wanted or normalized.endswith("/" + wanted)
+            ]
+            if len(matches) != 1:
+                raise ValueError(
+                    f"Expected exactly one nested GTFS archive for {member_path!r}; "
+                    f"found {len(matches)}"
+                )
+            nested = outer.read(matches[0])
+            if len(nested) < 1000 or nested[:2] != b"PK":
+                raise ValueError(f"Nested member {matches[0]!r} is not a valid ZIP archive")
+            extracted.append(nested)
+    return extracted
+
+
 def merge_gtfs_feeds(payloads):
     """Merge several standard GTFS ZIP feeds, namespace IDs, and deduplicate identical stops."""
     if len(payloads) < 2:
@@ -619,6 +646,21 @@ def publish_dataset(dataset, today):
         print(f"{code}: downloading {url}", flush=True)
         payload, final_url, last_modified = fetch_bytes(url, limit)
         print(f"{code}: downloaded {len(payload)} bytes; validating", flush=True)
+    nested_members = source.get("nested_gtfs_members") or []
+    if nested_members:
+        if download_urls:
+            raise ValueError("nested_gtfs_members cannot be combined with download_urls")
+        nested_payloads = extract_nested_gtfs(payload, nested_members)
+        if len(nested_payloads) > 1:
+            payload, merge_stats = merge_gtfs_feeds(nested_payloads)
+            transform_stats["merge"] = merge_stats
+        else:
+            payload = nested_payloads[0]
+        print(
+            f"{code}: extracted {len(nested_payloads)} nested GTFS feed(s); "
+            f"merged size {len(payload)} bytes",
+            flush=True,
+        )
     if source.get("transform") == "rail_only":
         payload, rail_stats = filter_rail_gtfs(payload, source.get("extra_rail_types", []))
         transform_stats["rail_filter"] = rail_stats
