@@ -59,4 +59,4 @@ A source feed is not marked as published until all applicable checks pass:
 6. Source URL, retrieval time, source update date, licence and attribution are recorded.
 7. SHA-256 checksum is calculated and stored in the manifest.
 
-See [ATTRIBUTION.md](ATTRIBUTION.md) for verified source references and reuse notices. Countries with pending licences, source access or country partitioning remain disabled and are not exposed as available feeds. See `scripts/refresh_gtfs.py` and `.github/workflows/refresh-gtfs.yml` for the automated publishing process.
+See [ATTRIBUTION.md](ATTRIBUTION.md) for verified source references and reuse notices. Countries with pending licences, source access or country partitioning remain disabled and are not exposed as available feeds. The current roadmap also includes Switzerland, Ireland, Poland and Spain, with Norway, Denmark, Sweden, Germany and the United Kingdom queued behind their access/merge requirements. See `scripts/refresh_gtfs.py` and `.github/workflows/refresh-gtfs.yml` for the automated publishing process.
