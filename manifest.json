@@ -1569,8 +1569,8 @@
     {
       "country_code": "SK",
       "country_name": "Slovakia",
-      "status": "source_verified_not_published",
-      "enabled_for_mirroring": true,
+      "status": "pending_download_format_confirmation",
+      "enabled_for_mirroring": false,
       "transport_scope": "ŽSR national passenger rail timetable; the published GTFS is filtered to passenger railway route types only.",
       "source": {
         "publisher": "Železnice Slovenskej republiky (ŽSR)",
@@ -1583,7 +1583,7 @@
         "check_interval_days": 1,
         "min_service_days": 30,
         "transform": "rail_only",
-        "note": "Official data.gov.sk catalogue metadata identifies CC0 1.0. A secondary catalogue reports CC BY 1.0 for the current feed; attribution is retained as a precaution. The catalogue metadata is older than the direct ŽSR feed endpoint, so the pipeline validates the actual service period and will not publish a feed with fewer than 30 days remaining."
+        "note": "The candidate direct ŽSR URL returned a 221,763-byte response that is not a ZIP/GTFS archive. The official data.gov.sk catalogue lists CC0 1.0, but the live download endpoint and current timetable format must be confirmed before enabling mirroring."
       },
       "licence": {
         "name": "CC0 1.0 Universal (official data.gov.sk catalogue; attribution retained as a precaution)",
@@ -1591,11 +1591,7 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "attribution": "Source: Železnice Slovenskej republiky (ŽSR), national GTFS dataset via data.gov.sk. CC0 1.0; attribution retained.",
-      "last_attempt": {
-        "at": "2026-12-02T18:02:36.865463+00:00",
-        "result": "failed",
-        "error": "File is not a zip file"
-      }
+      "last_attempt": null
     },
     {
       "country_code": "CA",
