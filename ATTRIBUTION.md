@@ -160,6 +160,9 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 ## Approved sources awaiting automated publication
 
+## Approved sources awaiting a sufficiently long current timetable
+
+
 ### Australia — AU (Victoria, South East Queensland and Adelaide only)
 
 - Publishers: Department of Transport and Planning, Victoria (Transport Victoria); Department of Transport and Main Roads / Translink, Queensland; Department for Infrastructure and Transport / Adelaide Metro, South Australia.
@@ -168,11 +171,11 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
   - [Translink open data](https://translink.com.au/about-translink/open-data) · [South East Queensland GTFS ZIP](https://gtfsrt.api.translink.com.au/gtfs/SEQ_SCH_GTFS.zip)
   - [Adelaide Metro developer information](https://www.adelaidemetro.com.au/developer-info) · [Current GTFS ZIP](https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip)
 - Licence: all three publishers make these datasets available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
-- The Victoria outer ZIP contains separate operational folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Tram), and bus/coach modes. The Al Hathaway pipeline extracts only `1/google_transit.zip` and `2/google_transit.zip`, then merges those two rail feeds with the Translink SEQ GTFS and Adelaide Metro GTFS. All four inputs are filtered to passenger railway services; bus, tram, light rail and ferry services are excluded.
+- The Victoria outer ZIP contains separate operational folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Metropolitan Tram), and bus/coach modes. The Al Hathaway pipeline extracts only `1/google_transit.zip` and `2/google_transit.zip`, then merges those two rail feeds with the Translink SEQ GTFS and Adelaide Metro GTFS. All four inputs are filtered to passenger railway services; bus, tram, light rail and ferry services are excluded.
+- The validated 2 December 2026 release contains **101 passenger rail routes, 34,688 trips, 1,010 stops and 704,217 stop-time records**, with service from 25 November 2026 through 9 April 2027.
 - The combined source is refreshed weekly. **Coverage limitation:** this is partial Australian coverage for Victoria, South East Queensland and metropolitan Adelaide only. Other states and territories are not included.
-- Planned attribution: **Sources: Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia – CC BY 4.0. Modified by extracting and merging passenger rail subfeeds only. Source agencies do not endorse this derived service.**
+- Attribution: **Sources: Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia – CC BY 4.0. Modified by extracting and merging passenger rail subfeeds only. Source agencies do not endorse this derived service.**
 
-## Approved sources awaiting a sufficiently long current timetable
 
 ### Croatia — HR
 
@@ -194,7 +197,6 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 ## Sources not mirrored pending rights, access or technical confirmation
 - **Estonia (EE):** Transpordiamet's official open data is free to reuse with attribution and may not be older than 7 days in public applications. However, the official [Public Transport Register Open Data page](https://transpordiamet.static.live.vportal.ee/uhistranspordi-infosusteem) points to peatus.ee/gtfs, whose documented GTFS ZIP route currently redirects to an application-closed page. No community mirror is used until its freshness and redistribution terms can be independently verified.
 
-- **Switzerland (CH):** [National GTFS timetable](https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020). [Terms of use](https://opentransportdata.swiss/en/terms-of-use/) allow free file-based reuse without registration or payment, subject to attribution and updating the raw data at the same frequency. Automated metadata discovery has not yet resolved a working download endpoint; the feed remains disabled until that endpoint is confirmed.
 - **Serbia (RS):** the community [GTFS generator](https://gitlab.com/vekejsn/gtfs-generators) exposes a candidate feed for Srbija Voz, but no explicit redistribution licence for the underlying timetable data has been confirmed. The generator's software licence does not license the source timetable. [Official Srbija Voz planner](https://w3.srbvoz.rs/).
 - **Türkiye (TR):** the community TCDD GTFS generator does not grant redistribution rights for the underlying TCDD timetable data. The feed is not mirrored until the data owner confirms reuse. [Official TCDD planner](https://www.tcddtasimacilik.gov.tr/).
 - **France (FR):** SNCF timetable data is available under ODbL 1.0 plus specific National Access Point conditions. Those conditions include republication obligations for certain derived databases. It is not mirrored until a compliant publication path is confirmed. [Dataset](https://transport.data.gouv.fr/datasets/horaires-sncf) · [ODbL conditions](https://doc.transport.data.gouv.fr/le-point-d-acces-national/cadre-juridique/conditions-dutilisation-des-donnees/licence-odbl).
