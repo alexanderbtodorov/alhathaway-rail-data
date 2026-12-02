@@ -50,7 +50,8 @@
     "US",
     "CA",
     "NZ",
-    "AU"
+    "AU",
+    "TW"
   ],
   "excluded_countries": {
     "BG": {
@@ -2141,6 +2142,34 @@
         "url": "https://github.com/user-attachments/files/24483097/Response.-.26-FOI-00215.pdf"
       },
       "attribution": "Source: Amtrak GTFS Schedule Feed, filtered to agency 'Amtrak' and passenger rail services only. Reuse based on Amtrak's written FOIA response 26-FOI-00215 (7 January 2026), subject to the condition that the use benefits Amtrak and drives consumer engagement. The Al Hathaway World Railway Navigator links directly to Amtrak's official ticketing page. Amtrak does not endorse this derived service."
+    },
+    {
+      "country_code": "TW",
+      "country_name": "Taiwan",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "National Taiwan passenger-rail services represented in the TDX multimodal feed, including the rail operators supplied with route_type 2 or extended passenger-rail route types. Metro, bus, ferry and other non-rail modes are excluded. This does not claim coverage of every tourist or heritage railway.",
+      "source": {
+        "publisher": "Ministry of Transportation and Communications, Taiwan – Transportation Data eXchange (TDX)",
+        "page_url": "https://data.gov.tw/en/datasets/161155",
+        "download_url": "https://gtfs-source-feeds.transit.land/taiwan-tdx.zip",
+        "mirror_page": "https://www.transit.land/data/feeds/f-tdx~tw",
+        "terms_url": "https://tdx.transportdata.tw/term",
+        "format": "National multimodal GTFS static ZIP, distributed through the public Transitland feed mirror",
+        "update_frequency": "Transitland mirror refreshed daily; underlying TDX source updates every 4 hours",
+        "timezone": "Asia/Taipei",
+        "max_download_bytes": 600000000,
+        "check_interval_days": 1,
+        "min_service_days": 30,
+        "transform": "rail_only",
+        "note": "Official Taiwan Ministry of Transportation and Communications TDX national GTFS. The official TDX API requires a registered token, but the public Transitland feed archive provides a static mirror at https://gtfs-source-feeds.transit.land/taiwan-tdx.zip; Transitland fetches the source using its own token and removes two oversized GTFS-Fares v2 tables. The latest indexed mirror version fetched 1 December 2026 covers 1 November 2026 through 28 January 2027. The Al Hathaway pipeline retains passenger rail route types only; metro, bus, ferry, taxi and other non-rail services are excluded. Daily validation is configured. Required attribution text: Ministry of Transportation and Communications Transportation Data Circulation Service Platform."
+      },
+      "licence": {
+        "name": "Taiwan Open Government Data License, Version 1.0",
+        "identifier": "TW-OGDL-1.0",
+        "url": "https://tdx.transportdata.tw/term"
+      },
+      "attribution": "Source: Ministry of Transportation and Communications Transportation Data Circulation Service Platform (TDX), Taiwan. Reused under the Taiwan Open Government Data License, Version 1.0; downloaded through the public Transitland static GTFS mirror. Modified by filtering the national multimodal GTFS to passenger rail services. Required attribution: Ministry of Transportation and Communications Transportation Data Circulation Service Platform."
     }
   ],
   "priority_tiers": [
