@@ -30,14 +30,18 @@
     "BE",
     "NL",
     "FI",
+    "LV",
+    "LT",
+    "SK",
     "DE",
     "PL",
     "IE",
     "ES",
+    "PT",
+    "MD",
     "IT",
     "FR",
     "CZ",
-    "SK",
     "DK",
     "SE",
     "NO",
@@ -1153,6 +1157,123 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": null
+    },
+    {
+      "country_code": "LV",
+      "country_name": "Latvia",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Vivi domestic passenger railway timetable; national rail-only GTFS.",
+      "source": {
+        "publisher": "VSIA Autotransporta direkcija / Pasažieru vilciens (Vivi)",
+        "page_url": "https://data.gov.lv/dati/eng/dataset/iekszemes-dzelzcela-vilcienu-kustibas-saraksts-gtfs-formata",
+        "operator_open_data_page": "https://www.vivi.lv/lv/sadarbiba/atvertie-dati/",
+        "download_url": "https://www.vivi.lv/uploads/GTFS.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "monthly",
+        "timezone": "Europe/Riga",
+        "max_download_bytes": 50000000,
+        "service_end": "2026-12-12",
+        "note": "Official domestic passenger rail GTFS, CC0 1.0. The currently catalogued feed covers 14 Dec 2025–12 Dec 2026; the next timetable must be picked up when published."
+      },
+      "licence": {
+        "name": "Creative Commons Zero 1.0 Universal",
+        "identifier": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": "Source: Vivi / VSIA Autotransporta direkcija (CC0 1.0).",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "MD",
+      "country_name": "Moldova",
+      "status": "pending_download_endpoint_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "CFM passenger railway GTFS published by e-orar.md; current feed includes five passenger train groups.",
+      "source": {
+        "publisher": "Calea Ferată din Moldova (CFM), distributed by e-orar.md",
+        "page_url": "https://e-orar.md/en/network/open-data/",
+        "terms_page": "https://e-orar.md/en/network/operator/",
+        "download_url": null,
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Chisinau",
+        "access_mode": "public_download_link_needs_resolution",
+        "service_period": "2026-11-22 to 2027-12-31",
+        "note": "The publisher says reuse is permitted with attribution under Moldova Law No. 305/2012 and that the CFM archive downloads from a stable URL, but the exact direct download URL could not be resolved. Do not invent a URL."
+      },
+      "licence": {
+        "name": "Moldova Law No. 305/2012 on the reuse of public sector information (as stated by e-orar.md)",
+        "identifier": "MD-305-2012",
+        "url": "https://e-orar.md/en/network/operator/"
+      },
+      "attribution": "Source: Calea Ferată din Moldova (CFM) via e-orar.md."
+    },
+    {
+      "country_code": "PT",
+      "country_name": "Portugal",
+      "status": "pending_licence_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "Comboios de Portugal (CP) passenger railway GTFS; Fertagus is a separate, smaller open-data feed.",
+      "source": {
+        "publisher": "Comboios de Portugal (CP)",
+        "page_url": "https://www.cp.pt/",
+        "feed_catalogue": "https://www.transit.land/data/feeds/f-eyc-cp",
+        "download_url": "https://publico.cp.pt/gtfs/gtfs.zip",
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Lisbon",
+        "note": "Current CP GTFS is available and covers passenger rail, but the official publisher's licence is not indicated. Do not mirror until terms are confirmed. Fertagus has a separate CC BY 4.0 feed but does not represent the national network."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution and redistribution permission pending confirmation from CP."
+    },
+    {
+      "country_code": "LT",
+      "country_name": "Lithuania",
+      "status": "pending_source_licence_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "LTG Link passenger railway GTFS candidate.",
+      "source": {
+        "publisher": "LTG Link via community GTFS mirror",
+        "page_url": "https://sites.gtfs.zone/countries/lt/",
+        "download_url": "https://jbb.ghsq.de/gtfs/lt-ltglink.gtfs.zip",
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Vilnius",
+        "note": "A current feed is listed in a community catalogue, but the primary publisher's redistribution licence and a stable direct source endpoint have not been confirmed."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution and redistribution permission pending confirmation from LTG Link."
+    },
+    {
+      "country_code": "SK",
+      "country_name": "Slovakia",
+      "status": "pending_rail_feed_discovery",
+      "enabled_for_mirroring": false,
+      "transport_scope": "ZSSK passenger railway timetable; a national rail-only GTFS source has not yet been confirmed.",
+      "source": {
+        "publisher": "Železničná spoločnosť Slovensko (ZSSK)",
+        "page_url": "https://www.zssk.sk/en/",
+        "format": "GTFS or official timetable export",
+        "timezone": "Europe/Bratislava",
+        "note": "Community catalogues currently expose several bus feeds but no confirmed current national ZSSK railway GTFS feed."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution and redistribution permission pending confirmation from ZSSK."
     }
   ],
   "priority_tiers": [
@@ -1201,7 +1322,8 @@
         "EE",
         "LV",
         "LT",
-        "IS"
+        "IS",
+        "MD"
       ]
     },
     {
