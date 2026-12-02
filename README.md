@@ -21,13 +21,11 @@ The repository and all selected data sources must remain free to use. No paid se
 
 Each country is a separate dataset and a separate country selection in the website. Benelux is not a combined dataset.
 
-Initial mirroring priority:
-1. Luxembourg (`LU`)
-2. Belgium (`BE`)
-3. Netherlands (`NL`) — NS railway feed
-4. Finland (`FI`)
-5. Greece (`GR`)
-6. North Macedonia (`MK`)
+Initial mirroring priority is now the Balkans and Bulgaria's neighbours: Serbia, Romania, Greece, North Macedonia, Türkiye, Montenegro, Bosnia and Herzegovina, Croatia, Slovenia, Hungary and Austria. The repository's `country_order` and `priority_tiers` are the machine-readable priority register.
+
+Currently enabled additional candidates include Slovenia (official DUJPP GTFS, CC BY-SA 4.0) and Austria (ÖBB GTFS, CC BY 4.0). Both multimodal feeds are reduced to rail-only before publication. Serbia, Croatia, Hungary, Montenegro, Bosnia and Herzegovina and Türkiye are registered but remain disabled until source access and redistribution terms are confirmed.
+
+The Czech national rail GTFS is registered as a candidate; its producer's own terms need confirmation before mirroring.
 
 France (`FR`) is queued pending review of the ODbL-specific conditions. Romania, Croatia and Türkiye remain pending until redistribution rights for the underlying timetable data are confirmed.
 
@@ -61,4 +59,4 @@ A source feed is not marked as published until all applicable checks pass:
 6. Source URL, retrieval time, source update date, licence and attribution are recorded.
 7. SHA-256 checksum is calculated and stored in the manifest.
 
-See [ATTRIBUTION.md](ATTRIBUTION.md) for verified source references and reuse notices. See `scripts/refresh_gtfs.py` and `.github/workflows/refresh-gtfs.yml` for the automated publishing process.
+See [ATTRIBUTION.md](ATTRIBUTION.md) for verified source references and reuse notices. Countries with pending licences, source access or country partitioning remain disabled and are not exposed as available feeds. See `scripts/refresh_gtfs.py` and `.github/workflows/refresh-gtfs.yml` for the automated publishing process.
