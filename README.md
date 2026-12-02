@@ -35,6 +35,8 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 
 ## Countries being prepared
 
+- **Denmark (DK):** official Rejseplanen static GTFS is verified under CC BY 4.0, with a public download URL and an approximately 14-day update cycle. The feed is multimodal and will be filtered to passenger rail; publication is pending automated ZIP/GTFS validation and a 30-day minimum service window.
+
 - **Croatia (HR):** official HŽPP GTFS and CC BY reuse terms are identified. The currently available annual feed has fewer than 30 days remaining, so publication waits for the replacement timetable.
 - **Romania (RO):** seven-operator GTFS source identified with OGL-ROU-1.0 / CC BY 4.0 source licensing. The 2025/26 edition ends on 12 December 2026; the pipeline checks daily for the 2026/27 edition and requires at least 30 days of service validity.
 - **Switzerland (CH):** file-based open data terms permit free reuse with attribution, but the automated metadata/download endpoint is not yet resolved. The country remains disabled until a working endpoint is confirmed.
