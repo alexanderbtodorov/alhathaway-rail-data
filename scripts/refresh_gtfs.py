@@ -21,7 +21,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "manifest.json"
 DIST = ROOT / "dist"
 USER_AGENT = "AlHathaway-Rail-Data/1.0 (+https://alhathaway.net/trains/)"
-RAIL_TYPES = {2, *range(100, 118)}
+# Include standard/extended rail plus urban-rail/S-Bahn route classes; exclude metro/underground and tram.
+RAIL_TYPES = {2, *range(100, 118), 400, 403, 404}
 REQUIRED = ("agency.txt", "stops.txt", "routes.txt", "trips.txt", "stop_times.txt")
 MAX_DEFAULT = 100 * 1024 * 1024
 
