@@ -876,7 +876,12 @@ def source_configuration(source):
         "last_checked_at", "last_modified", "source_updated",
         "selected_timetable", "selected_resource_date",
     }
-    return {key: value for key, value in (source or {}).items() if key not in runtime_fields}
+    source = source or {}
+    # Resolver-based sources write their resolved download URL back into the
+    # run manifest. It is runtime state, not a manual source configuration.
+    if source.get("resolver"):
+        runtime_fields.add("download_url")
+    return {key: value for key, value in source.items() if key not in runtime_fields}
 
 
 def merge_runtime_manifest(latest_manifest, run_manifest):
