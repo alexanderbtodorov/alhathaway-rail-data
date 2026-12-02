@@ -1082,26 +1082,29 @@
     {
       "country_code": "DE",
       "country_name": "Germany",
-      "status": "pending_feed_merge",
-      "enabled_for_mirroring": false,
-      "transport_scope": "Free GTFS feeds for long-distance and regional rail are published separately, each with a rolling seven-day validity.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "National long-distance and regional passenger rail across Germany, including S-Bahn and non-federal rail; buses, trams and metro are excluded.",
       "source": {
         "publisher": "GTFS.DE / DELFI e.V.",
         "page_url": "https://www.gtfs.de/en/feeds/",
-        "long_distance_url": "https://download.gtfs.de/germany/fv_free/latest.zip",
-        "regional_rail_url": "https://download.gtfs.de/germany/rv_free/latest.zip",
-        "format": "GTFS static ZIP",
+        "download_urls": [
+          "https://download.gtfs.de/germany/fv_free/latest.zip",
+          "https://download.gtfs.de/germany/rv_free/latest.zip"
+        ],
+        "format": "GTFS static ZIP (two source feeds merged before rail filtering)",
         "update_frequency": "daily",
         "timezone": "Europe/Berlin",
-        "max_download_bytes": 100000000,
-        "note": "Both feeds are free under Creative Commons 4.0 and cover the next seven days. The two rail feeds must be merged safely before exposing a national Germany feed."
+        "max_download_bytes": 25000000,
+        "transform": "rail_only",
+        "note": "The two free GTFS.DE feeds cover national long-distance rail and regional rail separately. They are published under CC BY 4.0. The source pages state that the feeds are generated from the DELFI NeTEx dataset and do not guarantee completeness or correctness. Merge the two rail feeds, deduplicate identical stops, namespace source-specific IDs, then retain passenger rail route types only."
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
         "identifier": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "attribution": "Source: GTFS.DE / DELFI e.V. – CC BY 4.0.",
+      "attribution": "Timetable data: DELFI e.V., distributed via GTFS.DE; CC BY 4.0. Source ZIP attributions (including OpenStreetMap contributors) are retained. Adapted by merging long-distance and regional rail GTFS and filtering to passenger rail services.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
