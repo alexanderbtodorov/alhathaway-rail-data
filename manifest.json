@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02",
+  "generated_at": "2026-12-02T12:56:01.467218+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -32,7 +32,7 @@
     {
       "country_code": "LU",
       "country_name": "Luxembourg",
-      "status": "source_verified_not_published",
+      "status": "published",
       "enabled_for_mirroring": true,
       "transport_scope": "Multimodal national public-transport GTFS; the website exposes only rail services.",
       "source": {
@@ -40,11 +40,16 @@
         "page_url": "https://data.public.lu/en/datasets/horaires-et-arrets-des-transport-publics-gtfs/",
         "catalogue_url": "https://data.public.lu/api/1/datasets/horaires-et-arrets-des-transport-publics-gtfs/",
         "resolver": "data_public_lu_latest",
-        "download_url": null,
+        "download_url": "https://download.data.public.lu/resources/horaires-et-arrets-des-transport-publics-gtfs/20261126-054921/gtfs-20261125-20261231.zip",
         "format": "GTFS static ZIP",
         "update_frequency": "weekly",
         "timezone": "Europe/Luxembourg",
-        "max_download_bytes": 50000000
+        "max_download_bytes": 50000000,
+        "source_updated": "2026-11-26T05:49:23.999000+00:00",
+        "service_start": "2026-11-25",
+        "service_end": "2026-12-31",
+        "last_checked_at": "2026-12-02T12:55:44.976717+00:00",
+        "last_modified": "Thu, 26 Nov 2026 05:49:22 GMT"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -52,16 +57,35 @@
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
       "attribution": "Source: Administration des transports publics – Open Data – {dataset_update_date}",
-      "release_asset": null,
+      "release_asset": {
+        "tag": "gtfs-LU-20261202-25dc4dd9",
+        "name": "gtfs-LU-20261202.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-LU-20261202-25dc4dd9/gtfs-LU-20261202.zip",
+        "sha256": "25dc4dd98b3d9dab483d0664ee7d17a64dc3da9cf9b4c06cac222cd5106f0e8a",
+        "size_bytes": 18366213,
+        "retrieved_at": "2026-12-02T12:55:44.976680+00:00",
+        "source_url": "https://download.data.public.lu/resources/horaires-et-arrets-des-transport-publics-gtfs/20261126-054921/gtfs-20261125-20261231.zip",
+        "source_last_modified": "Thu, 26 Nov 2026 05:49:22 GMT",
+        "source_updated": "2026-11-26T05:49:23.999000+00:00",
+        "zip_entries": 10,
+        "route_count": 711,
+        "rail_route_count": 5,
+        "service_start": "2026-11-25",
+        "service_end": "2026-12-31"
+      },
       "previous_release_asset": null,
-      "sha256": null,
-      "validated_at": null,
-      "last_attempt": null
+      "sha256": "25dc4dd98b3d9dab483d0664ee7d17a64dc3da9cf9b4c06cac222cd5106f0e8a",
+      "validated_at": "2026-12-02T12:55:44.976710+00:00",
+      "last_attempt": {
+        "at": "2026-12-02T12:55:44.976713+00:00",
+        "result": "published",
+        "sha256": "25dc4dd98b3d9dab483d0664ee7d17a64dc3da9cf9b4c06cac222cd5106f0e8a"
+      }
     },
     {
       "country_code": "BE",
       "country_name": "Belgium",
-      "status": "source_verified_not_published",
+      "status": "published",
       "enabled_for_mirroring": true,
       "transport_scope": "National NMBS-SNCB railway timetable (rail operator feed only).",
       "source": {
@@ -71,7 +95,9 @@
         "format": "GTFS static ZIP",
         "update_frequency": "daily",
         "timezone": "Europe/Brussels",
-        "max_download_bytes": 50000000
+        "max_download_bytes": 50000000,
+        "last_checked_at": "2026-12-02T12:55:52.523407+00:00",
+        "last_modified": "Wed, 02 Dec 2026 00:12:52 GMT"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -79,11 +105,30 @@
         "url": "https://data.belgianmobility.io/en/terms.html"
       },
       "attribution": "Source: NMBS-SNCB – Open Data – {dataset_update_date}",
-      "release_asset": null,
+      "release_asset": {
+        "tag": "gtfs-BE-20261202-1393d10a",
+        "name": "gtfs-BE-20261202.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-BE-20261202-1393d10a/gtfs-BE-20261202.zip",
+        "sha256": "1393d10a55f03f2c811d7e1ad0c9a5feaaa842d112723cd7713175c29622add4",
+        "size_bytes": 7472547,
+        "retrieved_at": "2026-12-02T12:55:52.523371+00:00",
+        "source_url": "https://opendata-discovery-gtfs-static.api.production.belgianmobility.io/api/gtfs/feed/nmbssncb/static",
+        "source_last_modified": "Wed, 02 Dec 2026 00:12:52 GMT",
+        "source_updated": null,
+        "zip_entries": 10,
+        "route_count": 814,
+        "rail_route_count": 752,
+        "service_start": "2026-11-29",
+        "service_end": "2027-09-30"
+      },
       "previous_release_asset": null,
-      "sha256": null,
-      "validated_at": null,
-      "last_attempt": null
+      "sha256": "1393d10a55f03f2c811d7e1ad0c9a5feaaa842d112723cd7713175c29622add4",
+      "validated_at": "2026-12-02T12:55:52.523400+00:00",
+      "last_attempt": {
+        "at": "2026-12-02T12:55:52.523404+00:00",
+        "result": "published",
+        "sha256": "1393d10a55f03f2c811d7e1ad0c9a5feaaa842d112723cd7713175c29622add4"
+      }
     },
     {
       "country_code": "NL",
@@ -110,7 +155,11 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-02T12:55:54.441959+00:00",
+        "result": "failed",
+        "error": "Missing required GTFS file(s): agency.txt, stops.txt, routes.txt, trips.txt, stop_times.txt"
+      }
     },
     {
       "country_code": "FI",
@@ -137,12 +186,16 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-02T12:55:54.496724+00:00",
+        "result": "failed",
+        "error": "HTTP Error 406: Not Acceptable"
+      }
     },
     {
       "country_code": "GR",
       "country_name": "Greece",
-      "status": "source_verified_not_published",
+      "status": "published",
       "enabled_for_mirroring": true,
       "transport_scope": "Hellenic Train GTFS feed; source aggregate includes ferry operators, and the website must expose rail services only.",
       "source": {
@@ -152,7 +205,9 @@
         "format": "GTFS static ZIP",
         "update_frequency": "source mirror updates",
         "timezone": "Europe/Athens",
-        "max_download_bytes": 50000000
+        "max_download_bytes": 50000000,
+        "last_checked_at": "2026-12-02T12:55:59.108879+00:00",
+        "last_modified": "Wed, 02 Dec 2026 01:01:17 GMT"
       },
       "licence": {
         "name": "Open Database License 1.0",
@@ -160,16 +215,35 @@
         "url": "https://opendatacommons.org/licenses/odbl/1-0/"
       },
       "attribution": "Source: Hellenic Train and associated feed contributors via Transitland; Open Database License (ODbL) 1.0.",
-      "release_asset": null,
+      "release_asset": {
+        "tag": "gtfs-GR-20261202-aec93347",
+        "name": "gtfs-GR-20261202.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-GR-20261202-aec93347/gtfs-GR-20261202.zip",
+        "sha256": "aec933474b378754d98bda9a1183b986696a065751935c8e834778b29dd7b923",
+        "size_bytes": 2736807,
+        "retrieved_at": "2026-12-02T12:55:59.108840+00:00",
+        "source_url": "https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip",
+        "source_last_modified": "Wed, 02 Dec 2026 01:01:17 GMT",
+        "source_updated": null,
+        "zip_entries": 10,
+        "route_count": 592,
+        "rail_route_count": 268,
+        "service_start": "2026-09-29",
+        "service_end": "2027-02-28"
+      },
       "previous_release_asset": null,
-      "sha256": null,
-      "validated_at": null,
-      "last_attempt": null
+      "sha256": "aec933474b378754d98bda9a1183b986696a065751935c8e834778b29dd7b923",
+      "validated_at": "2026-12-02T12:55:59.108872+00:00",
+      "last_attempt": {
+        "at": "2026-12-02T12:55:59.108875+00:00",
+        "result": "published",
+        "sha256": "aec933474b378754d98bda9a1183b986696a065751935c8e834778b29dd7b923"
+      }
     },
     {
       "country_code": "MK",
       "country_name": "North Macedonia",
-      "status": "source_verified_not_published",
+      "status": "published",
       "enabled_for_mirroring": true,
       "transport_scope": "MŽT national railway timetable.",
       "source": {
@@ -179,7 +253,9 @@
         "format": "GTFS static ZIP",
         "update_frequency": "source repository updates",
         "timezone": "Europe/Skopje",
-        "max_download_bytes": 30000000
+        "max_download_bytes": 30000000,
+        "last_checked_at": "2026-12-02T12:56:01.467193+00:00",
+        "last_modified": null
       },
       "licence": {
         "name": "Creative Commons Zero 1.0 Universal",
@@ -187,11 +263,30 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "attribution": "Source: North Macedonia Railways Transport (MŽT) GTFS project (CC0 1.0).",
-      "release_asset": null,
+      "release_asset": {
+        "tag": "gtfs-MK-20261202-1fd60f73",
+        "name": "gtfs-MK-20261202.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-MK-20261202-1fd60f73/gtfs-MK-20261202.zip",
+        "sha256": "1fd60f73da25652a1435fd369c2179b7e8d6f9d2ab5ac4384be11746f1b16d90",
+        "size_bytes": 234163,
+        "retrieved_at": "2026-12-02T12:56:01.467153+00:00",
+        "source_url": "https://raw.githubusercontent.com/deryclem/gtfs-north-macedonia/main/gtfs-north-macedonia.zip",
+        "source_last_modified": null,
+        "source_updated": null,
+        "zip_entries": 13,
+        "route_count": 5,
+        "rail_route_count": 5,
+        "service_start": "2026-09-01",
+        "service_end": "2027-12-11"
+      },
       "previous_release_asset": null,
-      "sha256": null,
-      "validated_at": null,
-      "last_attempt": null
+      "sha256": "1fd60f73da25652a1435fd369c2179b7e8d6f9d2ab5ac4384be11746f1b16d90",
+      "validated_at": "2026-12-02T12:56:01.467184+00:00",
+      "last_attempt": {
+        "at": "2026-12-02T12:56:01.467188+00:00",
+        "result": "published",
+        "sha256": "1fd60f73da25652a1435fd369c2179b7e8d6f9d2ab5ac4384be11746f1b16d90"
+      }
     },
     {
       "country_code": "FR",
