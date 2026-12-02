@@ -337,24 +337,45 @@ def csv_text(records, predicate=None):
             writer.writerow(row)
     return buffer.getvalue().encode("utf-8")
 
+def release_asset_exists(asset):
+    if not asset or not asset.get("tag") or not asset.get("name"):
+        return False
+    result = subprocess.run(
+        ["gh", "release", "view", asset["tag"], "--json", "assets"],
+        cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    if result.returncode != 0:
+        return False
+    try:
+        assets = json.loads(result.stdout or "{}").get("assets", [])
+        return any(item.get("name") == asset["name"] for item in assets)
+    except (json.JSONDecodeError, TypeError):
+        return False
+
+
 def publish_dataset(dataset, today):
     code = dataset["country_code"]
     source = dataset["source"]
+    current = dataset.get("release_asset")
+    previous = dataset.get("previous_release_asset")
+    current_asset_exists = release_asset_exists(current)
+
     interval_days = int(source.get("check_interval_days", 0))
     last_checked = source.get("last_checked_at")
-    if interval_days and last_checked:
+    if interval_days and last_checked and current_asset_exists:
         checked_at = dt.datetime.fromisoformat(last_checked.replace("Z", "+00:00"))
         elapsed = (dt.datetime.now(dt.timezone.utc) - checked_at).total_seconds()
         if elapsed < interval_days * 86400:
             print(f"{code}: skipped; source was checked {elapsed / 86400:.1f} days ago (interval {interval_days} days)", flush=True)
             return False
+
     limit = int(source.get("max_download_bytes", MAX_DEFAULT))
     url, source_update = resolve_url(dataset)
     print(f"{code}: downloading {url}", flush=True)
     payload, final_url, last_modified = fetch_bytes(url, limit)
     print(f"{code}: downloaded {len(payload)} bytes; validating", flush=True)
     transform_stats = {}
-    if source.get('transform') == 'rail_only':
+    if source.get("transform") == "rail_only":
         payload, transform_stats = filter_rail_gtfs(payload)
     if len(payload) < 1000 or payload[:2] != b"PK":
         raise ValueError("Source did not return a ZIP archive")
@@ -363,21 +384,10 @@ def publish_dataset(dataset, today):
     if stats.get("service_end") and stats["service_end"] < today_iso:
         raise ValueError(f"GTFS service period already ended on {stats['service_end']}")
     digest = hashlib.sha256(payload).hexdigest()
-    current = dataset.get("release_asset")
-    current_tag = current.get("tag") if current else None
-    current_name = current.get("name") if current else None
-    current_release = subprocess.run(
-        ["gh", "release", "view", current_tag, "--json", "assets"],
-        cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-    ) if current_tag else None
-    current_asset_exists = False
-    if current_release and current_release.returncode == 0:
-        try:
-            current_assets = json.loads(current_release.stdout or "{}").get("assets", [])
-            current_asset_exists = any(asset.get("name") == current_name for asset in current_assets)
-        except (json.JSONDecodeError, TypeError):
-            current_asset_exists = False
+
     if current and current.get("sha256") == digest and current_asset_exists:
+        if previous and not release_asset_exists(previous):
+            dataset["previous_release_asset"] = None
         dataset["status"] = "published"
         dataset["last_attempt"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "unchanged", "sha256": digest}
         source["last_checked_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -391,7 +401,7 @@ def publish_dataset(dataset, today):
     tag = f"gtfs-{code}-{today}-{digest[:8]}"
     licence = dataset.get("licence", {}).get("identifier") or "licence-pending"
     attribution = dataset.get("attribution", "")
-    notes = "\n".join([
+    notes = "\\n".join([
         f"Country: {dataset['country_name']} ({code})",
         f"Source: {source.get('publisher', 'Unknown')}",
         f"Source URL: {final_url}",
@@ -417,9 +427,14 @@ def publish_dataset(dataset, today):
             print(f"{code}: reusing existing immutable release {tag}", flush=True)
     else:
         run_gh(["release", "create", tag, str(asset_path), "--title", f"{dataset['country_name']} GTFS {today}", "--notes", notes])
+
     release_url = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'alexanderbtodorov/alhathaway-rail-data')}/releases/download/{tag}/{asset_name}"
-    old = dataset.get("release_asset")
-    dataset["previous_release_asset"] = old
+    if current and current_asset_exists:
+        dataset["previous_release_asset"] = current
+    elif previous and release_asset_exists(previous):
+        dataset["previous_release_asset"] = previous
+    else:
+        dataset["previous_release_asset"] = None
     dataset["release_asset"] = {
         "tag": tag, "name": asset_name, "url": release_url, "sha256": digest,
         "size_bytes": len(payload), "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -440,27 +455,31 @@ def publish_dataset(dataset, today):
 def prune_releases(manifest):
     result = run_gh(["release", "list", "--limit", "200", "--json", "tagName,createdAt,publishedAt"], capture=True)
     releases = json.loads(result.stdout or "[]")
-    current_by_country = {}
+    protected_by_country = {}
     for dataset in manifest.get("datasets", []):
         code = dataset.get("country_code")
-        tag = (dataset.get("release_asset") or {}).get("tag")
-        if code and tag:
-            current_by_country[code] = tag
+        if not code:
+            continue
+        protected = protected_by_country.setdefault(code, set())
+        for field in ("release_asset", "previous_release_asset"):
+            tag = (dataset.get(field) or {}).get("tag")
+            if tag:
+                protected.add(tag)
+
     by_country = {}
     for item in releases:
         tag = item.get("tagName", "")
-        match = re.match(r"^gtfs-([A-Z]{2})-\\d{8}-", tag)
+        match = re.match(r"^gtfs-([A-Z]{2})-[0-9]{8}-", tag)
         if match:
             by_country.setdefault(match.group(1), []).append(item)
+
     for code, country_releases in by_country.items():
         country_releases.sort(
             key=lambda item: (item.get("createdAt") or item.get("publishedAt") or "", item.get("tagName", "")),
             reverse=True,
         )
-        keep = set()
-        current_tag = current_by_country.get(code)
-        if current_tag and any(item.get("tagName") == current_tag for item in country_releases):
-            keep.add(current_tag)
+        available = {item.get("tagName", "") for item in country_releases}
+        keep = protected_by_country.get(code, set()) & available
         for item in country_releases:
             if len(keep) >= 2:
                 break
