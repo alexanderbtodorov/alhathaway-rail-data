@@ -227,3 +227,36 @@ Bulgaria is intentionally excluded from this repository. The website continues t
 - The official 2027 GTFS dataset is documented at [opentransportdata.swiss](https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020), with timetable coverage from 13 December 2026 to 11 December 2027 and a stated twice-weekly update interval.
 - The [Open Data Terms of Use](https://opentransportdata.swiss/en/terms-of-use/) allow file-based reuse without payment or registration, subject to attribution and keeping data current.
 - The CKAN API returned HTTP 403 from GitHub Actions, so this source is currently disabled. It will not be retried on every daily run until a reliable download endpoint is confirmed.
+
+
+## Latvia — LV
+
+- Publisher/data owner: VSIA Autotransporta direkcija / Pasažieru vilciens (Vivi).
+- Dataset: [Domestic railway timetable in GTFS format](https://data.gov.lv/dati/eng/dataset/iekszemes-dzelzcela-vilcienu-kustibas-saraksts-gtfs-formata).
+- Official operator page: [Vivi open data](https://www.vivi.lv/lv/sadarbiba/atvertie-dati/).
+- Download: [Vivi GTFS](https://www.vivi.lv/uploads/GTFS.zip).
+- Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- The current catalogued timetable covers 14 December 2025 through 12 December 2026 and is updated monthly. The feed is enabled while current; the next timetable must replace it when published.
+- Attribution: **Source: Vivi / VSIA Autotransporta direkcija (CC0 1.0).**
+
+## Moldova — MD (pending direct URL resolution)
+
+- Publisher/data owner: Calea Ferată din Moldova (CFM), distributed by [e-orar.md](https://e-orar.md/en/network/open-data/).
+- The current passenger-rail GTFS is version 1.0.11, valid 22 November 2026 through 31 December 2027, and contains five passenger train groups.
+- [e-orar.md terms and project legal framework](https://e-orar.md/en/network/operator/) state that reuse of public timetables is permitted with attribution under Moldova Law No. 305/2012.
+- The open-data page says the archive is directly downloadable from a stable URL, but the exact link could not be resolved. Status: **not mirrored until the direct URL is confirmed**.
+- Attribution: **Source: Calea Ferată din Moldova (CFM) via e-orar.md.**
+
+## Portugal — PT (pending licence)
+
+- Publisher: Comboios de Portugal (CP).
+- Current feed: [CP GTFS](https://publico.cp.pt/gtfs/gtfs.zip); catalogue: [Transitland CP feed](https://www.transit.land/data/feeds/f-eyc-cp).
+- The feed is current and covers CP passenger rail, but the official publisher's licence is not indicated in the available source records.
+- Fertagus publishes a separate CC BY 4.0 feed, but it does not represent the national network.
+- Status: **do not mirror the CP feed until the publisher confirms reuse terms**.
+
+## Lithuania — LT and Slovakia — SK (pending source confirmation)
+
+- **Lithuania:** a current LTG Link GTFS candidate is listed by a community catalogue, but the primary publisher's redistribution licence and a stable direct source endpoint have not been confirmed.
+- **Slovakia:** no current national ZSSK railway GTFS feed has been confirmed; the community catalogue currently lists several bus feeds, not a verified national rail feed.
+- Neither country is mirrored until a suitable source and reuse terms are verified.
