@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T20:47:27.861721+00:00",
+  "generated_at": "2026-12-02T20:52:30.881139+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -492,7 +492,8 @@
         "check_interval_days": 1,
         "min_service_days": 30,
         "transform": "rail_only",
-        "note": "The combined timetable covers seven passenger operators. Six operator datasets are published by S.C. Informatică Feroviară S.A. on data.gov.ro under OGL-ROU-1.0; Ferotrafic TFI is under CC BY 4.0. The GTFS conversion code is separately MIT-licensed. The currently available 2025/26 edition ends 12 December 2026; the pipeline checks daily and will not publish a feed until at least 30 days of service remain, allowing the 2026/27 edition to arrive."
+        "note": "The combined timetable covers seven passenger operators. Six operator datasets are published by S.C. Informatică Feroviară S.A. on data.gov.ro under OGL-ROU-1.0; Ferotrafic TFI is under CC BY 4.0. The GTFS conversion code is separately MIT-licensed. The currently available 2025/26 edition ends 12 December 2026; the pipeline checks daily and will not publish a feed until at least 30 days of service remain, allowing the 2026/27 edition to arrive.",
+        "last_checked_at": "2026-12-02T20:48:00.777674+00:00"
       },
       "licence": {
         "name": "Mixed source licences: OGL-ROU-1.0 (six operators) and CC BY 4.0 (Ferotrafic TFI)",
@@ -505,7 +506,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T20:43:20.952984+00:00",
+        "at": "2026-12-02T20:48:00.777674+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -527,7 +528,8 @@
         "check_interval_days": 1,
         "transform": "rail_only",
         "note": "Official HŽPP timetable page links a GTFS download. The Croatian Open Data Portal states that catalogued datasets default to a Creative Commons Attribution licence unless another licence is specified; reuse is permitted commercially and non-commercially with source attribution. The CKAN record lists public access and daily refresh. The currently discoverable feed has only a short remaining 2025/26 validity window, so it will not be published until a replacement feed has at least 30 days of service remaining.",
-        "min_service_days": 30
+        "min_service_days": 30,
+        "last_checked_at": "2026-12-02T20:48:10.816494+00:00"
       },
       "licence": {
         "name": "Creative Commons Attribution (CC BY), default data.gov.hr reuse licence",
@@ -540,7 +542,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T20:43:30.585638+00:00",
+        "at": "2026-12-02T20:48:10.816494+00:00",
         "result": "failed",
         "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
       }
@@ -667,7 +669,7 @@
         "transform": "rail_only",
         "service_end": "2026-12-12",
         "note": "Current official ÖBB 2026 GTFS is valid through 12 December 2026. The 2027 MVO feed is identified as a broader next source, but it requires free manual registration and licence acceptance; see source.next_source. The current feed is automatically marked stale after expiry.",
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-02T20:51:07.854468+00:00",
         "last_modified": "Fri, 12 Dec 2025 09:02:01 GMT",
         "next_source": {
           "publisher": "Mobilitätsverbünde Österreich OG",
@@ -739,7 +741,7 @@
       "sha256": "d69f249d1c2489640f30280135bc36dfd895fda342211ea15e8f9e144bc64f85",
       "validated_at": "2026-12-02T17:02:20.794797+00:00",
       "last_attempt": {
-        "at": "2026-12-02T20:45:44.937961+00:00",
+        "at": "2026-12-02T20:51:07.854468+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -1546,7 +1548,7 @@
         "service_end": "2026-12-12",
         "note": "Official domestic passenger rail GTFS, CC0 1.0. The currently catalogued feed covers 14 Dec 2025–12 Dec 2026; the next timetable must be picked up when published.",
         "check_interval_days": 1,
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-02T20:52:25.179856+00:00",
         "last_modified": "Tue, 01 Dec 2026 23:50:05 GMT",
         "min_service_days": 30
       },
@@ -1577,7 +1579,7 @@
       "sha256": "993d1f6391faec433483c9c49875b17f0fc38be9fc3b9fe67d946785621b9258",
       "validated_at": "2026-12-02T13:53:47.742563+00:00",
       "last_attempt": {
-        "at": "2026-12-02T20:47:22.490474+00:00",
+        "at": "2026-12-02T20:52:25.179856+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -2135,7 +2137,7 @@
         "include_agency_names": [
           "Amtrak"
         ],
-        "last_checked_at": "2026-12-02T20:47:27.861701+00:00",
+        "last_checked_at": "2026-12-02T20:52:30.497151+00:00",
         "last_modified": "Wed, 02 Dec 2026 16:00:09 GMT"
       },
       "licence": {
@@ -2145,12 +2147,12 @@
       },
       "attribution": "Source: Amtrak GTFS Schedule Feed, filtered to agency 'Amtrak' and passenger rail services only. Reuse based on Amtrak's written FOIA response 26-FOI-00215 (7 January 2026), subject to the condition that the use benefits Amtrak and drives consumer engagement. The Al Hathaway World Railway Navigator links directly to Amtrak's official ticketing page. Amtrak does not endorse this derived service.",
       "release_asset": {
-        "tag": "gtfs-US-20261202-6f31d432",
+        "tag": "gtfs-US-20261202-cf3a3680",
         "name": "gtfs-US-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-US-20261202-6f31d432/gtfs-US-20261202.zip",
-        "sha256": "6f31d4320d49469bc5842eada4d50df8c73054b7f42f3deb980bc43bd69bff70",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-US-20261202-cf3a3680/gtfs-US-20261202.zip",
+        "sha256": "cf3a36806de0fcd2eed2852f7313b17482fdb01fcf28e3b91020d16b941f41b0",
         "size_bytes": 160474,
-        "retrieved_at": "2026-12-02T20:47:27.861665+00:00",
+        "retrieved_at": "2026-12-02T20:52:30.497109+00:00",
         "source_url": "https://content.amtrak.com/content/gtfs/GTFS.zip",
         "source_last_modified": "Wed, 02 Dec 2026 16:00:09 GMT",
         "source_updated": null,
@@ -2236,12 +2238,12 @@
         }
       },
       "previous_release_asset": null,
-      "sha256": "6f31d4320d49469bc5842eada4d50df8c73054b7f42f3deb980bc43bd69bff70",
-      "validated_at": "2026-12-02T20:47:27.861694+00:00",
+      "sha256": "cf3a36806de0fcd2eed2852f7313b17482fdb01fcf28e3b91020d16b941f41b0",
+      "validated_at": "2026-12-02T20:52:30.497145+00:00",
       "last_attempt": {
-        "at": "2026-12-02T20:47:27.861697+00:00",
+        "at": "2026-12-02T20:52:30.497147+00:00",
         "result": "published",
-        "sha256": "6f31d4320d49469bc5842eada4d50df8c73054b7f42f3deb980bc43bd69bff70"
+        "sha256": "cf3a36806de0fcd2eed2852f7313b17482fdb01fcf28e3b91020d16b941f41b0"
       }
     },
     {
@@ -2263,14 +2265,20 @@
         "check_interval_days": 1,
         "min_service_days": 30,
         "transform": "rail_only",
-        "note": "Official Taiwan Ministry of Transportation and Communications TDX national GTFS. The official TDX API requires a registered token, but the public Transitland feed archive provides a static mirror at https://gtfs-source-feeds.transit.land/taiwan-tdx.zip; Transitland fetches the source using its own token and removes two oversized GTFS-Fares v2 tables. The latest indexed mirror version fetched 1 December 2026 covers 1 November 2026 through 28 January 2027. The Al Hathaway pipeline retains passenger rail route types only; metro, bus, ferry, taxi and other non-rail services are excluded. Daily validation is configured. Required attribution text: Ministry of Transportation and Communications Transportation Data Circulation Service Platform."
+        "note": "Official Taiwan Ministry of Transportation and Communications TDX national GTFS. The official TDX API requires a registered token, but the public Transitland feed archive provides a static mirror at https://gtfs-source-feeds.transit.land/taiwan-tdx.zip; Transitland fetches the source using its own token and removes two oversized GTFS-Fares v2 tables. The latest indexed mirror version fetched 1 December 2026 covers 1 November 2026 through 28 January 2027. The Al Hathaway pipeline retains passenger rail route types only; metro, bus, ferry, taxi and other non-rail services are excluded. Daily validation is configured. Required attribution text: Ministry of Transportation and Communications Transportation Data Circulation Service Platform.",
+        "last_checked_at": "2026-12-02T20:52:30.880904+00:00"
       },
       "licence": {
         "name": "Taiwan Open Government Data License, Version 1.0",
         "identifier": "TW-OGDL-1.0",
         "url": "https://tdx.transportdata.tw/term"
       },
-      "attribution": "Source: Ministry of Transportation and Communications Transportation Data Circulation Service Platform (TDX), Taiwan. Reused under the Taiwan Open Government Data License, Version 1.0; downloaded through the public Transitland static GTFS mirror. Modified by filtering the national multimodal GTFS to passenger rail services. Required attribution: Ministry of Transportation and Communications Transportation Data Circulation Service Platform."
+      "attribution": "Source: Ministry of Transportation and Communications Transportation Data Circulation Service Platform (TDX), Taiwan. Reused under the Taiwan Open Government Data License, Version 1.0; downloaded through the public Transitland static GTFS mirror. Modified by filtering the national multimodal GTFS to passenger rail services. Required attribution: Ministry of Transportation and Communications Transportation Data Circulation Service Platform.",
+      "last_attempt": {
+        "at": "2026-12-02T20:52:30.880904+00:00",
+        "result": "failed",
+        "error": "HTTP Error 401: Unauthorized"
+      }
     }
   ],
   "priority_tiers": [
