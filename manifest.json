@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T13:37:14.764560+00:00",
+  "generated_at": "2026-12-02",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -579,9 +579,23 @@
         "max_download_bytes": 200000000,
         "transform": "rail_only",
         "service_end": "2026-12-12",
-        "note": "Current official 2026 dataset covers 14 Dec 2025–12 Dec 2026. The new timetable period must be picked up when published; expired feeds are rejected.",
+        "note": "Current official ÖBB 2026 GTFS is valid through 12 December 2026. The 2027 MVO feed is identified as a broader next source, but it requires free manual registration and licence acceptance; see source.next_source. The current feed is automatically marked stale after expiry.",
         "last_checked_at": "2026-12-02T13:35:41.277986+00:00",
-        "last_modified": "Fri, 12 Dec 2025 09:02:01 GMT"
+        "last_modified": "Fri, 12 Dec 2025 09:02:01 GMT",
+        "next_source": {
+          "publisher": "Mobilitätsverbünde Österreich OG",
+          "dataset": "Fahrplandaten Eisenbahn (GTFS) - aktuell, timetable year 2027",
+          "page_url": "https://data.mobilitaetsverbuende.at/de/data-sets",
+          "terms_url": "https://mobilitaetsverbuende.atlassian.net/wiki/spaces/DBP/pages/185237505/Terms+of+Use",
+          "api_documentation": "https://mobilitaetsverbuende.atlassian.net/wiki/spaces/DBP/pages/231145473",
+          "access_mode": "free_manual_registration_and_license_acceptance",
+          "free_of_charge": true,
+          "registration_required": true,
+          "license_acceptance_required": true,
+          "download_url": null,
+          "attribution": "Data source: Mobilitätsverbünde Österreich OG - data.mobilitaetsverbuende.at",
+          "note": "The 2027 rail feed is available but automated download requires a manually registered MVO account and manual acceptance of the licence. The terms permit commercial use, modification, redistribution and publication with attribution. MVO also asks publishers to notify services@mobilitaetsverbuende.at about their application."
+        }
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -761,8 +775,8 @@
     {
       "country_code": "CH",
       "country_name": "Switzerland",
-      "status": "source_verified_not_published",
-      "enabled_for_mirroring": true,
+      "status": "pending_endpoint_access",
+      "enabled_for_mirroring": false,
       "transport_scope": "National multimodal GTFS for the 2027 timetable year; pipeline retains rail services only.",
       "source": {
         "publisher": "Business office SKI / opentransportdata.swiss",
@@ -775,7 +789,7 @@
         "timezone": "Europe/Zurich",
         "max_download_bytes": 600000000,
         "transform": "rail_only",
-        "note": "Official 2027 timetable dataset covers 13 Dec 2026–11 Dec 2027. File-based open data may be processed and published under opentransportdata.swiss Terms of Use; cite the source and update at the same frequency as the source."
+        "note": "The official 2027 dataset is documented and its terms permit file-based reuse, but the CKAN API returned HTTP 403 from GitHub Actions. The public dataset page's currently visible resource link is stale. Do not retry daily or mirror until a reliable current download endpoint is confirmed."
       },
       "licence": {
         "name": "opentransportdata.swiss Open Data Terms of Use",
