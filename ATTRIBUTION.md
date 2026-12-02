@@ -195,6 +195,17 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 ## Approved sources awaiting automated publication
 
+### Portugal — PT (Fertagus only; partial coverage)
+
+- Publisher: Fertagus.
+- Official record: [Portugal National Access Point — Fertagus GTFS](https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/185).
+- Official download: [Fertagus GTFS ZIP](https://www.fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The Fertagus GTFS licence is recorded as CC BY 4.0 in the operator's NAP reuse record.
+- The latest independently indexed archive covers **14 September 2026 through 14 March 2027**, with 3 rail routes, 260 trips and 14 stops. The pipeline will validate the live archive and retain passenger railway services only.
+- **Coverage limitation:** Fertagus commuter trains on the Lisbon–Setúbal corridor only. Comboios de Portugal (CP) national services are not included because CP's GTFS reuse licence is not stated in the available official source record.
+- Planned attribution: **Source: Fertagus – Fertagus GTFS timetable and stops – CC BY 4.0, listed in Portugal's National Access Point. Modified by filtering to passenger rail services only. Fertagus does not endorse this derived service.**
+
+
 
 ## Approved sources awaiting a sufficiently long current timetable
 
@@ -227,7 +238,7 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - **Sweden (SE):** Trafiklab's national GTFS is updated regularly, but an API key is required and the access/licence conditions must be confirmed. [GTFS Sweden](https://www.trafiklab.se/sv/api/gtfs-datasets/gtfs-sweden/).
 - **United Kingdom (GB):** Rail timetable data requires free registration and annual licence acceptance, with additional terms. Registration and terms review are pending. [Rail timetables](https://data.europa.eu/data/datasets/rail-timetables).
 - **Montenegro (ME) and Bosnia and Herzegovina (BA):** the available community archive combines several countries and operators. Country-specific extraction and underlying operator redistribution rights are not yet confirmed.
-- **Portugal (PT):** CP publishes a current GTFS feed, but the official publisher's licence is not indicated in the available source records. [CP GTFS](https://publico.cp.pt/gtfs/gtfs.zip).
+- **Portugal — CP national network:** CP publishes a current GTFS feed, but the official publisher's licence is not indicated in the available source records. Only the separately licensed Fertagus commuter-rail corridor is being prepared for partial publication. [CP GTFS](https://publico.cp.pt/gtfs/gtfs.zip).
 - **Slovakia (SK):** the official data.gov.sk catalogue lists CC0 1.0, while a secondary catalogue reports CC BY 1.0; attribution would be retained. However, the candidate [ŽSR GTFS URL](https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip) returned a 221,763-byte response that is not a ZIP/GTFS archive. The feed is disabled until a valid current archive and service period are confirmed.
 - **Italy (IT):** available rail data is fragmented by operator or region; source coverage and licence terms must be assessed separately before combining.
 
