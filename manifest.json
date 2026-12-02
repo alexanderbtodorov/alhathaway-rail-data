@@ -47,7 +47,8 @@
     "NO",
     "EE",
     "GB",
-    "CA"
+    "CA",
+    "NZ"
   ],
   "excluded_countries": {
     "BG": {
@@ -880,8 +881,8 @@
     {
       "country_code": "CH",
       "country_name": "Switzerland",
-      "status": "source_verified_not_published",
-      "enabled_for_mirroring": true,
+      "status": "pending_download_endpoint_confirmation",
+      "enabled_for_mirroring": false,
       "transport_scope": "Swiss national passenger rail timetable extracted from the national multimodal GTFS; buses, trams, metro, boats and cableways are excluded.",
       "source": {
         "publisher": "Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT)",
@@ -908,7 +909,7 @@
         "check_interval_days": 3,
         "min_service_days": 5,
         "transform": "rail_only",
-        "note": "File-based reuse terms are verified as free, no-registration open data with attribution and source-frequency refresh requirements. Testing the public opendata.swiss CKAN mirror by stable dataset UUID; if the response is not valid JSON, the pipeline records a short response diagnostic and leaves the country unpublished."
+        "note": "File-based reuse terms are verified as free, no-registration open data with attribution and source-frequency refresh requirements. The official data.opentransportdata.swiss CKAN API returns HTTP 403 from the GitHub runner; the opendata.swiss front end returns an HTML 404 rather than CKAN JSON. No proxy or bypass is used. Keep disabled until a working official resource URL is confirmed."
       },
       "licence": {
         "name": "opentransportdata.swiss General Terms and Conditions of Use (file-based open data)",
@@ -920,11 +921,7 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": {
-        "at": "2026-12-02T18:09:13.054452+00:00",
-        "result": "failed",
-        "error": "Expecting value: line 1 column 1 (char 0)"
-      }
+      "last_attempt": null
     },
     {
       "country_code": "IE",
@@ -1658,6 +1655,32 @@
         "result": "published",
         "sha256": "d93dc75bb696f08ae96e2aea7ed30ff8eae3a817de04d27749146415c61cdd79"
       }
+    },
+    {
+      "country_code": "NZ",
+      "country_name": "New Zealand",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Auckland regional passenger rail only. This is partial New Zealand coverage; Great Journeys intercity services and other regional networks are not included.",
+      "source": {
+        "publisher": "Auckland Transport",
+        "page_url": "https://at.govt.nz/about-us/at-data/gtfs-data/",
+        "download_url": "https://gtfs.at.govt.nz/gtfs.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily",
+        "timezone": "Pacific/Auckland",
+        "max_download_bytes": 100000000,
+        "check_interval_days": 1,
+        "min_service_days": 14,
+        "transform": "rail_only",
+        "note": "Official Auckland Transport multimodal GTFS. The current feed listing is valid from 12 November 2026 through 7 February 2027 and includes buses, ferries and rail; only passenger rail route types are retained. This represents Auckland regional rail only, not the full New Zealand passenger railway network."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to Auckland regional passenger rail services. Auckland Transport does not endorse this derived service."
     }
   ],
   "priority_tiers": [
