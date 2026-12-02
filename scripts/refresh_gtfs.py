@@ -220,7 +220,7 @@ def filter_rail_gtfs(payload):
                         trip_ids.add(row.get("trip_id"))
                         service_ids.add(row.get("service_id"))
                         trip_count += 1
-                    text.flush()
+                    text.close()
             trip_ids.discard(None)
             service_ids.discard(None)
             if not trip_ids:
@@ -262,7 +262,7 @@ def filter_rail_gtfs(payload):
                     for row in reader:
                         if row.get("trip_id") in trip_ids:
                             writer.writerow(row)
-                    text.flush()
+                    text.close()
 
             target.writestr("agency.txt", csv_text(read_rows("agency.txt")))
             for filename in ("calendar.txt", "calendar_dates.txt"):
