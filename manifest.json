@@ -466,24 +466,29 @@
     {
       "country_code": "RO",
       "country_name": "Romania",
-      "status": "pending_source_licence_confirmation",
-      "enabled_for_mirroring": false,
-      "transport_scope": "Romanian passenger railway aggregation; redistribution terms need primary-source confirmation.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Romanian passenger rail services from seven licensed operators; replacement buses and non-rail routes are excluded.",
       "source": {
-        "publisher": "Romanian railway GTFS aggregation",
-        "page_url": "https://trenuriradar.ro/despre",
+        "publisher": "S.C. Informatică Feroviară S.A. via data.gov.ro; GTFS conversion by Jonah Brüchert",
+        "page_url": "https://data.gov.ro/organization/sc-informatica-feroviara-sa",
+        "generator_url": "https://github.com/jbruechert/data.gov.ro-gtfs-exporter",
         "download_url": "https://jbb.ghsq.de/gtfs/ro-railway.gtfs.zip",
         "format": "GTFS static ZIP",
+        "update_frequency": "daily source check; annual timetable is published in December",
         "timezone": "Europe/Bucharest",
         "max_download_bytes": 80000000,
-        "note": "Do not mirror until the licence and redistribution rights for every included operator are confirmed."
+        "check_interval_days": 1,
+        "min_service_days": 30,
+        "transform": "rail_only",
+        "note": "The combined timetable covers seven passenger operators. Six operator datasets are published by S.C. Informatică Feroviară S.A. on data.gov.ro under OGL-ROU-1.0; Ferotrafic TFI is under CC BY 4.0. The GTFS conversion code is separately MIT-licensed. The currently available 2025/26 edition ends 12 December 2026; the pipeline checks daily and will not publish a feed until at least 30 days of service remain, allowing the 2026/27 edition to arrive."
       },
       "licence": {
-        "name": "Pending confirmation",
-        "identifier": null,
-        "url": null
+        "name": "Mixed source licences: OGL-ROU-1.0 (six operators) and CC BY 4.0 (Ferotrafic TFI)",
+        "identifier": "OGL-ROU-1.0+CC-BY-4.0",
+        "url": "https://data.gov.ro/base/images/logoinst/OGL-ROU-1.0.pdf"
       },
-      "attribution": "Attribution pending primary-source licence confirmation.",
+      "attribution": "Source: S.C. Informatică Feroviară S.A. via data.gov.ro (OGL-ROU-1.0) for six operators; Ferotrafic TFI (CC BY 4.0). GTFS conversion by Jonah Brüchert (MIT-licensed converter). Adapted by filtering to passenger rail services. Contains public-sector information under OGL-ROU v1.0.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
@@ -506,7 +511,8 @@
         "max_download_bytes": 50000000,
         "check_interval_days": 1,
         "transform": "rail_only",
-        "note": "Official HŽPP timetable page links a GTFS download. The Croatian Open Data Portal states that catalogued datasets default to a Creative Commons Attribution licence unless another licence is specified; reuse is permitted commercially and non-commercially with source attribution. The CKAN record lists public access and daily refresh."
+        "note": "Official HŽPP timetable page links a GTFS download. The Croatian Open Data Portal states that catalogued datasets default to a Creative Commons Attribution licence unless another licence is specified; reuse is permitted commercially and non-commercially with source attribution. The CKAN record lists public access and daily refresh. The currently discoverable feed has only a short remaining 2025/26 validity window, so it will not be published until a replacement feed has at least 30 days of service remaining.",
+        "min_service_days": 30
       },
       "licence": {
         "name": "Creative Commons Attribution (CC BY), default data.gov.hr reuse licence",
