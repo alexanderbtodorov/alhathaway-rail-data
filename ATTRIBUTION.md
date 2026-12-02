@@ -106,6 +106,14 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - The national multimodal source is filtered to passenger rail route types. Entur recommends no more than one download per 24 hours; the pipeline observes that interval.
 - Attribution: **Data made available by Entur. Contains data under the Norwegian Licence for Open Government data (NLOD) distributed by Entur.**
 
+### Denmark — DK
+
+- Publisher: Rejsekort & Rejseplan A/S.
+- Dataset and download: [Rejseplanen GTFS Schedule/Static](https://labs.rejseplan.dk/hc/en-us/articles/21639730766877-Om-GTFS-Schedule-Static) · [Current GTFS ZIP](https://www.rejseplanen.info/labs/GTFS.zip).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Rejseplanen Labs confirms static GTFS may be used commercially, including on websites, subject to attribution and respectful presentation.
+- The validated 2 December 2026 archive contains **39 passenger rail routes, 23,682 trips, 546 stops and 346,196 stop-time records**, with service from 30 November 2026 through 24 February 2027. Bus, metro, tram and ferry routes are excluded.
+- Attribution: **Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0. Modified by filtering the national multimodal feed to passenger railway services.**
+
 ### Latvia — LV
 
 - Publisher/data owner: VSIA Autotransporta direkcija / Pasažieru vilciens (Vivi).
@@ -159,15 +167,6 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - Reuse terms: the Ministry states that the public transport register data is freely available to all interested parties. Transpordiamet's published conditions require attribution in public websites/apps and prohibit use of data older than 7 days from download. No standard CC licence is asserted.
 - The national multimodal feed contains passenger rail along with bus, tram, trolleybus and ferry services. The Al Hathaway dataset retains passenger railway services only and is configured for daily refresh.
 - Planned attribution: **Source: Transpordiamet / Estonian Public Transport Register (peatus.ee). Modified by filtering the national multimodal GTFS to passenger rail services.**
-
-### Denmark — DK
-
-- Publisher: Rejsekort & Rejseplan A/S.
-- Dataset and download: [Rejseplanen GTFS Schedule/Static](https://labs.rejseplan.dk/hc/en-us/articles/21639730766877-Om-GTFS-Schedule-Static) · [Current GTFS ZIP](https://www.rejseplanen.info/labs/GTFS.zip).
-- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Rejseplanen Labs confirms static GTFS may be used commercially, including on websites, subject to attribution and respectful presentation.
-- Update frequency: approximately every 14 days. The source is multimodal and includes trains, buses, metro, tram and ferries; the Al Hathaway dataset retains passenger rail services only.
-- The latest independently indexed feed version covers 20 November 2026 through 10 February 2027 and contains approximately 1,622 routes across 25 agencies before rail filtering. The Al Hathaway pipeline will verify the live archive and actual rail-only service counts before publication.
-- Planned attribution: **Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0. Modified by filtering the national multimodal feed to passenger railway services.**
 
 ### Australia — AU (Victoria, South East Queensland and Adelaide only)
 
