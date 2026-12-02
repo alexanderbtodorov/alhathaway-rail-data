@@ -143,6 +143,14 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 ## Approved sources awaiting automated publication
 
+### Estonia — EE
+
+- Publisher: Transpordiamet / Estonian Public Transport Register.
+- Dataset and download: [Official Public Transport Register Open Data](https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed) · [National GTFS ZIP](https://www.peatus.ee/gtfs/gtfs.zip).
+- Reuse terms: the Ministry states that the public transport register data is freely available to all interested parties. Transpordiamet's published conditions require attribution in public websites/apps and prohibit use of data older than 7 days from download. No standard CC licence is asserted.
+- The national multimodal feed contains passenger rail along with bus, tram, trolleybus and ferry services. The Al Hathaway dataset retains passenger railway services only and is configured for daily refresh.
+- Planned attribution: **Source: Transpordiamet / Estonian Public Transport Register (peatus.ee). Modified by filtering the national multimodal GTFS to passenger rail services.**
+
 ### Denmark — DK
 
 - Publisher: Rejsekort & Rejseplan A/S.
