@@ -409,7 +409,7 @@ def extract_nested_gtfs(payload, member_paths):
                     f"found {len(matches)}"
                 )
             nested = outer.read(matches[0])
-            if len(nested) < 1000 or nested[:2] != b"PK":
+            if len(nested) < 22 or nested[:2] != b"PK":
                 raise ValueError(f"Nested member {matches[0]!r} is not a valid ZIP archive")
             extracted.append(nested)
     return extracted
