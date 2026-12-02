@@ -63,11 +63,16 @@ def resolve_url(dataset):
         if not eligible:
             raise ValueError("No Swiss timetable catalogue is effective for today's date")
         selected = max(eligible, key=lambda item: item.get("effective_from", ""))
-        raw, _, _ = fetch_bytes(selected["catalogue_url"], 10 * 1024 * 1024)
+        raw, catalogue_final_url, catalogue_last_modified = fetch_bytes(selected["catalogue_url"], 10 * 1024 * 1024)
         try:
             catalogue = json.loads(raw.decode("utf-8-sig"))
         except json.JSONDecodeError:
-            print(f"CH: Swiss catalogue response was not JSON; first bytes: {raw[:240]!r}", flush=True)
+            html = raw.decode("utf-8-sig", errors="replace")
+            marker = html.find("GTFS_FP")
+            snippet = html[max(0, marker - 700):marker + 1400] if marker >= 0 else html[:1800]
+            hrefs = re.findall(r'href=["\\']([^"\\']+)["\\']', html, flags=re.I)
+            candidates = [href for href in hrefs if ".zip" in href.lower() or "resource/" in href.lower()]
+            print(f"CH: Swiss catalogue returned HTML at {catalogue_final_url}; last-modified={catalogue_last_modified}; candidate links={candidates[:20]!r}; snippet={snippet[:2200]!r}", flush=True)
             raise
         if not catalogue.get("success"):
             raise ValueError(f"Swiss CKAN metadata request failed for {selected.get('name', 'selected timetable')}")
