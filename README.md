@@ -35,7 +35,7 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 
 ## Countries being prepared
 
-- **Australia (AU):** official Victoria GTFS Schedule is CC BY 4.0 and includes regional and metropolitan trains. The pipeline extracts only the two train subfeeds from the large multimodal ZIP; this is Victoria-only, not national Australian coverage. Automated validation is pending.
+- **Australia (AU):** three official CC BY 4.0 sources are configured: Victoria regional/metropolitan trains, South East Queensland rail and Adelaide Metro rail. The pipeline extracts two nested Victoria train feeds and merges them with the Queensland and Adelaide feeds; this is partial coverage, not a national Australian timetable. Automated validation is pending.
 
 - **Estonia (EE):** official national Public Transport Register GTFS is freely reusable with attribution; public websites/apps must refresh it at least every 7 days. The pipeline is configured for daily refresh and rail-only filtering; automated validation is pending.
 
