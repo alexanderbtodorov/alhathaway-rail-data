@@ -106,6 +106,15 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - The national multimodal source is filtered to passenger rail route types. Entur recommends no more than one download per 24 hours; the pipeline observes that interval.
 - Attribution: **Data made available by Entur. Contains data under the Norwegian Licence for Open Government data (NLOD) distributed by Entur.**
 
+### Switzerland — CH
+
+- Publisher: Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT).
+- Dataset: [Official opentransportdata.swiss GTFS timetable](https://opendata.swiss/en/dataset/timetable-2027-gtfs2020).
+- Download: the pipeline resolves the latest official resource through the [Swiss CKAN catalogue](https://ckan.opendata.swiss/api/3/action/package_show?id=timetable-2027-gtfs2020), selecting the current or upcoming timetable according to its effective date.
+- Reuse terms: [opentransportdata.swiss General Terms and Conditions of Use](https://opentransportdata.swiss/en/terms-of-use/). File-based open data can be downloaded and used without registration or payment, processed and republished. The source URL must be cited, and raw data must be updated at the same frequency as the underlying source.
+- The validated 2027 archive contains **721 passenger rail routes**. The timetable period is **13 December 2026 through 11 December 2027**. The GTFS is filtered to passenger rail; buses, trams, metro, boats and cableways are excluded.
+- Attribution: **Source: opentransportdata.swiss – Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT). Adapted by Al Hathaway by filtering the national GTFS to passenger rail services.**
+
 ### Denmark — DK
 
 - Publisher: Rejsekort & Rejseplan A/S.
@@ -182,14 +191,6 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 
 ## Approved sources awaiting automated publication
-
-### Switzerland — CH
-
-- Publisher: Business office SKI / opentransportdata.swiss, on behalf of the Swiss Federal Office of Transport.
-- Dataset: [Official Timetable 2027 (GTFS2020)](https://opendata.swiss/en/dataset/timetable-2027-gtfs2020) · [General Terms of Use](https://opentransportdata.swiss/en/terms-of-use/).
-- The terms permit free file-based download without registration or payment, transformation and republication. Publications must identify opentransportdata.swiss as the source, and raw data must be refreshed at the underlying semiweekly update cadence. The transformed publication is made under the Al Hathaway publisher name and does not imply endorsement by SBB.
-- The official 2027 timetable is valid from 13 December 2026 through 11 December 2027. The pipeline switches to it shortly before the annual timetable changeover and retains passenger railway routes only; buses, trams, metro, boats and cableways are excluded.
-- Planned attribution: **Source: opentransportdata.swiss – Business office SKI, on behalf of the Swiss Federal Office of Transport. Adapted by Al Hathaway by filtering the national GTFS to passenger rail services.**
 
 
 ## Approved sources awaiting a sufficiently long current timetable
