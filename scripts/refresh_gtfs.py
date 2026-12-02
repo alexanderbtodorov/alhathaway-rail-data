@@ -307,7 +307,7 @@ def publish_dataset(dataset, today):
         "tag": tag, "name": asset_name, "url": release_url, "sha256": digest,
         "size_bytes": len(payload), "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "source_url": final_url, "source_last_modified": last_modified,
-        "source_updated": source_update, **stats,
+        "source_updated": source_update, **stats, "rail_filter": transform_stats,
     }
     dataset["sha256"] = digest
     dataset["validated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
