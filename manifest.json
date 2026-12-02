@@ -869,16 +869,29 @@
       "source": {
         "publisher": "Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT)",
         "page_url": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-        "catalogue_url": "https://ckan.opendata.swiss/api/3/action/package_show?id=timetable-2027-gtfs2020",
-        "resolver": "ckan_latest_gtfs",
-        "name_prefix": "GTFS_FP2027_",
+        "resolver": "ckan_switching_gtfs",
+        "catalogues": [
+          {
+            "name": "Timetable 2026",
+            "effective_from": "2025-12-14",
+            "catalogue_url": "https://ckan.opendata.swiss/api/3/action/package_show?id=timetable-2026-gtfs2020",
+            "name_prefix": "GTFS_FP2026_"
+          },
+          {
+            "name": "Timetable 2027",
+            "effective_from": "2026-12-13",
+            "catalogue_url": "https://ckan.opendata.swiss/api/3/action/package_show?id=timetable-2027-gtfs2020",
+            "name_prefix": "GTFS_FP2027_"
+          }
+        ],
         "format": "GTFS static ZIP",
         "update_frequency": "twice weekly",
         "timezone": "Europe/Zurich",
         "max_download_bytes": 600000000,
         "check_interval_days": 3,
+        "min_service_days": 5,
         "transform": "rail_only",
-        "note": "Official national 2027 GTFS for all Swiss public transport, valid 13 December 2026 to 11 December 2027 and refreshed twice weekly. File-based open data is free and does not require registration or payment. The terms permit processing and publication, require source citation, and require raw data to be refreshed at the same frequency. The pipeline uses the public opendata.swiss CKAN mirror for metadata discovery, then downloads the official resource from data.opentransportdata.swiss. Only passenger rail route types are retained."
+        "note": "Use the current national timetable year until its final service day (2026 through 12 December), then automatically switch to the next timetable year from 13 December 2026. The official file-based open data is free and requires no registration or payment. The terms permit processing and publication, require source citation, and require raw data to be refreshed at the same frequency. The pipeline downloads the newest resource from the selected official CKAN catalogue and retains only passenger rail route types."
       },
       "licence": {
         "name": "opentransportdata.swiss General Terms and Conditions of Use (file-based open data)",
