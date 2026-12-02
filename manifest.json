@@ -1174,7 +1174,8 @@
         "timezone": "Europe/Riga",
         "max_download_bytes": 50000000,
         "service_end": "2026-12-12",
-        "note": "Official domestic passenger rail GTFS, CC0 1.0. The currently catalogued feed covers 14 Dec 2025–12 Dec 2026; the next timetable must be picked up when published."
+        "note": "Official domestic passenger rail GTFS, CC0 1.0. The currently catalogued feed covers 14 Dec 2025–12 Dec 2026; the next timetable must be picked up when published.",
+        "check_interval_days": 7
       },
       "licence": {
         "name": "Creative Commons Zero 1.0 Universal",
