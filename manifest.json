@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T18:19:50.284902+00:00",
+  "generated_at": "2026-12-02T18:26:55.234250+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -502,7 +502,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T18:19:23.784178+00:00",
+        "at": "2026-12-02T18:26:19.480350+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -537,7 +537,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T18:19:37.572867+00:00",
+        "at": "2026-12-02T18:26:30.369930+00:00",
         "result": "failed",
         "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
       }
@@ -1674,7 +1674,7 @@
         "min_service_days": 14,
         "transform": "rail_only",
         "note": "Official Auckland Transport multimodal GTFS. The current feed listing is valid from 12 November 2026 through 7 February 2027 and includes buses, ferries and rail. Auckland's suburban train routes are encoded with GTFS route types 401/402, so those types are included for New Zealand only; global filtering continues to exclude metro/underground. Other modes are excluded. This represents Auckland regional rail only, not the full New Zealand passenger railway network.",
-        "last_checked_at": null,
+        "last_checked_at": "2026-12-02T18:26:55.234231+00:00",
         "last_modified": "Wed, 02 Dec 2026 09:45:03 GMT",
         "extra_rail_types": [
           401,
@@ -1688,37 +1688,6 @@
       },
       "attribution": "Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to Auckland regional passenger rail services. Auckland Transport does not endorse this derived service.",
       "previous_release_asset": {
-        "tag": "gtfs-NZ-20261202-b4af298b",
-        "name": "gtfs-NZ-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NZ-20261202-b4af298b/gtfs-NZ-20261202.zip",
-        "sha256": "b4af298b1b230120b2da624d95034d327302b8bcf1cf156d658b745e4e8e5b23",
-        "size_bytes": 3921,
-        "retrieved_at": "2026-12-02T18:15:51.045059+00:00",
-        "source_url": "https://gtfs.at.govt.nz/gtfs.zip",
-        "source_last_modified": "Wed, 02 Dec 2026 09:45:03 GMT",
-        "source_updated": null,
-        "zip_entries": 10,
-        "route_count": 1,
-        "rail_route_count": 1,
-        "service_start": "2026-11-25",
-        "service_end": "2027-03-21",
-        "merge": null,
-        "rail_filter": {
-          "rail_route_count": 1,
-          "trip_count": 12,
-          "stop_count": 15,
-          "stop_time_count": 72
-        },
-        "transform_stats": {
-          "rail_filter": {
-            "rail_route_count": 1,
-            "trip_count": 12,
-            "stop_count": 15,
-            "stop_time_count": 72
-          }
-        }
-      },
-      "release_asset": {
         "tag": "gtfs-NZ-20261202-f6fb3e23",
         "name": "gtfs-NZ-20261202.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NZ-20261202-f6fb3e23/gtfs-NZ-20261202.zip",
@@ -1749,12 +1718,105 @@
           }
         }
       },
-      "sha256": "f6fb3e2342c69c6c5519f960a474d55221bad436ec18d133003822e8e7c55b24",
-      "validated_at": "2026-12-02T18:19:50.284880+00:00",
+      "release_asset": {
+        "tag": "gtfs-NZ-20261202-d41e0d4c",
+        "name": "gtfs-NZ-20261202.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NZ-20261202-d41e0d4c/gtfs-NZ-20261202.zip",
+        "sha256": "d41e0d4ce07fad41412c6f03d5d65f448d6eae6c8ed2766bd1452cc921fd0c42",
+        "size_bytes": 3921,
+        "retrieved_at": "2026-12-02T18:26:55.234199+00:00",
+        "source_url": "https://gtfs.at.govt.nz/gtfs.zip",
+        "source_last_modified": "Wed, 02 Dec 2026 09:45:03 GMT",
+        "source_updated": null,
+        "zip_entries": 10,
+        "route_count": 1,
+        "rail_route_count": 1,
+        "service_start": "2026-11-25",
+        "service_end": "2027-03-21",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 1,
+          "route_type_counts": {
+            "3": 202,
+            "4": 17,
+            "2": 1
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            400,
+            401,
+            402,
+            403,
+            404
+          ],
+          "trip_count": 12,
+          "stop_count": 15,
+          "stop_time_count": 72
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 1,
+            "route_type_counts": {
+              "3": 202,
+              "4": 17,
+              "2": 1
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              400,
+              401,
+              402,
+              403,
+              404
+            ],
+            "trip_count": 12,
+            "stop_count": 15,
+            "stop_time_count": 72
+          }
+        }
+      },
+      "sha256": "d41e0d4ce07fad41412c6f03d5d65f448d6eae6c8ed2766bd1452cc921fd0c42",
+      "validated_at": "2026-12-02T18:26:55.234223+00:00",
       "last_attempt": {
-        "at": "2026-12-02T18:19:50.284883+00:00",
+        "at": "2026-12-02T18:26:55.234227+00:00",
         "result": "published",
-        "sha256": "f6fb3e2342c69c6c5519f960a474d55221bad436ec18d133003822e8e7c55b24"
+        "sha256": "d41e0d4ce07fad41412c6f03d5d65f448d6eae6c8ed2766bd1452cc921fd0c42"
       }
     }
   ],
