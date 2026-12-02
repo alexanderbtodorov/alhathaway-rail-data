@@ -1,4 +1,5 @@
 name: Refresh international GTFS
+# Triggered updates remain limited to public, free GTFS sources and validated release assets.
 
 on:
   push:
