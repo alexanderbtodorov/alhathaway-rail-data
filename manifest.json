@@ -1319,14 +1319,14 @@
         "rail_filter": {
           "rail_route_count": 39,
           "route_type_counts": {
-            "3": 1397,
             "0": 4,
-            "715": 157,
-            "4": 13,
+            "1": 4,
             "2": 32,
+            "3": 1397,
+            "4": 13,
             "109": 7,
             "700": 7,
-            "1": 4
+            "715": 157
           },
           "included_route_types": [
             2,
@@ -1357,14 +1357,14 @@
           "rail_filter": {
             "rail_route_count": 39,
             "route_type_counts": {
-              "3": 1397,
               "0": 4,
-              "715": 157,
-              "4": 13,
+              "1": 4,
               "2": 32,
+              "3": 1397,
+              "4": 13,
               "109": 7,
               "700": 7,
-              "1": 4
+              "715": 157
             },
             "included_route_types": [
               2,
@@ -1461,8 +1461,8 @@
     {
       "country_code": "EE",
       "country_name": "Estonia",
-      "status": "source_verified_not_published",
-      "enabled_for_mirroring": true,
+      "status": "pending_official_download_endpoint",
+      "enabled_for_mirroring": false,
       "transport_scope": "National Estonian Public Transport Register feed filtered to passenger rail services. The upstream dataset includes buses, trams, trolleybuses and ferries; only passenger railway routes are published.",
       "source": {
         "publisher": "Transpordiamet / Estonian Public Transport Register",
@@ -1475,8 +1475,8 @@
         "check_interval_days": 1,
         "min_service_days": 14,
         "transform": "rail_only",
-        "note": "Official national Public Transport Register open data. The official Transpordiamet page states that the ZIP archive is downloadable from peatus.ee/gtfs, is freely available to interested parties, requires attribution in public websites/apps and must not be older than 7 days. The previous www.peatus.ee host returned an HTML error; retrying the canonical no-www host used by the source catalogue. The pipeline refreshes daily and filters the multimodal feed to passenger railway services only.",
-        "last_checked_at": null
+        "note": "Official Transpordiamet open-data terms permit free reuse with attribution and require public applications to use data no older than 7 days. However, the official peatus.ee/gtfs download route currently requires JavaScript, and the documented GTFS ZIP URL redirects to /reitti/gtfs/gtfs.zip which returns an 'application closed' page. The community mirror is not used because a current, reliable refresh and its separate redistribution terms have not been verified. Keep disabled until the official direct ZIP endpoint is restored.",
+        "last_checked_at": "2026-12-02T19:15:06.408Z"
       },
       "licence": {
         "name": "Estonian Public Transport Register Open Data reuse terms (attribution and maximum 7-day data age)",
@@ -1488,7 +1488,11 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-02T19:15:06.409Z",
+        "result": "failed",
+        "error": "Official peatus.ee GTFS download route redirects to an application-closed page; no stable direct ZIP is currently available."
+      }
     },
     {
       "country_code": "IT",
