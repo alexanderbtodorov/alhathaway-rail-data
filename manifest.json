@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T19:08:14.342598+00:00",
+  "generated_at": "2026-12-02T19:09:27.586592+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -503,7 +503,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T19:07:32.734347+00:00",
+        "at": "2026-12-02T19:08:51.759559+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -538,7 +538,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T19:07:42.791418+00:00",
+        "at": "2026-12-02T19:09:01.661547+00:00",
         "result": "failed",
         "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
       }
@@ -1291,7 +1291,7 @@
         "min_service_days": 30,
         "transform": "rail_only",
         "note": "Official Rejseplanen Labs static GTFS. The direct public feed URL is confirmed and the source is available under CC BY 4.0, including commercial website use, subject to attribution and respectful presentation. The latest independently indexed feed version covers 20 November 2026 through 10 February 2027 and contains approximately 1,622 routes across 25 agencies before rail filtering. The upstream source is multimodal; only passenger railway route types are retained.",
-        "last_checked_at": "2026-12-02T19:08:09.736665+00:00",
+        "last_checked_at": "2026-12-02T19:09:22.689228+00:00",
         "last_modified": "Mon, 30 Nov 2026 12:58:04 GMT"
       },
       "licence": {
@@ -1301,12 +1301,12 @@
       },
       "attribution": "Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0. Modified by filtering the national multimodal feed to passenger railway services.",
       "release_asset": {
-        "tag": "gtfs-DK-20261202-96e20003",
+        "tag": "gtfs-DK-20261202-7fa0368e",
         "name": "gtfs-DK-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-DK-20261202-96e20003/gtfs-DK-20261202.zip",
-        "sha256": "96e2000379ff589e45b3c9c5a4a3bb1cf7c0cfb31c2ec9e9fb2d793bcc145db2",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-DK-20261202-7fa0368e/gtfs-DK-20261202.zip",
+        "sha256": "7fa0368e5f53c5828ff2cfb5ca224ff59f530003a10709e3ebc9b11eefdcfa65",
         "size_bytes": 1941319,
-        "retrieved_at": "2026-12-02T19:08:09.736630+00:00",
+        "retrieved_at": "2026-12-02T19:09:22.689194+00:00",
         "source_url": "https://www.rejseplanen.info/labs/GTFS.zip",
         "source_last_modified": "Mon, 30 Nov 2026 12:58:04 GMT",
         "source_updated": null,
@@ -1394,12 +1394,12 @@
         }
       },
       "previous_release_asset": null,
-      "sha256": "96e2000379ff589e45b3c9c5a4a3bb1cf7c0cfb31c2ec9e9fb2d793bcc145db2",
-      "validated_at": "2026-12-02T19:08:09.736658+00:00",
+      "sha256": "7fa0368e5f53c5828ff2cfb5ca224ff59f530003a10709e3ebc9b11eefdcfa65",
+      "validated_at": "2026-12-02T19:09:22.689222+00:00",
       "last_attempt": {
-        "at": "2026-12-02T19:08:09.736661+00:00",
+        "at": "2026-12-02T19:09:22.689225+00:00",
         "result": "published",
-        "sha256": "96e2000379ff589e45b3c9c5a4a3bb1cf7c0cfb31c2ec9e9fb2d793bcc145db2"
+        "sha256": "7fa0368e5f53c5828ff2cfb5ca224ff59f530003a10709e3ebc9b11eefdcfa65"
       }
     },
     {
@@ -1488,7 +1488,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T19:08:12.101105+00:00",
+        "at": "2026-12-02T19:09:24.785259+00:00",
         "result": "failed",
         "error": "File is not a zip file"
       }
