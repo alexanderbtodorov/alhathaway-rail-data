@@ -51,7 +51,8 @@
     "CA",
     "NZ",
     "AU",
-    "TW"
+    "TW",
+    "MY"
   ],
   "excluded_countries": {
     "BG": {
@@ -2416,6 +2417,32 @@
         "result": "failed",
         "error": "HTTP Error 401: Unauthorized"
       }
+    },
+    {
+      "country_code": "MY",
+      "country_name": "Malaysia",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "National KTMB passenger railway services only. The official feed covers Keretapi Tanah Melayu Berhad trains across Malaysia. Prasarana urban rail (LRT/MRT/monorail) is a separate dataset and is intentionally excluded.",
+      "source": {
+        "publisher": "Keretapi Tanah Melayu Berhad (KTMB), via Malaysia's Public Sector Open Data / data.gov.my",
+        "page_url": "https://developer.data.gov.my/realtime-api/gtfs-static",
+        "download_url": "https://api.data.gov.my/gtfs-static/ktmb",
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily at 00:01 Malaysia time",
+        "timezone": "Asia/Kuala_Lumpur",
+        "max_download_bytes": 150000000,
+        "check_interval_days": 1,
+        "min_service_days": 30,
+        "transform": "rail_only",
+        "note": "Official Malaysian Public Sector Open Data GTFS endpoint for KTMB. The government API documentation identifies KTMB as the national railway operator, states that the endpoint returns a ZIP file, and specifies a daily update at 00:01. The feed is free and licensed under CC BY 4.0. Only KTMB passenger rail is included; Prasarana LRT/MRT/monorail is a separate urban-rail feed and is not mixed into this railway dataset."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: Keretapi Tanah Melayu Berhad (KTMB), via Malaysia Public Sector Open Data (data.gov.my) – GTFS Static – CC BY 4.0. Modified by filtering the national feed to passenger railway services only."
     }
   ],
   "priority_tiers": [
