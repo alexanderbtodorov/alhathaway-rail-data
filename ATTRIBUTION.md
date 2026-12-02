@@ -15,16 +15,16 @@ This repository redistributes timetable data only after the source and applicabl
 - Publisher: NMBS-SNCB, via the [Belgian Mobility Open Data Portal](https://data.belgianmobility.io/en/data.html).
 - Download: [NMBS-SNCB GTFS static feed](https://opendata-discovery-gtfs-static.api.production.belgianmobility.io/api/gtfs/feed/nmbssncb/static).
 - Licence: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://data.belgianmobility.io/en/terms.html).
-- The portal's terms permit free reuse, including commercial reuse, with attribution.
 - Required attribution: **Source: NMBS-SNCB – Open Data – [dataset update date]**.
 
 ## Netherlands — NL
 
-- Publisher/source: NS timetable via NDOV-loket / openOV.
-- Download: [NS latest GTFS](https://data.ndovloket.nl/ns/ns-latest.zip).
+- Publisher: OVapi / NDOV-loket.
+- Download: [Current national OVapi GTFS](https://gtfs.ovapi.nl/nl/gtfs-nl.zip).
+- The source is multimodal and approximately 278 MB. The pipeline reduces it to rail-only routes, trips, stop times, stations and related service data before publication.
 - Licence: [CC0 1.0](https://data.ndovloket.nl/LICENTIE-CC0.TXT).
-- Scope: NS passenger railway services only; this is not a complete all-operator national timetable.
-- Source note: **Data source: NS / NDOV-loket (CC0 1.0).**
+- Scope: multiple Dutch passenger rail operators, not buses or other non-rail modes.
+- Source note: **Data source: OVapi / NDOV-loket (CC0 1.0).**
 
 ## Finland — FI
 
@@ -40,7 +40,7 @@ This repository redistributes timetable data only after the source and applicabl
 - Dataset: [Hellenic Train GTFS](https://www.transit.land/data/feeds/f-hellenic~train~gr).
 - Download: [Current GTFS mirror](https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip).
 - Licence: [Open Database License 1.0 (ODbL 1.0)](https://opendatacommons.org/licenses/odbl/1-0/).
-- The aggregate source lists Hellenic Train and ferry operators; the website must expose rail services only.
+- The aggregate source lists Hellenic Train and ferry operators; the website exposes rail services only.
 - Attribution: **Source: Hellenic Train and associated feed contributors via Transitland; ODbL 1.0.**
 
 ## North Macedonia — MK
@@ -48,7 +48,7 @@ This repository redistributes timetable data only after the source and applicabl
 - Publisher/source: [North Macedonia Railways Transport (MŽT) GTFS project](https://github.com/deryclem/gtfs-north-macedonia).
 - Download: [GTFS ZIP](https://raw.githubusercontent.com/deryclem/gtfs-north-macedonia/main/gtfs-north-macedonia.zip).
 - Repository licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-- Attribution is not required by CC0; a courtesy source note is retained: **Source: North Macedonia Railways Transport (MŽT) GTFS project (CC0 1.0).**
+- Courtesy source note: **Source: North Macedonia Railways Transport (MŽT) GTFS project (CC0 1.0).**
 
 ## Pending review — not mirrored
 
