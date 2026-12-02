@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T20:42:45.577382+00:00",
+  "generated_at": "2026-12-02T20:47:27.861721+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -505,7 +505,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T20:37:59.817541+00:00",
+        "at": "2026-12-02T20:43:20.952984+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -540,7 +540,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T20:38:10.791129+00:00",
+        "at": "2026-12-02T20:43:30.585638+00:00",
         "result": "failed",
         "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
       }
@@ -739,7 +739,7 @@
       "sha256": "d69f249d1c2489640f30280135bc36dfd895fda342211ea15e8f9e144bc64f85",
       "validated_at": "2026-12-02T17:02:20.794797+00:00",
       "last_attempt": {
-        "at": "2026-12-02T20:41:00.796230+00:00",
+        "at": "2026-12-02T20:45:44.937961+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -1577,7 +1577,7 @@
       "sha256": "993d1f6391faec433483c9c49875b17f0fc38be9fc3b9fe67d946785621b9258",
       "validated_at": "2026-12-02T13:53:47.742563+00:00",
       "last_attempt": {
-        "at": "2026-12-02T20:42:39.707264+00:00",
+        "at": "2026-12-02T20:47:22.490474+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -2114,7 +2114,7 @@
     {
       "country_code": "US",
       "country_name": "United States",
-      "status": "source_verified_not_published",
+      "status": "published",
       "enabled_for_mirroring": true,
       "transport_scope": "Amtrak-operated intercity passenger rail services across the United States, including cross-border routes into Canada. Partner rail agencies and all bus routes are excluded. This is not a complete national feed of all US commuter, regional and intercity operators.",
       "source": {
@@ -2134,14 +2134,115 @@
         "note": "Official Amtrak GTFS static feed, publicly downloadable without registration or API key. The pipeline retains only route_type 2 services belonging to the agency named 'Amtrak' and excludes all partner agencies and bus routes. A requester published Amtrak's written FOIA response 26-FOI-00215 dated 7 January 2026 stating that Amtrak currently has no restrictions on GTFS use and does not require a licence for commercial use where the user intends to benefit Amtrak and drive Amtrak consumer engagement. The Al Hathaway World Railway Navigator links visitors to Amtrak's official ticketing page to support that condition. This covers Amtrak-operated intercity services in the US and cross-border routes into Canada, not the full US rail network. Do not imply Amtrak endorsement.",
         "include_agency_names": [
           "Amtrak"
-        ]
+        ],
+        "last_checked_at": "2026-12-02T20:47:27.861701+00:00",
+        "last_modified": "Wed, 02 Dec 2026 16:00:09 GMT"
       },
       "licence": {
         "name": "Amtrak FOIA response 26-FOI-00215 – conditional commercial reuse; not a standard open-data licence",
         "identifier": "AMTRAK-FOIA-26-FOI-00215-CONDITIONAL",
         "url": "https://github.com/user-attachments/files/24483097/Response.-.26-FOI-00215.pdf"
       },
-      "attribution": "Source: Amtrak GTFS Schedule Feed, filtered to agency 'Amtrak' and passenger rail services only. Reuse based on Amtrak's written FOIA response 26-FOI-00215 (7 January 2026), subject to the condition that the use benefits Amtrak and drives consumer engagement. The Al Hathaway World Railway Navigator links directly to Amtrak's official ticketing page. Amtrak does not endorse this derived service."
+      "attribution": "Source: Amtrak GTFS Schedule Feed, filtered to agency 'Amtrak' and passenger rail services only. Reuse based on Amtrak's written FOIA response 26-FOI-00215 (7 January 2026), subject to the condition that the use benefits Amtrak and drives consumer engagement. The Al Hathaway World Railway Navigator links directly to Amtrak's official ticketing page. Amtrak does not endorse this derived service.",
+      "release_asset": {
+        "tag": "gtfs-US-20261202-6f31d432",
+        "name": "gtfs-US-20261202.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-US-20261202-6f31d432/gtfs-US-20261202.zip",
+        "sha256": "6f31d4320d49469bc5842eada4d50df8c73054b7f42f3deb980bc43bd69bff70",
+        "size_bytes": 160474,
+        "retrieved_at": "2026-12-02T20:47:27.861665+00:00",
+        "source_url": "https://content.amtrak.com/content/gtfs/GTFS.zip",
+        "source_last_modified": "Wed, 02 Dec 2026 16:00:09 GMT",
+        "source_updated": null,
+        "zip_entries": 7,
+        "route_count": 46,
+        "rail_route_count": 46,
+        "service_start": "2026-11-29",
+        "service_end": "2027-11-30",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 46,
+          "route_type_counts": {
+            "2": 46
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "included_agency_ids": [
+            "51"
+          ],
+          "included_agency_names": [
+            "amtrak"
+          ],
+          "trip_count": 1816,
+          "stop_count": 518,
+          "stop_time_count": 26108
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 46,
+            "route_type_counts": {
+              "2": 46
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "included_agency_ids": [
+              "51"
+            ],
+            "included_agency_names": [
+              "amtrak"
+            ],
+            "trip_count": 1816,
+            "stop_count": 518,
+            "stop_time_count": 26108
+          }
+        }
+      },
+      "previous_release_asset": null,
+      "sha256": "6f31d4320d49469bc5842eada4d50df8c73054b7f42f3deb980bc43bd69bff70",
+      "validated_at": "2026-12-02T20:47:27.861694+00:00",
+      "last_attempt": {
+        "at": "2026-12-02T20:47:27.861697+00:00",
+        "result": "published",
+        "sha256": "6f31d4320d49469bc5842eada4d50df8c73054b7f42f3deb980bc43bd69bff70"
+      }
     },
     {
       "country_code": "TW",
