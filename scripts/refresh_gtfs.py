@@ -70,7 +70,7 @@ def resolve_url(dataset):
             html = raw.decode("utf-8-sig", errors="replace")
             marker = html.find("GTFS_FP")
             snippet = html[max(0, marker - 700):marker + 1400] if marker >= 0 else html[:1800]
-            hrefs = re.findall(r'href=["\\']([^"\\']+)["\\']', html, flags=re.I)
+            hrefs = re.findall(r"href=[\"']([^\"']+)[\"']", html, flags=re.I)
             candidates = [href for href in hrefs if ".zip" in href.lower() or "resource/" in href.lower()]
             print(f"CH: Swiss catalogue returned HTML at {catalogue_final_url}; last-modified={catalogue_last_modified}; candidate links={candidates[:20]!r}; snippet={snippet[:2200]!r}", flush=True)
             raise
