@@ -340,6 +340,14 @@ def csv_text(records, predicate=None):
 def publish_dataset(dataset, today):
     code = dataset["country_code"]
     source = dataset["source"]
+    interval_days = int(source.get("check_interval_days", 0))
+    last_checked = source.get("last_checked_at")
+    if interval_days and last_checked:
+        checked_at = dt.datetime.fromisoformat(last_checked.replace("Z", "+00:00"))
+        elapsed = (dt.datetime.now(dt.timezone.utc) - checked_at).total_seconds()
+        if elapsed < interval_days * 86400:
+            print(f"{code}: skipped; source was checked {elapsed / 86400:.1f} days ago (interval {interval_days} days)", flush=True)
+            return False
     limit = int(source.get("max_download_bytes", MAX_DEFAULT))
     url, source_update = resolve_url(dataset)
     print(f"{code}: downloading {url}", flush=True)
