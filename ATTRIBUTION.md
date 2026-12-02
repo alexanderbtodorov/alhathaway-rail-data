@@ -169,15 +169,17 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - The latest independently indexed feed version covers 20 November 2026 through 10 February 2027 and contains approximately 1,622 routes across 25 agencies before rail filtering. The Al Hathaway pipeline will verify the live archive and actual rail-only service counts before publication.
 - Planned attribution: **Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0. Modified by filtering the national multimodal feed to passenger railway services.**
 
-### Australia — AU (Victoria only)
+### Australia — AU (Victoria, South East Queensland and Adelaide only)
 
-- Publisher: Department of Transport and Planning, Victoria (Transport Victoria).
-- Dataset: [Official GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule).
-- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
-- The official outer ZIP contains separate operational folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Tram), and bus/coach modes. The Al Hathaway pipeline extracts only `1/google_transit.zip` and `2/google_transit.zip`, merges the regional and metropolitan passenger rail subfeeds, and excludes tram, bus and coach data.
-- The source is updated weekly or as needed and contains a rolling period of approximately 30 days. The file is large (approximately 251 MiB before extraction), so the pipeline checks it weekly.
-- **Coverage limitation:** this is Victoria-only coverage, not a national Australian timetable. Other states and territories are not included.
-- Planned attribution: **Source: Department of Transport and Planning, Victoria – GTFS Schedule – CC BY 4.0. Modified by extracting the regional and metropolitan train subfeeds only. The Department does not endorse this derived service.**
+- Publishers: Department of Transport and Planning, Victoria (Transport Victoria); Department of Transport and Main Roads / Translink, Queensland; Department for Infrastructure and Transport / Adelaide Metro, South Australia.
+- Official datasets and downloads:
+  - [Transport Victoria GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule) · [GTFS ZIP bundle](https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/fb152201-859f-4882-9206-b768060b50ad/download/gtfs.zip)
+  - [Translink open data](https://translink.com.au/about-translink/open-data) · [South East Queensland GTFS ZIP](https://gtfsrt.api.translink.com.au/gtfs/SEQ_SCH_GTFS.zip)
+  - [Adelaide Metro developer information](https://www.adelaidemetro.com.au/developer-info) · [Current GTFS ZIP](https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip)
+- Licence: all three publishers make these datasets available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+- The Victoria outer ZIP contains separate operational folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Tram), and bus/coach modes. The Al Hathaway pipeline extracts only `1/google_transit.zip` and `2/google_transit.zip`, then merges those two rail feeds with the Translink SEQ GTFS and Adelaide Metro GTFS. All four inputs are filtered to passenger railway services; bus, tram, light rail and ferry services are excluded.
+- The combined source is refreshed weekly. **Coverage limitation:** this is partial Australian coverage for Victoria, South East Queensland and metropolitan Adelaide only. Other states and territories are not included.
+- Planned attribution: **Sources: Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia – CC BY 4.0. Modified by extracting and merging passenger rail subfeeds only. Source agencies do not endorse this derived service.**
 
 ## Approved sources awaiting a sufficiently long current timetable
 
