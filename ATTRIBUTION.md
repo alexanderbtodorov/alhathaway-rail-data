@@ -172,7 +172,7 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 - Publishers: Department of Transport and Planning, Victoria (Transport Victoria); Department of Transport and Main Roads / Translink, Queensland; Department for Infrastructure and Transport / Adelaide Metro, South Australia.
 - Official datasets and downloads:
-  - [Transport Victoria GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule) · [GTFS ZIP bundle](https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/fb152201-859f-4882-9206-b768060b50ad/download/gtfs.zip)
+  - [Transport Victoria GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule) · [GTFS ZIP bundle](https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip)
   - [Translink open data](https://translink.com.au/about-translink/open-data) · [South East Queensland GTFS ZIP](https://gtfsrt.api.translink.com.au/gtfs/SEQ_SCH_GTFS.zip)
   - [Adelaide Metro developer information](https://www.adelaidemetro.com.au/developer-info) · [Current GTFS ZIP](https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip)
 - Licence: all three publishers make these datasets available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
