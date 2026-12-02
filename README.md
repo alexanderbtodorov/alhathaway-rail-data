@@ -39,6 +39,7 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 
 - **Estonia (EE):** the official Public Transport Register data is freely reusable with attribution and a 7-day maximum data age, but the documented peatus.ee GTFS download currently redirects to an application-closed page. The source remains disabled until an official direct ZIP endpoint is restored; no unverified community mirror is used.
 - **Malaysia (MY):** official KTMB national GTFS is available free under CC BY 4.0 and is documented to update daily. Automated ZIP/GTFS validation is in progress; only passenger trains are included, not urban LRT/MRT or buses.
+- **Portugal (PT):** official Fertagus commuter-rail GTFS for the Lisbon–Setúbal corridor is listed in the National Access Point and is licensed CC BY 4.0. Automated validation is pending. This is partial Portugal coverage; CP's national timetable is not included because its reuse licence is not stated.
 - **Taiwan (TW):** the official TDX API requires a registered access token. The public Transitland mirror returned HTTP 401, so automated mirroring is disabled until authorised access is available.
 
 - **Croatia (HR):** official HŽPP GTFS and CC BY reuse terms are identified. The currently available annual feed has fewer than 30 days remaining, so publication waits for the replacement timetable.
