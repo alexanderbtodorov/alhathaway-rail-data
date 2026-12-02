@@ -76,7 +76,8 @@
         "service_end": "2026-12-31",
         "last_checked_at": "2026-12-02T16:56:27.230206+00:00",
         "last_modified": "Thu, 26 Nov 2026 05:49:22 GMT",
-        "transform": "rail_only"
+        "transform": "rail_only",
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -151,7 +152,8 @@
         "timezone": "Europe/Brussels",
         "max_download_bytes": 50000000,
         "last_checked_at": "2026-12-02T16:56:31.943875+00:00",
-        "last_modified": "Wed, 02 Dec 2026 00:12:52 GMT"
+        "last_modified": "Wed, 02 Dec 2026 00:12:52 GMT",
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -203,7 +205,8 @@
         "transform": "rail_only",
         "note": "The source is multimodal. The automated pipeline filters routes, trips, stop times, stops, service calendars and related data to rail only before release.",
         "last_checked_at": "2026-12-02T16:59:08.921266+00:00",
-        "last_modified": "Tue, 01 Dec 2026 18:52:48 GMT"
+        "last_modified": "Tue, 01 Dec 2026 18:52:48 GMT",
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Creative Commons Zero 1.0 Universal",
@@ -278,7 +281,8 @@
         "timezone": "Europe/Helsinki",
         "max_download_bytes": 80000000,
         "last_checked_at": "2026-12-02T16:59:13.514160+00:00",
-        "last_modified": null
+        "last_modified": null,
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -328,7 +332,8 @@
         "max_download_bytes": 50000000,
         "last_checked_at": "2026-12-02T16:59:21.004775+00:00",
         "last_modified": "Wed, 02 Dec 2026 01:01:17 GMT",
-        "transform": "rail_only"
+        "transform": "rail_only",
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Open Database License 1.0",
@@ -403,7 +408,8 @@
         "timezone": "Europe/Skopje",
         "max_download_bytes": 30000000,
         "last_checked_at": "2026-12-02T16:59:21.457926+00:00",
-        "last_modified": null
+        "last_modified": null,
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Creative Commons Zero 1.0 Universal",
@@ -570,7 +576,8 @@
         "transform": "rail_only",
         "note": "Official national GTFS includes scheduled rail and bus. Only rail routes, trips, stops and stop times are mirrored.",
         "last_checked_at": "2026-12-02T16:59:28.594647+00:00",
-        "last_modified": "Wed, 02 Dec 2026 15:11:30 GMT"
+        "last_modified": "Wed, 02 Dec 2026 15:11:30 GMT",
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -662,7 +669,8 @@
           "download_url": null,
           "attribution": "Data source: Mobilitätsverbünde Österreich OG - data.mobilitaetsverbuende.at",
           "note": "The 2027 rail feed is available but automated download requires a manually registered MVO account and manual acceptance of the licence. The terms permit commercial use, modification, redistribution and publication with attribution. MVO also asks publishers to notify services@mobilitaetsverbuende.at about their application."
-        }
+        },
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -922,7 +930,8 @@
         "transform": "rail_only",
         "note": "National multimodal NTA GTFS is licensed CC BY 4.0. The railway timetable is extracted from the national feed.",
         "last_checked_at": "2026-12-02T17:03:11.427711+00:00",
-        "last_modified": "Wed, 02 Dec 2026 12:17:05 GMT"
+        "last_modified": "Wed, 02 Dec 2026 12:17:05 GMT",
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -998,7 +1007,8 @@
         "max_download_bytes": 600000000,
         "note": "Unified rail-only feed is over 300 MB. Preserve attributions.txt and show source attribution for PKP PLK and the GTFS producer.",
         "last_checked_at": "2026-12-02T17:03:28.750874+00:00",
-        "last_modified": "Tue, 01 Dec 2026 03:48:39 GMT"
+        "last_modified": "Tue, 01 Dec 2026 03:48:39 GMT",
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -1048,7 +1058,8 @@
         "max_download_bytes": 100000000,
         "note": "Feed covers high-speed, long-distance and medium-distance trains only. Validate the service dates and keep the required Renfe / MITRAMS attribution.",
         "last_checked_at": "2026-12-02T17:03:30.992303+00:00",
-        "last_modified": "Wed, 02 Dec 2026 00:04:49 GMT"
+        "last_modified": "Wed, 02 Dec 2026 00:04:49 GMT",
+        "check_interval_days": 1
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
