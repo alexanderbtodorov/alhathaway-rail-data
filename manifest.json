@@ -25,15 +25,24 @@
     "SI",
     "HU",
     "AT",
+    "CH",
     "LU",
     "BE",
     "NL",
     "FI",
-    "CZ",
-    "SK",
     "DE",
     "PL",
-    "FR"
+    "IE",
+    "ES",
+    "IT",
+    "FR",
+    "CZ",
+    "SK",
+    "DK",
+    "SE",
+    "NO",
+    "EE",
+    "GB"
   ],
   "excluded_countries": {
     "BG": {
@@ -607,6 +616,313 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": null
+    },
+    {
+      "country_code": "CH",
+      "country_name": "Switzerland",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "National multimodal GTFS for the 2027 timetable year; pipeline retains rail services only.",
+      "source": {
+        "publisher": "Business office SKI / opentransportdata.swiss",
+        "page_url": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+        "catalogue_url": "https://data.opentransportdata.swiss/api/3/action/package_show?id=timetable-2027-gtfs2020",
+        "resolver": "ckan_latest_gtfs",
+        "name_prefix": "GTFS_FP2027_",
+        "format": "GTFS static ZIP",
+        "update_frequency": "twice weekly",
+        "timezone": "Europe/Zurich",
+        "max_download_bytes": 600000000,
+        "transform": "rail_only",
+        "note": "Official 2027 timetable dataset covers 13 Dec 2026–11 Dec 2027. File-based open data may be processed and published under opentransportdata.swiss Terms of Use; cite the source and update at the same frequency as the source."
+      },
+      "licence": {
+        "name": "opentransportdata.swiss Open Data Terms of Use",
+        "identifier": "ODMC-TOU-2026",
+        "url": "https://opentransportdata.swiss/en/terms-of-use/"
+      },
+      "attribution": "Source: opentransportdata.swiss – Timetable 2027 (GTFS2020).",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "IE",
+      "country_name": "Ireland",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "National Transport Authority multimodal GTFS; pipeline retains rail services only.",
+      "source": {
+        "publisher": "National Transport Authority (NTA)",
+        "page_url": "https://data.gov.ie/dataset/nta-gtfs",
+        "download_url": "https://www.transportforireland.ie/transitData/Data/GTFS_All.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily",
+        "timezone": "Europe/Dublin",
+        "max_download_bytes": 300000000,
+        "transform": "rail_only",
+        "note": "National multimodal NTA GTFS is licensed CC BY 4.0. The railway timetable is extracted from the national feed."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: National Transport Authority / Transport for Ireland – GTFS – CC BY 4.0.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "PL",
+      "country_name": "Poland",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Unified GTFS for Polish passenger rail operators; source includes operator attributions.",
+      "source": {
+        "publisher": "PKP Polskie Linie Kolejowe S.A. / Polish Trains GTFS",
+        "page_url": "https://gtfs.kasznia.net/",
+        "download_url": "https://gtfs.kasznia.net/static/polish-trains.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily",
+        "timezone": "Europe/Warsaw",
+        "max_download_bytes": 600000000,
+        "note": "Unified rail-only feed is over 300 MB. Preserve attributions.txt and show source attribution for PKP PLK and the GTFS producer."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: PKP Polskie Linie Kolejowe S.A. and Polish Trains GTFS producer – CC BY 4.0.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "ES",
+      "country_name": "Spain",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Renfe high-speed, long-distance and medium-distance services; does not include Cercanías or FEVE.",
+      "source": {
+        "publisher": "Renfe-Operadora",
+        "page_url": "https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia/resource/25d6b043-9e47-4f99-bd91-edd51d782450",
+        "download_url": "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "source updates",
+        "timezone": "Europe/Madrid",
+        "max_download_bytes": 100000000,
+        "note": "Feed covers high-speed, long-distance and medium-distance trains only. Validate the service dates and keep the required Renfe / MITRAMS attribution."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Powered by MITRAMS – Source: Renfe-Operadora. https://www.transportes.gob.es/",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "DE",
+      "country_name": "Germany",
+      "status": "pending_feed_merge",
+      "enabled_for_mirroring": false,
+      "transport_scope": "Free GTFS feeds for long-distance and regional rail are published separately, each with a rolling seven-day validity.",
+      "source": {
+        "publisher": "GTFS.DE / DELFI e.V.",
+        "page_url": "https://www.gtfs.de/en/feeds/",
+        "long_distance_url": "https://download.gtfs.de/germany/fv_free/latest.zip",
+        "regional_rail_url": "https://download.gtfs.de/germany/rv_free/latest.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily",
+        "timezone": "Europe/Berlin",
+        "max_download_bytes": 100000000,
+        "note": "Both feeds are free under Creative Commons 4.0 and cover the next seven days. The two rail feeds must be merged safely before exposing a national Germany feed."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: GTFS.DE / DELFI e.V. – CC BY 4.0.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "NO",
+      "country_name": "Norway",
+      "status": "pending_download_endpoint_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "Entur national multimodal timetable data, including rail; daily updated GTFS/NeTEx exports under NLOD.",
+      "source": {
+        "publisher": "Entur",
+        "page_url": "https://developer.entur.no/open-data/timetable",
+        "download_url": null,
+        "format": "GTFS static / NeTEx",
+        "update_frequency": "daily",
+        "timezone": "Europe/Oslo",
+        "note": "Official docs confirm daily national timetable exports and NLOD licence, but the exact stable national GTFS download URL must be resolved before automation."
+      },
+      "licence": {
+        "name": "Norwegian Licence for Open Government Data",
+        "identifier": "NLOD",
+        "url": "https://data.norge.no/nlod/en/2.0/"
+      },
+      "attribution": "Source: Entur – National timetable data – NLOD.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "DK",
+      "country_name": "Denmark",
+      "status": "pending_download_endpoint_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "Rejseplanen national multimodal GTFS includes train and bus timetables.",
+      "source": {
+        "publisher": "Rejsekort & Rejseplan A/S",
+        "page_url": "https://labs.rejseplanen.dk/hc/da/articles/21639730766877",
+        "download_url": null,
+        "format": "GTFS static ZIP",
+        "update_frequency": "every 14 days",
+        "timezone": "Europe/Copenhagen",
+        "note": "Official dataset is CC BY 4.0. The public dataset page points to the Rejseplanen developer access documentation; stable download endpoint must be confirmed."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "SE",
+      "country_name": "Sweden",
+      "status": "pending_api_key",
+      "enabled_for_mirroring": false,
+      "transport_scope": "National GTFS Sweden 3 multimodal timetable, updated daily; includes railway services.",
+      "source": {
+        "publisher": "Samtrafiken / Trafiklab",
+        "page_url": "https://www.trafiklab.se/sv/api/gtfs-datasets/gtfs-sweden/",
+        "download_url": null,
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily",
+        "timezone": "Europe/Stockholm",
+        "access_mode": "api_key_required",
+        "note": "Trafiklab requires an API key to download the national static dataset. Register for a key and confirm applicable data terms before automated mirroring."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution and reuse conditions pending Trafiklab access and licence confirmation.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "GB",
+      "country_name": "United Kingdom",
+      "status": "pending_registration_and_terms",
+      "enabled_for_mirroring": false,
+      "transport_scope": "National Rail timetable data from the Rail Settlement Plan timetable service.",
+      "source": {
+        "publisher": "Association of Train Operating Companies / Rail Settlement Plan",
+        "page_url": "https://data.europa.eu/data/datasets/rail-timetables",
+        "download_url": null,
+        "format": "Rail timetable data",
+        "update_frequency": "weekly",
+        "timezone": "Europe/London",
+        "access_mode": "registration_and_annual_licence_acceptance",
+        "note": "The service is free to registered users under CC BY 2.0 terms with additional conditions restricting use to the user's own business purposes, including end-user timetable information. Registration and full terms must be reviewed before use."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 2.0 UK",
+        "identifier": "CC-BY-2.0-UK",
+        "url": "https://creativecommons.org/licenses/by/2.0/uk/legalcode"
+      },
+      "attribution": "Source: Rail Settlement Plan / Association of Train Operating Companies.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "EE",
+      "country_name": "Estonia",
+      "status": "pending_source_and_licence_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "Regional and national public-transport GTFS feeds include Elron rail services; no single confirmed national rail-only dataset.",
+      "source": {
+        "publisher": "Transpordiamet / regional public-transport data providers",
+        "page_url": "https://sites.gtfs.zone/countries/ee/",
+        "download_url": null,
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Tallinn",
+        "note": "Community catalogues list regional GTFS feeds and a CC0-licensed mirror for selected datasets, but a complete national rail-only feed and underlying source terms must be confirmed."
+      },
+      "licence": {
+        "name": "Pending source-specific confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution pending confirmation for each underlying operator dataset.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "IT",
+      "country_name": "Italy",
+      "status": "pending_regional_source_discovery",
+      "enabled_for_mirroring": false,
+      "transport_scope": "Rail timetable data is fragmented by region, mode and operator; no single national GTFS feed confirmed.",
+      "source": {
+        "publisher": "Italian National Access Point / regional transport authorities",
+        "page_url": "https://opentransportdata.swiss/en/cookbook/neighbours-timetables/",
+        "download_url": null,
+        "format": "GTFS / NeTEx",
+        "timezone": "Europe/Rome",
+        "note": "Source discovery must be done per region/operator. A national all-rail timetable must not be claimed from a partial regional feed."
+      },
+      "licence": {
+        "name": "Pending source-specific confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution pending source-specific licence and regional coverage confirmation.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
     }
   ],
   "priority_tiers": [
@@ -629,25 +945,25 @@
       "name": "Central Europe",
       "countries": [
         "AT",
+        "CH",
+        "DE",
         "CZ",
         "SK",
-        "DE",
         "PL",
-        "CH",
-        "NL",
+        "LU",
         "BE",
-        "LU"
+        "NL"
       ]
     },
     {
-      "name": "Rest of Europe",
+      "name": "Western and Northern Europe",
       "countries": [
+        "IE",
+        "GB",
         "FR",
-        "IT",
         "ES",
         "PT",
-        "GB",
-        "IE",
+        "IT",
         "DK",
         "SE",
         "NO",
@@ -655,13 +971,7 @@
         "EE",
         "LV",
         "LT",
-        "IS",
-        "UA",
-        "MD",
-        "AL",
-        "XK",
-        "CY",
-        "MT"
+        "IS"
       ]
     },
     {
