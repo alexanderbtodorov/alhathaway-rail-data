@@ -665,7 +665,7 @@
         "transform": "rail_only",
         "service_end": "2026-12-12",
         "note": "Current official ÖBB 2026 GTFS is valid through 12 December 2026. The 2027 MVO feed is identified as a broader next source, but it requires free manual registration and licence acceptance; see source.next_source. The current feed is automatically marked stale after expiry.",
-        "last_checked_at": "2026-12-02T17:02:20.794804+00:00",
+        "last_checked_at": null,
         "last_modified": "Fri, 12 Dec 2025 09:02:01 GMT",
         "next_source": {
           "publisher": "Mobilitätsverbünde Österreich OG",
@@ -681,7 +681,8 @@
           "attribution": "Data source: Mobilitätsverbünde Österreich OG - data.mobilitaetsverbuende.at",
           "note": "The 2027 rail feed is available but automated download requires a manually registered MVO account and manual acceptance of the licence. The terms permit commercial use, modification, redistribution and publication with attribution. MVO also asks publishers to notify services@mobilitaetsverbuende.at about their application."
         },
-        "check_interval_days": 1
+        "check_interval_days": 1,
+        "min_service_days": 30
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -735,11 +736,7 @@
       },
       "sha256": "d69f249d1c2489640f30280135bc36dfd895fda342211ea15e8f9e144bc64f85",
       "validated_at": "2026-12-02T17:02:20.794797+00:00",
-      "last_attempt": {
-        "at": "2026-12-02T17:02:20.794800+00:00",
-        "result": "published",
-        "sha256": "d69f249d1c2489640f30280135bc36dfd895fda342211ea15e8f9e144bc64f85"
-      }
+      "last_attempt": null
     },
     {
       "country_code": "RS",
@@ -1319,14 +1316,14 @@
         "rail_filter": {
           "rail_route_count": 39,
           "route_type_counts": {
-            "3": 1397,
             "0": 4,
-            "715": 157,
-            "4": 13,
+            "1": 4,
             "2": 32,
+            "3": 1397,
+            "4": 13,
             "109": 7,
             "700": 7,
-            "1": 4
+            "715": 157
           },
           "included_route_types": [
             2,
@@ -1357,14 +1354,14 @@
           "rail_filter": {
             "rail_route_count": 39,
             "route_type_counts": {
-              "3": 1397,
               "0": 4,
-              "715": 157,
-              "4": 13,
+              "1": 4,
               "2": 32,
+              "3": 1397,
+              "4": 13,
               "109": 7,
               "700": 7,
-              "1": 4
+              "715": 157
             },
             "included_route_types": [
               2,
@@ -1537,9 +1534,10 @@
         "max_download_bytes": 50000000,
         "service_end": "2026-12-12",
         "note": "Official domestic passenger rail GTFS, CC0 1.0. The currently catalogued feed covers 14 Dec 2025–12 Dec 2026; the next timetable must be picked up when published.",
-        "check_interval_days": 7,
-        "last_checked_at": "2026-12-02T13:53:47.742570+00:00",
-        "last_modified": "Tue, 01 Dec 2026 23:50:05 GMT"
+        "check_interval_days": 1,
+        "last_checked_at": null,
+        "last_modified": "Tue, 01 Dec 2026 23:50:05 GMT",
+        "min_service_days": 30
       },
       "licence": {
         "name": "Creative Commons Zero 1.0 Universal",
@@ -1567,11 +1565,7 @@
       "previous_release_asset": null,
       "sha256": "993d1f6391faec433483c9c49875b17f0fc38be9fc3b9fe67d946785621b9258",
       "validated_at": "2026-12-02T13:53:47.742563+00:00",
-      "last_attempt": {
-        "at": "2026-12-02T13:53:47.742566+00:00",
-        "result": "published",
-        "sha256": "993d1f6391faec433483c9c49875b17f0fc38be9fc3b9fe67d946785621b9258"
-      }
+      "last_attempt": null
     },
     {
       "country_code": "MD",
