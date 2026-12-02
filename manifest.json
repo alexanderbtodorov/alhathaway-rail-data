@@ -1661,7 +1661,7 @@
       "country_name": "New Zealand",
       "status": "published",
       "enabled_for_mirroring": true,
-      "transport_scope": "Auckland regional passenger rail, including suburban train services classified as Metro in the local GTFS. This is partial New Zealand coverage; Great Journeys intercity services and other regional networks are not included.",
+      "transport_scope": "Auckland regional passenger rail only: 1 validated rail route, 12 trips and 15 stops in the 2 December 2026 archive. This is partial New Zealand coverage; Great Journeys intercity services and other regional networks are not included.",
       "source": {
         "publisher": "Auckland Transport",
         "page_url": "https://at.govt.nz/about-us/at-data/gtfs-data/",
@@ -1673,7 +1673,7 @@
         "check_interval_days": 1,
         "min_service_days": 14,
         "transform": "rail_only",
-        "note": "Official Auckland Transport multimodal GTFS. The current feed listing is valid from 12 November 2026 through 7 February 2027 and includes buses, ferries and rail. Auckland's suburban train routes are encoded with GTFS route types 401/402, so those types are included for New Zealand only; global filtering continues to exclude metro/underground. Other modes are excluded. This represents Auckland regional rail only, not the full New Zealand passenger railway network.",
+        "note": "Official Auckland Transport multimodal GTFS, filtered to passenger rail. The validated 2 December 2026 archive contains 1 rail route, 12 trips, 15 stops and 72 stop-time records, with service from 25 November 2026 through 21 March 2027. This is limited Auckland regional rail coverage, not the full New Zealand railway network. The source also contains buses and ferries, which are excluded. The current feed uses standard GTFS route_type 2 for the rail route.",
         "last_checked_at": "2026-12-02T18:26:55.234231+00:00",
         "last_modified": "Wed, 02 Dec 2026 09:45:03 GMT",
         "extra_rail_types": [
@@ -1686,7 +1686,7 @@
         "identifier": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "attribution": "Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to Auckland regional passenger rail services. Auckland Transport does not endorse this derived service.",
+      "attribution": "Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to passenger rail services. Auckland Transport does not endorse this derived service.",
       "previous_release_asset": {
         "tag": "gtfs-NZ-20261202-f6fb3e23",
         "name": "gtfs-NZ-20261202.zip",
@@ -1737,9 +1737,9 @@
         "rail_filter": {
           "rail_route_count": 1,
           "route_type_counts": {
+            "2": 1,
             "3": 202,
-            "4": 17,
-            "2": 1
+            "4": 17
           },
           "included_route_types": [
             2,
@@ -1775,9 +1775,9 @@
           "rail_filter": {
             "rail_route_count": 1,
             "route_type_counts": {
+              "2": 1,
               "3": 202,
-              "4": 17,
-              "2": 1
+              "4": 17
             },
             "included_route_types": [
               2,
