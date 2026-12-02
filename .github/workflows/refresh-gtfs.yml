@@ -14,13 +14,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: refresh-international-gtfs
+  group: refresh-international-gtfs-v2
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out data repository
         uses: actions/checkout@v4
