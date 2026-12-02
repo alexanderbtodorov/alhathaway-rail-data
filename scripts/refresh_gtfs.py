@@ -337,6 +337,177 @@ def csv_text(records, predicate=None):
             writer.writerow(row)
     return buffer.getvalue().encode("utf-8")
 
+def merge_gtfs_feeds(payloads):
+    """Merge several standard GTFS ZIP feeds, namespace IDs, and deduplicate identical stops."""
+    if len(payloads) < 2:
+        return payloads[0], {"input_feeds": len(payloads), "deduplicated_stop_rows": 0}
+
+    table_names = (
+        "agency.txt", "stops.txt", "routes.txt", "trips.txt", "stop_times.txt",
+        "calendar.txt", "calendar_dates.txt", "shapes.txt", "frequencies.txt",
+        "transfers.txt", "pathways.txt", "levels.txt", "attributions.txt",
+    )
+    required = ("agency.txt", "stops.txt", "routes.txt", "trips.txt", "stop_times.txt")
+    zips = [zipfile.ZipFile(io.BytesIO(payload)) for payload in payloads]
+    feeds = []
+    try:
+        for index, zf in enumerate(zips):
+            lookup = {name.lower().split("/")[-1]: name for name in zf.namelist()}
+            missing = [name for name in required if name not in lookup]
+            if missing:
+                raise ValueError(f"GTFS source {index + 1} is missing: {', '.join(missing)}")
+            if "calendar.txt" not in lookup and "calendar_dates.txt" not in lookup:
+                raise ValueError(f"GTFS source {index + 1} has no service calendar")
+            tables = {}
+            for name in table_names:
+                if name not in lookup:
+                    continue
+                with zf.open(lookup[name]) as raw:
+                    reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline=""))
+                    headers = list(reader.fieldnames or [])
+                    rows = None if name == "stop_times.txt" else list(reader)
+                tables[name] = {"headers": headers, "rows": rows}
+            feeds.append({"lookup": lookup, "tables": tables, "prefix": f"de{index}_", "maps": {}})
+
+        def collect(feed, table, column):
+            data = feed["tables"].get(table)
+            if not data or data["rows"] is None:
+                return set()
+            return {str(row.get(column)) for row in data["rows"] if row.get(column)}
+
+        combined_stop_rows = {}
+        deduplicated_stop_rows = 0
+        for feed in feeds:
+            stop_map = {}
+            for row in collect_rows(feed, "stops.txt"):
+                original = row.get("stop_id")
+                if not original:
+                    continue
+                existing = combined_stop_rows.get(original)
+                if existing is None:
+                    mapped = original
+                    combined_stop_rows[mapped] = row
+                elif existing == row:
+                    mapped = original
+                    deduplicated_stop_rows += 1
+                else:
+                    mapped = f"{feed['prefix']}{original}"
+                    suffix = 2
+                    while mapped in combined_stop_rows:
+                        mapped = f"{feed['prefix']}{original}_{suffix}"
+                        suffix += 1
+                    combined_stop_rows[mapped] = row
+                stop_map[original] = mapped
+            feed["maps"]["stop_id"] = stop_map
+
+        entity_tables = {
+            "agency_id": [("agency.txt", "agency_id")],
+            "route_id": [("routes.txt", "route_id")],
+            "trip_id": [("trips.txt", "trip_id")],
+            "service_id": [("trips.txt", "service_id"), ("calendar.txt", "service_id"), ("calendar_dates.txt", "service_id")],
+            "shape_id": [("trips.txt", "shape_id"), ("shapes.txt", "shape_id")],
+            "block_id": [("trips.txt", "block_id")],
+            "zone_id": [("stops.txt", "zone_id")],
+            "level_id": [("stops.txt", "level_id"), ("levels.txt", "level_id")],
+            "pathway_id": [("pathways.txt", "pathway_id")],
+            "attribution_id": [("attributions.txt", "attribution_id")],
+            "network_id": [("routes.txt", "network_id")],
+        }
+        for feed in feeds:
+            for entity, sources in entity_tables.items():
+                values = set()
+                for table, column in sources:
+                    values.update(collect(feed, table, column))
+                feed["maps"][entity] = {value: f"{feed['prefix']}{value}" for value in values}
+
+        column_entities = {
+            "agency_id": "agency_id",
+            "route_id": "route_id",
+            "trip_id": "trip_id",
+            "service_id": "service_id",
+            "shape_id": "shape_id",
+            "block_id": "block_id",
+            "zone_id": "zone_id",
+            "level_id": "level_id",
+            "pathway_id": "pathway_id",
+            "attribution_id": "attribution_id",
+            "network_id": "network_id",
+            "stop_id": "stop_id",
+            "parent_station": "stop_id",
+            "from_stop_id": "stop_id",
+            "to_stop_id": "stop_id",
+            "from_route_id": "route_id",
+            "to_route_id": "route_id",
+            "from_trip_id": "trip_id",
+            "to_trip_id": "trip_id",
+        }
+
+        def remap_row(row, feed):
+            result = dict(row)
+            for column, entity in column_entities.items():
+                value = result.get(column)
+                if value:
+                    result[column] = feed["maps"].get(entity, {}).get(value, f"{feed['prefix']}{value}")
+            return result
+
+        headers_by_table = {}
+        for table in table_names:
+            headers = []
+            for feed in feeds:
+                data = feed["tables"].get(table)
+                if data:
+                    for column in data["headers"]:
+                        if column not in headers:
+                            headers.append(column)
+            if headers:
+                headers_by_table[table] = headers
+
+        output = io.BytesIO()
+        rows_by_table = {}
+        with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as target:
+            for table, headers in headers_by_table.items():
+                buffer = io.StringIO(newline="")
+                writer = csv.DictWriter(buffer, fieldnames=headers, lineterminator="\\n", extrasaction="ignore")
+                writer.writeheader()
+                count = 0
+                seen_stops = set()
+                for feed_index, feed in enumerate(feeds):
+                    data = feed["tables"].get(table)
+                    if not data:
+                        continue
+                    if table == "stop_times.txt":
+                        with zips[feed_index].open(feed["lookup"][table]) as raw:
+                            reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline=""))
+                            for row in reader:
+                                writer.writerow(remap_row(row, feed))
+                                count += 1
+                    else:
+                        for row in data["rows"] or []:
+                            mapped = remap_row(row, feed)
+                            if table == "stops.txt":
+                                stop_id = mapped.get("stop_id")
+                                if stop_id in seen_stops:
+                                    continue
+                                seen_stops.add(stop_id)
+                            writer.writerow(mapped)
+                            count += 1
+                target.writestr(table, buffer.getvalue().encode("utf-8"))
+                rows_by_table[table] = count
+        return output.getvalue(), {
+            "input_feeds": len(payloads),
+            "deduplicated_stop_rows": deduplicated_stop_rows,
+            "rows_by_table": rows_by_table,
+        }
+    finally:
+        for zf in zips:
+            zf.close()
+
+
+def collect_rows(feed, table):
+    data = feed["tables"].get(table)
+    return data["rows"] if data and data["rows"] is not None else []
+
+
 def release_asset_exists(asset):
     if not asset or not asset.get("tag") or not asset.get("name"):
         return False
@@ -370,13 +541,33 @@ def publish_dataset(dataset, today):
             return False
 
     limit = int(source.get("max_download_bytes", MAX_DEFAULT))
-    url, source_update = resolve_url(dataset)
-    print(f"{code}: downloading {url}", flush=True)
-    payload, final_url, last_modified = fetch_bytes(url, limit)
-    print(f"{code}: downloaded {len(payload)} bytes; validating", flush=True)
     transform_stats = {}
+    download_urls = source.get("download_urls") or []
+    if download_urls:
+        source_payloads, resolved_urls, modified_headers = [], [], []
+        for source_url in download_urls:
+            print(f"{code}: downloading {source_url}", flush=True)
+            source_payload, resolved_url, modified = fetch_bytes(source_url, limit)
+            source_payloads.append(source_payload)
+            resolved_urls.append(resolved_url)
+            modified_headers.append(modified or "not supplied")
+        if len(source_payloads) > 1:
+            payload, merge_stats = merge_gtfs_feeds(source_payloads)
+            transform_stats["merge"] = merge_stats
+        else:
+            payload = source_payloads[0]
+        final_url = "; ".join(resolved_urls)
+        last_modified = "; ".join(modified_headers)
+        source_update = None
+        print(f"{code}: downloaded {len(source_payloads)} source feed(s); merged size {len(payload)} bytes", flush=True)
+    else:
+        url, source_update = resolve_url(dataset)
+        print(f"{code}: downloading {url}", flush=True)
+        payload, final_url, last_modified = fetch_bytes(url, limit)
+        print(f"{code}: downloaded {len(payload)} bytes; validating", flush=True)
     if source.get("transform") == "rail_only":
-        payload, transform_stats = filter_rail_gtfs(payload)
+        payload, rail_stats = filter_rail_gtfs(payload)
+        transform_stats["rail_filter"] = rail_stats
     if len(payload) < 1000 or payload[:2] != b"PK":
         raise ValueError("Source did not return a ZIP archive")
     stats = validate_gtfs(payload)
@@ -439,13 +630,16 @@ def publish_dataset(dataset, today):
         "tag": tag, "name": asset_name, "url": release_url, "sha256": digest,
         "size_bytes": len(payload), "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "source_url": final_url, "source_last_modified": last_modified,
-        "source_updated": source_update, **stats, "rail_filter": transform_stats,
+        "source_updated": source_update, **stats,
+        "merge": transform_stats.get("merge"), "rail_filter": transform_stats.get("rail_filter", {}),
+        "transform_stats": transform_stats,
     }
     dataset["sha256"] = digest
     dataset["validated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
     dataset["status"] = "published"
     dataset["last_attempt"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "published", "sha256": digest}
-    source["download_url"] = final_url
+    if not download_urls:
+        source["download_url"] = final_url
     source["last_checked_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
     source["last_modified"] = last_modified
     print(f"{code}: published {tag} ({len(payload)} bytes; {stats['rail_route_count']} rail routes)")
