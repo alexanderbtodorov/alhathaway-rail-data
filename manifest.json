@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T21:14:53.647690+00:00",
+  "generated_at": "2026-12-02T21:17:15.135085+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -916,7 +916,7 @@
         "min_service_days": 30,
         "transform": "rail_only",
         "note": "Official SBB/SKI national GTFS timetable. File-based open data may be downloaded free without registration, transformed and republished; attribution must identify opentransportdata.swiss and raw data must be refreshed at the source's semiweekly cadence. The resolver uses the official CKAN API at ckan.opendata.swiss (not the blocked opendata.swiss or data.opentransportdata.swiss API hosts) and switches to the 2027 timetable within 30 days of its 13 December 2026 effective date. The 2027 GTFS is already officially published and covers 13 December 2026 through 11 December 2027. Only passenger rail routes are retained; buses, trams, metro, boats and cableways are excluded.",
-        "last_checked_at": "2026-12-02T21:14:49.717541+00:00",
+        "last_checked_at": "2026-12-02T21:17:11.205906+00:00",
         "last_modified": "Mon, 30 Nov 2026 07:31:44 GMT",
         "source_updated": "2026-11-30T08:04:21.978208",
         "selected_timetable": "Timetable 2027",
@@ -929,13 +929,13 @@
       },
       "attribution": "Source: opentransportdata.swiss – Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT). Adapted by Al Hathaway by filtering the national GTFS to passenger rail services.",
       "release_asset": {
-        "tag": "gtfs-CH-20261202-4ddf7304",
+        "tag": "gtfs-CH-20261202-43e6909b",
         "name": "gtfs-CH-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CH-20261202-4ddf7304/gtfs-CH-20261202.zip",
-        "sha256": "4ddf73041164fbeb1c8d388390e224e4f67f427f54a90637a58257c146be4aa2",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CH-20261202-43e6909b/gtfs-CH-20261202.zip",
+        "sha256": "43e6909ba427a4f7f721621c07b315d4db15fefe01338399cf7e3269b04dbfdc",
         "size_bytes": 12668059,
-        "retrieved_at": "2026-12-02T21:14:49.717510+00:00",
-        "source_url": "https://83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com/dx-omd-prod/resources/022b4fd0-9f4a-47cb-aa88-af4d71f5ce94/gtfs_fp2027_20261129.zip?response-content-disposition=attachment%3B%20filename%3Dgtfs_fp2027_20261129.zip&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=9bd93e9511bb186699e38b472e825929%2F20261202%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261202T211250Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host&X-Amz-Signature=26f8b977bfd9cb01ab56c2df389fd004c9d79589aa5d641cb646b7c329bc89de",
+        "retrieved_at": "2026-12-02T21:17:11.205871+00:00",
+        "source_url": "https://83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com/dx-omd-prod/resources/022b4fd0-9f4a-47cb-aa88-af4d71f5ce94/gtfs_fp2027_20261129.zip?response-content-disposition=attachment%3B%20filename%3Dgtfs_fp2027_20261129.zip&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=9bd93e9511bb186699e38b472e825929%2F20261202%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261202T211515Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host&X-Amz-Signature=889d9ea2fff576dcef77c2f7d409c2b5924f0e52bc329446e0325335333a1c24",
         "source_last_modified": "Mon, 30 Nov 2026 07:31:44 GMT",
         "source_updated": "2026-11-30T08:04:21.978208",
         "zip_entries": 10,
@@ -1056,12 +1056,12 @@
         }
       },
       "previous_release_asset": null,
-      "sha256": "4ddf73041164fbeb1c8d388390e224e4f67f427f54a90637a58257c146be4aa2",
-      "validated_at": "2026-12-02T21:14:49.717533+00:00",
+      "sha256": "43e6909ba427a4f7f721621c07b315d4db15fefe01338399cf7e3269b04dbfdc",
+      "validated_at": "2026-12-02T21:17:11.205899+00:00",
       "last_attempt": {
-        "at": "2026-12-02T21:14:49.717537+00:00",
+        "at": "2026-12-02T21:17:11.205902+00:00",
         "result": "published",
-        "sha256": "4ddf73041164fbeb1c8d388390e224e4f67f427f54a90637a58257c146be4aa2"
+        "sha256": "43e6909ba427a4f7f721621c07b315d4db15fefe01338399cf7e3269b04dbfdc"
       }
     },
     {
