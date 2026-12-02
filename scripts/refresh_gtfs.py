@@ -254,7 +254,7 @@ def run_gh(args, capture=False):
 
 
 
-def filter_rail_gtfs(payload):
+def filter_rail_gtfs(payload, extra_rail_types=None):
     """Reduce a multimodal GTFS archive to rail-only data without holding stop_times in memory."""
     with zipfile.ZipFile(io.BytesIO(payload)) as source_zip:
         names = source_zip.namelist()
@@ -268,13 +268,16 @@ def filter_rail_gtfs(payload):
                 return list(csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline="")))
 
         routes = read_rows("routes.txt")
+        rail_types = set(RAIL_TYPES) | {int(value) for value in (extra_rail_types or [])}
         rail_routes = set()
+        route_type_counts = {}
         for row in routes:
             try:
                 route_type = int(float(row.get("route_type", "")))
             except (TypeError, ValueError):
                 continue
-            if route_type in RAIL_TYPES and row.get("route_id"):
+            route_type_counts[str(route_type)] = route_type_counts.get(str(route_type), 0) + 1
+            if route_type in rail_types and row.get("route_id"):
                 rail_routes.add(row["route_id"])
         if not rail_routes:
             raise ValueError("Multimodal source contains no rail routes")
@@ -364,6 +367,8 @@ def filter_rail_gtfs(payload):
 
         return output.getvalue(), {
             "rail_route_count": len(rail_routes),
+            "route_type_counts": route_type_counts,
+            "included_route_types": sorted(rail_types),
             "trip_count": trip_count,
             "stop_count": len(stops),
             "stop_time_count": stop_time_count,
@@ -613,7 +618,7 @@ def publish_dataset(dataset, today):
         payload, final_url, last_modified = fetch_bytes(url, limit)
         print(f"{code}: downloaded {len(payload)} bytes; validating", flush=True)
     if source.get("transform") == "rail_only":
-        payload, rail_stats = filter_rail_gtfs(payload)
+        payload, rail_stats = filter_rail_gtfs(payload, source.get("extra_rail_types", []))
         transform_stats["rail_filter"] = rail_stats
     if len(payload) < 1000 or payload[:2] != b"PK":
         raise ValueError("Source did not return a ZIP archive")
