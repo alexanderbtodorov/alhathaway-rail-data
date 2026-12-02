@@ -383,7 +383,14 @@ def publish_dataset(dataset, today):
         f"Rail routes validated: {stats['rail_route_count']}",
         "Archive passed ZIP CRC and core GTFS structural checks.",
     ])
-    run_gh(["release", "create", tag, str(asset_path), "--title", f"{dataset['country_name']} GTFS {today}", "--notes", notes])
+    existing_release = subprocess.run(
+        ["gh", "release", "view", tag],
+        cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    if existing_release.returncode == 0:
+        print(f"{code}: reusing existing immutable release {tag}", flush=True)
+    else:
+        run_gh(["release", "create", tag, str(asset_path), "--title", f"{dataset['country_name']} GTFS {today}", "--notes", notes])
     release_url = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'alexanderbtodorov/alhathaway-rail-data')}/releases/download/{tag}/{asset_name}"
     old = dataset.get("release_asset")
     dataset["previous_release_asset"] = old
@@ -449,7 +456,8 @@ def main():
     diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
     if diff.returncode != 0:
         subprocess.run(["git", "commit", "-m", "Update verified GTFS release manifest"], cwd=ROOT, check=True)
-        subprocess.run(["git", "push"], cwd=ROOT, check=True)
+        subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=ROOT, check=True)
+        subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=ROOT, check=True)
     print("GTFS refresh completed. Existing published datasets remain available when an upstream source fails.")
 
 
