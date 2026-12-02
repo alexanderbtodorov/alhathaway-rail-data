@@ -1319,14 +1319,14 @@
         "rail_filter": {
           "rail_route_count": 39,
           "route_type_counts": {
-            "3": 1397,
             "0": 4,
-            "715": 157,
-            "4": 13,
+            "1": 4,
             "2": 32,
+            "3": 1397,
+            "4": 13,
             "109": 7,
             "700": 7,
-            "1": 4
+            "715": 157
           },
           "included_route_types": [
             2,
@@ -1357,14 +1357,14 @@
           "rail_filter": {
             "rail_route_count": 39,
             "route_type_counts": {
-              "3": 1397,
               "0": 4,
-              "715": 157,
-              "4": 13,
+              "1": 4,
               "2": 32,
+              "3": 1397,
+              "4": 13,
               "109": 7,
               "700": 7,
-              "1": 4
+              "715": 157
             },
             "included_route_types": [
               2,
@@ -1467,7 +1467,7 @@
       "source": {
         "publisher": "Transpordiamet / Estonian Public Transport Register",
         "page_url": "https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed",
-        "download_url": "https://www.peatus.ee/gtfs/gtfs.zip",
+        "download_url": "https://peatus.ee/gtfs/gtfs.zip",
         "format": "GTFS static ZIP",
         "update_frequency": "daily, before 06:00 Europe/Tallinn",
         "timezone": "Europe/Tallinn",
@@ -1475,7 +1475,8 @@
         "check_interval_days": 1,
         "min_service_days": 14,
         "transform": "rail_only",
-        "note": "Official national Public Transport Register open data. The Ministry states that the dataset is freely available to all interested parties; Transpordiamet's reuse terms require attribution in public websites/apps and prohibit using data older than 7 days from download. The pipeline refreshes daily and filters the multimodal feed to passenger railway services only."
+        "note": "Official national Public Transport Register open data. The official Transpordiamet page states that the ZIP archive is downloadable from peatus.ee/gtfs, is freely available to interested parties, requires attribution in public websites/apps and must not be older than 7 days. The previous www.peatus.ee host returned an HTML error; retrying the canonical no-www host used by the source catalogue. The pipeline refreshes daily and filters the multimodal feed to passenger railway services only.",
+        "last_checked_at": null
       },
       "licence": {
         "name": "Estonian Public Transport Register Open Data reuse terms (attribution and maximum 7-day data age)",
@@ -1487,11 +1488,7 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": {
-        "at": "2026-12-02T19:09:24.785259+00:00",
-        "result": "failed",
-        "error": "File is not a zip file"
-      }
+      "last_attempt": null
     },
     {
       "country_code": "IT",
