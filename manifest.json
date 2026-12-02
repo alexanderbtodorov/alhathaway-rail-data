@@ -1362,23 +1362,28 @@
     {
       "country_code": "EE",
       "country_name": "Estonia",
-      "status": "pending_source_and_licence_confirmation",
-      "enabled_for_mirroring": false,
-      "transport_scope": "Regional and national public-transport GTFS feeds include Elron rail services; no single confirmed national rail-only dataset.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "National Estonian Public Transport Register feed filtered to passenger rail services. The upstream dataset includes buses, trams, trolleybuses and ferries; only passenger railway routes are published.",
       "source": {
-        "publisher": "Transpordiamet / regional public-transport data providers",
-        "page_url": "https://sites.gtfs.zone/countries/ee/",
-        "download_url": null,
+        "publisher": "Transpordiamet / Estonian Public Transport Register",
+        "page_url": "https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed",
+        "download_url": "https://www.peatus.ee/gtfs/gtfs.zip",
         "format": "GTFS static ZIP",
+        "update_frequency": "daily, before 06:00 Europe/Tallinn",
         "timezone": "Europe/Tallinn",
-        "note": "Community catalogues list regional GTFS feeds and a CC0-licensed mirror for selected datasets, but a complete national rail-only feed and underlying source terms must be confirmed."
+        "max_download_bytes": 250000000,
+        "check_interval_days": 1,
+        "min_service_days": 14,
+        "transform": "rail_only",
+        "note": "Official national Public Transport Register open data. The Ministry states that the dataset is freely available to all interested parties; Transpordiamet's reuse terms require attribution in public websites/apps and prohibit using data older than 7 days from download. The pipeline refreshes daily and filters the multimodal feed to passenger railway services only."
       },
       "licence": {
-        "name": "Pending source-specific confirmation",
-        "identifier": null,
-        "url": null
+        "name": "Estonian Public Transport Register Open Data reuse terms (attribution and maximum 7-day data age)",
+        "identifier": "EE-OPEN-DATA-ATTRIBUTION-7D",
+        "url": "https://transpordiamet.static.live.vportal.ee/uhistranspordi-infosusteem"
       },
-      "attribution": "Attribution pending confirmation for each underlying operator dataset.",
+      "attribution": "Source: Transpordiamet / Estonian Public Transport Register (peatus.ee). Modified by filtering the national multimodal GTFS to passenger rail services.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
