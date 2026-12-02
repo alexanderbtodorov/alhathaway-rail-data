@@ -890,13 +890,13 @@
           {
             "name": "Timetable 2026",
             "effective_from": "2025-12-14",
-            "catalogue_url": "https://opendata.swiss/api/3/action/package_show?id=timetable-2026-gtfs2020",
+            "catalogue_url": "https://opendata.swiss/api/3/action/package_show?id=3d2c18f9-9ef1-463f-a249-5c67604efd74",
             "name_prefix": "GTFS_FP2026_"
           },
           {
             "name": "Timetable 2027",
             "effective_from": "2026-12-13",
-            "catalogue_url": "https://opendata.swiss/api/3/action/package_show?id=timetable-2027-gtfs2020",
+            "catalogue_url": "https://opendata.swiss/api/3/action/package_show?id=10155d9d-5625-43a4-988c-88a69b3874ac",
             "name_prefix": "GTFS_FP2027_"
           }
         ],
@@ -919,11 +919,7 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": {
-        "at": "2026-12-02T17:55:00.976328+00:00",
-        "result": "failed",
-        "error": "Expecting value: line 1 column 1 (char 0)"
-      }
+      "last_attempt": null
     },
     {
       "country_code": "IE",
