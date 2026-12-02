@@ -160,14 +160,6 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 ## Approved sources awaiting automated publication
 
-### Estonia — EE
-
-- Publisher: Transpordiamet / Estonian Public Transport Register.
-- Dataset and download: [Official Public Transport Register Open Data](https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed) · [National GTFS ZIP](https://peatus.ee/gtfs/gtfs.zip).
-- Reuse terms: the Ministry states that the public transport register data is freely available to all interested parties. Transpordiamet's published conditions require attribution in public websites/apps and prohibit use of data older than 7 days from download. No standard CC licence is asserted.
-- The national multimodal feed contains passenger rail along with bus, tram, trolleybus and ferry services. The Al Hathaway dataset retains passenger railway services only and is configured for daily refresh.
-- Planned attribution: **Source: Transpordiamet / Estonian Public Transport Register (peatus.ee). Modified by filtering the national multimodal GTFS to passenger rail services.**
-
 ### Australia — AU (Victoria, South East Queensland and Adelaide only)
 
 - Publishers: Department of Transport and Planning, Victoria (Transport Victoria); Department of Transport and Main Roads / Translink, Queensland; Department for Infrastructure and Transport / Adelaide Metro, South Australia.
@@ -200,6 +192,7 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - Planned attribution: **Source: S.C. Informatică Feroviară S.A. via data.gov.ro (OGL-ROU-1.0) for six operators; Ferotrafic TFI (CC BY 4.0). GTFS conversion by Jonah Brüchert.**
 
 ## Sources not mirrored pending rights, access or technical confirmation
+- **Estonia (EE):** Transpordiamet's official open data is free to reuse with attribution and may not be older than 7 days in public applications. However, the official [Public Transport Register Open Data page](https://transpordiamet.static.live.vportal.ee/uhistranspordi-infosusteem) points to peatus.ee/gtfs, whose documented GTFS ZIP route currently redirects to an application-closed page. No community mirror is used until its freshness and redistribution terms can be independently verified.
 
 - **Switzerland (CH):** [National GTFS timetable](https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020). [Terms of use](https://opentransportdata.swiss/en/terms-of-use/) allow free file-based reuse without registration or payment, subject to attribution and updating the raw data at the same frequency. Automated metadata discovery has not yet resolved a working download endpoint; the feed remains disabled until that endpoint is confirmed.
 - **Serbia (RS):** the community [GTFS generator](https://gitlab.com/vekejsn/gtfs-generators) exposes a candidate feed for Srbija Voz, but no explicit redistribution licence for the underlying timetable data has been confirmed. The generator's software licence does not license the source timetable. [Official Srbija Voz planner](https://w3.srbvoz.rs/).
