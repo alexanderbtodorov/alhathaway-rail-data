@@ -1849,27 +1849,35 @@
       "country_name": "Canada",
       "status": "published",
       "enabled_for_mirroring": true,
-      "transport_scope": "VIA Rail Canada intercity passenger rail services, including cross-border segments. This is not a complete feed for all Canadian commuter rail operators.",
+      "transport_scope": "Partial Canadian passenger rail coverage: VIA Rail intercity services across Canada and exo commuter trains in the Greater Montréal area. GO Transit, UP Express and other regional/commuter operators are not included.",
       "source": {
-        "publisher": "VIA Rail Canada",
+        "publisher": "VIA Rail Canada Inc.; exo (Greater Montréal public transit authority)",
         "page_url": "https://www.viarail.ca/en/developer-resources",
         "download_url": "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
         "format": "GTFS static ZIP",
-        "update_frequency": "as published by VIA Rail; monitor daily",
+        "update_frequency": "weekly automated checks; VIA Rail publishes updates periodically and exo updates its planned GTFS at service changes",
         "timezone": "America/Toronto",
         "max_download_bytes": 25000000,
         "check_interval_days": 1,
         "transform": "rail_only",
-        "note": "VIA Rail's official developer resources provide a free static GTFS file. The published feed includes intercity rail and some bus routes; only passenger rail route types are retained. The source listing showed a current file updated 20 November 2026 with service through 31 December 2030.",
-        "last_checked_at": "2026-12-02T18:02:39.875725+00:00",
-        "last_modified": "Fri, 20 Nov 2026 13:11:16 GMT"
+        "note": "The first source is VIA Rail's official intercity GTFS under the Open Government Licence – Canada 2.0. The second is exo's official Greater Montréal GTFS under CC BY 4.0; it includes commuter trains and bus services, and the pipeline retains passenger rail only. GO Transit/UP Express and other Canadian commuter networks are not included because their access/use agreements require separate review. This remains partial Canadian coverage, not a complete national rail timetable.",
+        "last_checked_at": null,
+        "last_modified": null,
+        "download_urls": [
+          "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
+          "https://exo.quebec/uploads/ressources-telechargeables/a-propos/donnees-ouvertes/trains/google_transit.zip"
+        ],
+        "source_pages": [
+          "https://www.viarail.ca/en/developer-resources",
+          "https://client.exo.quebec/fr/a-propos/donnees-ouvertes"
+        ]
       },
       "licence": {
-        "name": "Open Government Licence – Canada (version 2.0)",
-        "identifier": "OGL-CANADA-2.0",
+        "name": "Mixed source terms: Open Government Licence – Canada 2.0 (VIA Rail) plus Creative Commons Attribution 4.0 (exo)",
+        "identifier": "MIXED-OGL-CANADA-2.0-AND-CC-BY-4.0",
         "url": "https://open.canada.ca/en/open-government-licence-canada"
       },
-      "attribution": "Contains information licensed under the Open Government Licence – Canada (version 2.0). Source: VIA Rail Canada.",
+      "attribution": "Sources: VIA Rail Canada Inc. – VIA Rail GTFS – Open Government Licence – Canada 2.0; exo – Greater Montréal commuter train GTFS – CC BY 4.0. Modified by filtering the source feeds to passenger railway services only. Neither provider endorses this derived service.",
       "previous_release_asset": null,
       "release_asset": {
         "tag": "gtfs-CA-20261202-d93dc75b",
@@ -1904,11 +1912,7 @@
       },
       "sha256": "d93dc75bb696f08ae96e2aea7ed30ff8eae3a817de04d27749146415c61cdd79",
       "validated_at": "2026-12-02T18:02:39.875718+00:00",
-      "last_attempt": {
-        "at": "2026-12-02T18:02:39.875721+00:00",
-        "result": "published",
-        "sha256": "d93dc75bb696f08ae96e2aea7ed30ff8eae3a817de04d27749146415c61cdd79"
-      }
+      "last_attempt": null
     },
     {
       "country_code": "NZ",
