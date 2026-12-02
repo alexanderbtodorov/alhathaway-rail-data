@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T17:03:36.066333+00:00",
+  "generated_at": "2026-12-02T17:51:11.683551+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -499,7 +499,11 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-02T17:50:23.917489+00:00",
+        "result": "failed",
+        "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
+      }
     },
     {
       "country_code": "HR",
@@ -530,7 +534,11 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-02T17:50:33.712262+00:00",
+        "result": "failed",
+        "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
+      }
     },
     {
       "country_code": "TR",
@@ -911,7 +919,11 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-02T17:50:34.986997+00:00",
+        "result": "failed",
+        "error": "HTTP Error 404: NOT FOUND"
+      }
     },
     {
       "country_code": "IE",
@@ -1112,7 +1124,7 @@
     {
       "country_code": "DE",
       "country_name": "Germany",
-      "status": "source_verified_not_published",
+      "status": "published",
       "enabled_for_mirroring": true,
       "transport_scope": "National long-distance and regional passenger rail across Germany, including S-Bahn and non-federal rail; buses, trams and metro are excluded.",
       "source": {
@@ -1127,7 +1139,9 @@
         "timezone": "Europe/Berlin",
         "max_download_bytes": 25000000,
         "transform": "rail_only",
-        "note": "The two free GTFS.DE feeds cover national long-distance rail and regional rail separately. They are published under CC BY 4.0. The source pages state that the feeds are generated from the DELFI NeTEx dataset and do not guarantee completeness or correctness. Merge the two rail feeds, deduplicate identical stops, namespace source-specific IDs, then retain passenger rail route types only."
+        "note": "The two free GTFS.DE feeds cover national long-distance rail and regional rail separately. They are published under CC BY 4.0. The source pages state that the feeds are generated from the DELFI NeTEx dataset and do not guarantee completeness or correctness. Merge the two rail feeds, deduplicate identical stops, namespace source-specific IDs, then retain passenger rail route types only.",
+        "last_checked_at": "2026-12-02T17:51:11.056072+00:00",
+        "last_modified": "Sat, 28 Nov 2026 02:37:41 GMT; Sat, 28 Nov 2026 02:38:13 GMT"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -1135,11 +1149,72 @@
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
       "attribution": "Timetable data: DELFI e.V., distributed via GTFS.DE; CC BY 4.0. Source ZIP attributions (including OpenStreetMap contributors) are retained. Adapted by merging long-distance and regional rail GTFS and filtering to passenger rail services.",
-      "release_asset": null,
+      "release_asset": {
+        "tag": "gtfs-DE-20261202-6ab95f0a",
+        "name": "gtfs-DE-20261202.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-DE-20261202-6ab95f0a/gtfs-DE-20261202.zip",
+        "sha256": "6ab95f0a8d1cfafc9a3b9112b7ff5874509e185d763067fc41107ad472e17b99",
+        "size_bytes": 15958167,
+        "retrieved_at": "2026-12-02T17:51:11.056039+00:00",
+        "source_url": "https://download.gtfs.de/germany/fv_free/latest.zip; https://download.gtfs.de/germany/rv_free/latest.zip",
+        "source_last_modified": "Sat, 28 Nov 2026 02:37:41 GMT; Sat, 28 Nov 2026 02:38:13 GMT",
+        "source_updated": null,
+        "zip_entries": 8,
+        "route_count": 1159,
+        "rail_route_count": 1159,
+        "service_start": "2026-11-28",
+        "service_end": "2026-12-28",
+        "merge": {
+          "input_feeds": 2,
+          "deduplicated_stop_rows": 811,
+          "rows_by_table": {
+            "agency.txt": 243,
+            "stops.txt": 17940,
+            "routes.txt": 1159,
+            "trips.txt": 147050,
+            "stop_times.txt": 2156019,
+            "calendar.txt": 3308,
+            "calendar_dates.txt": 4501,
+            "attributions.txt": 6
+          }
+        },
+        "rail_filter": {
+          "rail_route_count": 1159,
+          "trip_count": 147050,
+          "stop_count": 17940,
+          "stop_time_count": 2156019
+        },
+        "transform_stats": {
+          "merge": {
+            "input_feeds": 2,
+            "deduplicated_stop_rows": 811,
+            "rows_by_table": {
+              "agency.txt": 243,
+              "stops.txt": 17940,
+              "routes.txt": 1159,
+              "trips.txt": 147050,
+              "stop_times.txt": 2156019,
+              "calendar.txt": 3308,
+              "calendar_dates.txt": 4501,
+              "attributions.txt": 6
+            }
+          },
+          "rail_filter": {
+            "rail_route_count": 1159,
+            "trip_count": 147050,
+            "stop_count": 17940,
+            "stop_time_count": 2156019
+          }
+        }
+      },
       "previous_release_asset": null,
-      "sha256": null,
-      "validated_at": null,
-      "last_attempt": null
+      "sha256": "6ab95f0a8d1cfafc9a3b9112b7ff5874509e185d763067fc41107ad472e17b99",
+      "validated_at": "2026-12-02T17:51:11.056067+00:00",
+      "last_attempt": {
+        "at": "2026-12-02T17:51:11.056070+00:00",
+        "result": "published",
+        "sha256": "6ab95f0a8d1cfafc9a3b9112b7ff5874509e185d763067fc41107ad472e17b99"
+      }
     },
     {
       "country_code": "NO",
