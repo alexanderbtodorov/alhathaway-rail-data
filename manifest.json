@@ -880,8 +880,8 @@
     {
       "country_code": "CH",
       "country_name": "Switzerland",
-      "status": "pending_download_endpoint_confirmation",
-      "enabled_for_mirroring": false,
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
       "transport_scope": "Swiss national passenger rail timetable extracted from the national multimodal GTFS; buses, trams, metro, boats and cableways are excluded.",
       "source": {
         "publisher": "Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT)",
@@ -908,7 +908,7 @@
         "check_interval_days": 3,
         "min_service_days": 5,
         "transform": "rail_only",
-        "note": "File-based reuse terms are verified as free, no-registration open data with attribution and source-frequency refresh requirements. Automated metadata discovery has returned a non-JSON response from the public CKAN mirror and HTTP 403 from the source host; keep disabled until a working stable download endpoint is confirmed."
+        "note": "File-based reuse terms are verified as free, no-registration open data with attribution and source-frequency refresh requirements. Testing the public opendata.swiss CKAN mirror by stable dataset UUID; if the response is not valid JSON, the pipeline records a short response diagnostic and leaves the country unpublished."
       },
       "licence": {
         "name": "opentransportdata.swiss General Terms and Conditions of Use (file-based open data)",
@@ -920,11 +920,7 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": {
-        "at": "2026-12-02T17:58:58.143537+00:00",
-        "result": "failed",
-        "error": "Expecting value: line 1 column 1 (char 0)"
-      }
+      "last_attempt": null
     },
     {
       "country_code": "IE",
