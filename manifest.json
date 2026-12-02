@@ -48,7 +48,8 @@
     "EE",
     "GB",
     "CA",
-    "NZ"
+    "NZ",
+    "AU"
   ],
   "excluded_countries": {
     "BG": {
@@ -1827,6 +1828,36 @@
         "result": "published",
         "sha256": "d41e0d4ce07fad41412c6f03d5d65f448d6eae6c8ed2766bd1452cc921fd0c42"
       }
+    },
+    {
+      "country_code": "AU",
+      "country_name": "Australia",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Victoria regional and metropolitan passenger trains only. This is partial Australia coverage; other states and territories are not included.",
+      "source": {
+        "publisher": "Department of Transport and Planning, Victoria (Transport Victoria)",
+        "page_url": "https://opendata.transport.vic.gov.au/dataset/gtfs-schedule",
+        "download_url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/fb152201-859f-4882-9206-b768060b50ad/download/gtfs.zip",
+        "nested_gtfs_members": [
+          "1/google_transit.zip",
+          "2/google_transit.zip"
+        ],
+        "format": "GTFS static ZIP bundle containing mode-specific nested GTFS ZIPs",
+        "update_frequency": "weekly or as needed",
+        "timezone": "Australia/Melbourne",
+        "max_download_bytes": 400000000,
+        "check_interval_days": 7,
+        "min_service_days": 14,
+        "transform": "rail_only",
+        "note": "Official Victorian GTFS Schedule under CC BY 4.0. The outer bundle contains separate mode folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Tram), and bus/coach modes. The pipeline extracts only 1/google_transit.zip and 2/google_transit.zip, merges the regional and metropolitan passenger rail feeds, and validates a rolling service window of approximately 30 days. This is Victoria-only coverage, not a national Australian timetable."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: Department of Transport and Planning, Victoria – GTFS Schedule – CC BY 4.0. Modified by extracting the regional and metropolitan train subfeeds only. The Department does not endorse this derived service."
     }
   ],
   "priority_tiers": [
