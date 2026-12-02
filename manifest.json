@@ -1275,24 +1275,28 @@
     {
       "country_code": "DK",
       "country_name": "Denmark",
-      "status": "pending_download_endpoint_confirmation",
-      "enabled_for_mirroring": false,
-      "transport_scope": "Rejseplanen national multimodal GTFS includes train and bus timetables.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Rejseplanen national multimodal timetable filtered to passenger rail services. The upstream aggregate also contains buses, metro, tram and ferries; only railway route types are published. Cross-border rail services may remain where they are part of the Danish national planner.",
       "source": {
         "publisher": "Rejsekort & Rejseplan A/S",
-        "page_url": "https://labs.rejseplanen.dk/hc/da/articles/21639730766877",
-        "download_url": null,
+        "page_url": "https://labs.rejseplan.dk/hc/en-us/articles/21639730766877-Om-GTFS-Schedule-Static",
+        "download_url": "https://www.rejseplanen.info/labs/GTFS.zip",
         "format": "GTFS static ZIP",
-        "update_frequency": "every 14 days",
+        "update_frequency": "approximately every 14 days",
         "timezone": "Europe/Copenhagen",
-        "note": "Official dataset is CC BY 4.0. The public dataset page points to the Rejseplanen developer access documentation; stable download endpoint must be confirmed."
+        "max_download_bytes": 300000000,
+        "check_interval_days": 14,
+        "min_service_days": 30,
+        "transform": "rail_only",
+        "note": "Official Rejseplanen Labs static GTFS. The direct public feed URL is confirmed and the source is available under CC BY 4.0, including commercial website use, subject to attribution and respectful presentation. The latest independently indexed feed version covers 20 November 2026 through 10 February 2027 and contains approximately 1,622 routes across 25 agencies before rail filtering. The upstream source is multimodal; only passenger railway route types are retained."
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
         "identifier": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "attribution": "Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0.",
+      "attribution": "Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0. Modified by filtering the national multimodal feed to passenger railway services.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
