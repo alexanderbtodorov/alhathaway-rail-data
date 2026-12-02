@@ -133,6 +133,14 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - The published archive contains 1,159 validated rail routes at the current retrieval date. The source feeds are updated daily and cover a rolling service window.
 - Attribution: **Timetable data: DELFI e.V., distributed via GTFS.DE; CC BY 4.0. Source ZIP attributions, including OpenStreetMap contributors, are retained.**
 
+### Canada — CA
+
+- Publisher: VIA Rail Canada.
+- Dataset and download: [VIA Rail developer resources](https://www.viarail.ca/en/developer-resources) · [GTFS ZIP](https://www.viarail.ca/sites/all/files/gtfs/viarail.zip).
+- Licence: [Open Government Licence – Canada (version 2.0)](https://open.canada.ca/en/open-government-licence-canada).
+- The published feed currently contains 18 validated passenger rail routes. It covers VIA Rail intercity services, including cross-border segments; it is not a complete feed for all Canadian commuter rail operators. Bus routes in the source are excluded.
+- Attribution: **Contains information licensed under the Open Government Licence – Canada (version 2.0). Source: VIA Rail Canada.**
+
 ## Approved sources awaiting a sufficiently long current timetable
 
 ### Croatia — HR
@@ -165,9 +173,9 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - **United Kingdom (GB):** Rail timetable data requires free registration and annual licence acceptance, with additional terms. Registration and terms review are pending. [Rail timetables](https://data.europa.eu/data/datasets/rail-timetables).
 - **Montenegro (ME) and Bosnia and Herzegovina (BA):** the available community archive combines several countries and operators. Country-specific extraction and underlying operator redistribution rights are not yet confirmed.
 - **Portugal (PT):** CP publishes a current GTFS feed, but the official publisher's licence is not indicated in the available source records. [CP GTFS](https://publico.cp.pt/gtfs/gtfs.zip).
-- **Slovakia (SK):** ŽSR publishes a direct GTFS candidate at [gtfs.zip](https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip). The official catalogue lists CC0 1.0, while a secondary catalogue reports CC BY 1.0; attribution would be retained, but the current annual timetable is close to expiry. The next valid feed and licence metadata must be checked before publication.
+- **Slovakia (SK):** the official data.gov.sk catalogue lists CC0 1.0, while a secondary catalogue reports CC BY 1.0; attribution would be retained. However, the candidate [ŽSR GTFS URL](https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip) returned a 221,763-byte response that is not a ZIP/GTFS archive. The feed is disabled until a valid current archive and service period are confirmed.
 - **Estonia (EE) and Italy (IT):** available rail data is fragmented by operator or region; source coverage and licence terms must be assessed separately before combining.
-- **Canada, Australia and New Zealand:** additional passenger-rail sources are being assessed for national or clearly labelled regional coverage; no incomplete countrywide coverage is represented as national.
+- **Australia and New Zealand:** additional passenger-rail sources are being assessed for national or clearly labelled regional coverage; no incomplete countrywide coverage is represented as national.
 
 ## Bulgaria — BG
 
