@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T18:40:53.141696+00:00",
+  "generated_at": "2026-12-02T18:42:48.755Z",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
