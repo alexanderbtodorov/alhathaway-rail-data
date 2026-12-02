@@ -37,7 +37,7 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 
 ## Countries being prepared
 
-- **United States (US):** official Amtrak GTFS is public and the FOIA response 26-FOI-00215 permits commercial use subject to benefiting Amtrak and driving consumer engagement. The navigator links directly to Amtrak ticketing; automated ZIP/GTFS validation is pending. Coverage is Amtrak and selected partner rail services, not the entire US rail network.
+- **United States (US):** official Amtrak GTFS is public and the FOIA response 26-FOI-00215 permits commercial use subject to benefiting Amtrak and driving consumer engagement. The navigator links directly to Amtrak ticketing; automated ZIP/GTFS validation is pending. Coverage is Amtrak-operated intercity rail only, not the entire US rail network.
 
 - **Estonia (EE):** the official Public Transport Register data is freely reusable with attribution and a 7-day maximum data age, but the documented peatus.ee GTFS download currently redirects to an application-closed page. The source remains disabled until an official direct ZIP endpoint is restored; no unverified community mirror is used.
 
