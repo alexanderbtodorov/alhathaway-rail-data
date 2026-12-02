@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T20:26:11.401769+00:00",
+  "generated_at": "2026-12-02T20:29:52.797506+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -503,7 +503,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T20:23:33.680400+00:00",
+        "at": "2026-12-02T20:26:46.419015+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -538,7 +538,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T20:23:44.955888+00:00",
+        "at": "2026-12-02T20:26:57.768684+00:00",
         "result": "failed",
         "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
       }
@@ -737,7 +737,7 @@
       "sha256": "d69f249d1c2489640f30280135bc36dfd895fda342211ea15e8f9e144bc64f85",
       "validated_at": "2026-12-02T17:02:20.794797+00:00",
       "last_attempt": {
-        "at": "2026-12-02T20:26:05.309235+00:00",
+        "at": "2026-12-02T20:29:45.642751+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -924,7 +924,11 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-02T20:29:46.720361+00:00",
+        "result": "failed",
+        "error": "expected string or bytes-like object, got 'dict'"
+      }
     },
     {
       "country_code": "IE",
@@ -1321,14 +1325,14 @@
         "rail_filter": {
           "rail_route_count": 39,
           "route_type_counts": {
-            "3": 1397,
             "0": 4,
-            "715": 157,
-            "4": 13,
+            "1": 4,
             "2": 32,
+            "3": 1397,
+            "4": 13,
             "109": 7,
             "700": 7,
-            "1": 4
+            "715": 157
           },
           "included_route_types": [
             2,
@@ -1359,14 +1363,14 @@
           "rail_filter": {
             "rail_route_count": 39,
             "route_type_counts": {
-              "3": 1397,
               "0": 4,
-              "715": 157,
-              "4": 13,
+              "1": 4,
               "2": 32,
+              "3": 1397,
+              "4": 13,
               "109": 7,
               "700": 7,
-              "1": 4
+              "715": 157
             },
             "included_route_types": [
               2,
@@ -1571,7 +1575,7 @@
       "sha256": "993d1f6391faec433483c9c49875b17f0fc38be9fc3b9fe67d946785621b9258",
       "validated_at": "2026-12-02T13:53:47.742563+00:00",
       "last_attempt": {
-        "at": "2026-12-02T20:26:09.260988+00:00",
+        "at": "2026-12-02T20:29:51.145739+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -2012,11 +2016,11 @@
         "rail_filter": {
           "rail_route_count": 101,
           "route_type_counts": {
+            "0": 4,
             "2": 101,
-            "400": 34,
             "3": 2197,
             "4": 10,
-            "0": 4,
+            "400": 34,
             "701": 155,
             "712": 163
           },
@@ -2066,11 +2070,11 @@
           "rail_filter": {
             "rail_route_count": 101,
             "route_type_counts": {
+              "0": 4,
               "2": 101,
-              "400": 34,
               "3": 2197,
               "4": 10,
-              "0": 4,
+              "400": 34,
               "701": 155,
               "712": 163
             },
