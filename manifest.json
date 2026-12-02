@@ -16,6 +16,7 @@
   "country_order": [
     "RS",
     "RO",
+    "MD",
     "GR",
     "MK",
     "TR",
@@ -38,7 +39,6 @@
     "IE",
     "ES",
     "PT",
-    "MD",
     "IT",
     "FR",
     "CZ",
@@ -107,26 +107,15 @@
         }
       },
       "previous_release_asset": {
-        "tag": "gtfs-LU-20261202-3cbdd035",
+        "tag": "gtfs-LU-20261202-63b99467",
         "name": "gtfs-LU-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-LU-20261202-3cbdd035/gtfs-LU-20261202.zip",
-        "sha256": "3cbdd035a4c393f87944cb61e117afd27aaeadec46a6bb464f5930324d593751",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-LU-20261202-63b99467/gtfs-LU-20261202.zip",
+        "sha256": "63b99467deb0133466762df41dcbe66fd624c2119495d511ca152005d65d82b8",
         "size_bytes": 158185,
-        "retrieved_at": "2026-12-02T16:32:52.190477+00:00",
+        "retrieved_at": "2026-12-02T13:29:04Z",
         "source_url": "https://download.data.public.lu/resources/horaires-et-arrets-des-transport-publics-gtfs/20261126-054921/gtfs-20261125-20261231.zip",
         "source_last_modified": "Thu, 26 Nov 2026 05:49:22 GMT",
-        "source_updated": "2026-11-26T05:49:23.999000+00:00",
-        "zip_entries": 9,
-        "route_count": 5,
-        "rail_route_count": 5,
-        "service_start": "2026-11-25",
-        "service_end": "2026-12-31",
-        "rail_filter": {
-          "rail_route_count": 5,
-          "trip_count": 2205,
-          "stop_count": 87,
-          "stop_time_count": 19516
-        }
+        "rail_route_count": 5
       },
       "sha256": "6064cd1764698fee9a94b7f2a877a1aba75d25fe186fd8290a41d192d7044ac4",
       "validated_at": "2026-12-02T16:44:18.380938+00:00",
@@ -359,26 +348,15 @@
         }
       },
       "previous_release_asset": {
-        "tag": "gtfs-GR-20261202-64913226",
+        "tag": "gtfs-GR-20261202-bc2b8112",
         "name": "gtfs-GR-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-GR-20261202-64913226/gtfs-GR-20261202.zip",
-        "sha256": "64913226f2844652a08a8e9907c3b3487fc57928392b2449d11746805110834e",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-GR-20261202-bc2b8112/gtfs-GR-20261202.zip",
+        "sha256": "bc2b811251e539483d80b719fd96458b621df74a9b3f76e0271db8065878462b",
         "size_bytes": 425273,
-        "retrieved_at": "2026-12-02T16:35:27.734654+00:00",
+        "retrieved_at": "2026-12-02T13:48:12Z",
         "source_url": "https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip",
         "source_last_modified": "Wed, 02 Dec 2026 01:01:17 GMT",
-        "source_updated": null,
-        "zip_entries": 8,
-        "route_count": 268,
-        "rail_route_count": 268,
-        "service_start": "2026-09-29",
-        "service_end": "2027-02-28",
-        "rail_filter": {
-          "rail_route_count": 268,
-          "trip_count": 6392,
-          "stop_count": 167,
-          "stop_time_count": 97946
-        }
+        "rail_route_count": 268
       },
       "sha256": "00225bc2927e3ee825ddd368c2fc224b0e9a27651c53782ba816f9eb3308dde3",
       "validated_at": "2026-12-02T16:47:27.209415+00:00",
@@ -592,26 +570,15 @@
         }
       },
       "previous_release_asset": {
-        "tag": "gtfs-SI-20261202-36d6b6a2",
+        "tag": "gtfs-SI-20261202-d9060772",
         "name": "gtfs-SI-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-SI-20261202-36d6b6a2/gtfs-SI-20261202.zip",
-        "sha256": "36d6b6a283943b15ffdaf7bc64a946f0a252b0097c755fde3f6f403b30731623",
-        "size_bytes": 100307,
-        "retrieved_at": "2026-12-02T16:35:34.092965+00:00",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-SI-20261202-d9060772/gtfs-SI-20261202.zip",
+        "sha256": "d9060772ddf3eb78b8b75f285e0c415caff2406478573752027aac92948e5447",
+        "size_bytes": 100300,
+        "retrieved_at": "2026-12-02T13:39:37Z",
         "source_url": "https://dujpp.si/gtfs/dujpp-ijpp.zip",
-        "source_last_modified": "Wed, 02 Dec 2026 15:11:30 GMT",
-        "source_updated": null,
-        "zip_entries": 8,
-        "route_count": 724,
-        "rail_route_count": 724,
-        "service_start": "2025-12-29",
-        "service_end": "2028-01-02",
-        "rail_filter": {
-          "rail_route_count": 724,
-          "trip_count": 724,
-          "stop_count": 267,
-          "stop_time_count": 9617
-        }
+        "source_last_modified": "Wed, 02 Dec 2026 13:35:19 GMT",
+        "rail_route_count": 724
       },
       "sha256": "5994015e1a618199aeb8000621ef1608cc19b19dd1053cd34db50034d885e96f",
       "validated_at": "2026-12-02T16:47:35.161950+00:00",
@@ -684,26 +651,15 @@
         }
       },
       "previous_release_asset": {
-        "tag": "gtfs-AT-20261202-b1557208",
+        "tag": "gtfs-AT-20261202-fc6e7eb3",
         "name": "gtfs-AT-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-AT-20261202-b1557208/gtfs-AT-20261202.zip",
-        "sha256": "b15572083c1e8a3ca958161cb0bf76038f1d2b50fbaef6e52b3ad0fe96edcb2a",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-AT-20261202-fc6e7eb3/gtfs-AT-20261202.zip",
+        "sha256": "fc6e7eb36a5acf5f9a9c22da10038a937e082ca0b3d76296b503b2fcaf34b600",
         "size_bytes": 2541733,
-        "retrieved_at": "2026-12-02T16:38:06.882343+00:00",
+        "retrieved_at": "2026-12-02T13:43:28Z",
         "source_url": "https://static.web.oebb.at/open-data/soll-fahrplan-gtfs/GTFS_Fahrplan_2026.zip",
         "source_last_modified": "Fri, 12 Dec 2025 09:02:01 GMT",
-        "source_updated": null,
-        "zip_entries": 7,
-        "route_count": 259,
-        "rail_route_count": 259,
-        "service_start": "2025-12-14",
-        "service_end": "2026-12-12",
-        "rail_filter": {
-          "rail_route_count": 259,
-          "trip_count": 14690,
-          "stop_count": 3269,
-          "stop_time_count": 172778
-        }
+        "rail_route_count": 259
       },
       "sha256": "190a94d20c36eff9a78415e40628f596ec6d9f54f0c3ad4d66d78c11c6d361c7",
       "validated_at": "2026-12-02T16:50:31.519799+00:00",
@@ -1356,26 +1312,30 @@
     {
       "country_code": "MD",
       "country_name": "Moldova",
-      "status": "pending_download_endpoint_confirmation",
-      "enabled_for_mirroring": false,
-      "transport_scope": "CFM passenger railway GTFS published by e-orar.md; current feed includes five passenger train groups.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "CFM passenger railway only; five passenger train groups in the current 2026/27 feed.",
       "source": {
-        "publisher": "Calea Ferată din Moldova (CFM), distributed by e-orar.md",
+        "publisher": "Calea Ferată din Moldova (CFM), GTFS published by e-orar.md",
         "page_url": "https://e-orar.md/en/network/open-data/",
         "terms_page": "https://e-orar.md/en/network/operator/",
-        "download_url": null,
+        "download_url": "https://e-orar.md/gtfs/cfm_gtfs.zip",
         "format": "GTFS static ZIP",
+        "update_frequency": "when the operator timetable changes",
         "timezone": "Europe/Chisinau",
-        "access_mode": "public_download_link_needs_resolution",
+        "max_download_bytes": 25000000,
+        "check_interval_days": 1,
+        "transform": "rail_only",
+        "access_mode": "public_direct_download",
         "service_period": "2026-11-22 to 2027-12-31",
-        "note": "The publisher says reuse is permitted with attribution under Moldova Law No. 305/2012 and that the CFM archive downloads from a stable URL, but the exact direct download URL could not be resolved. Do not invent a URL."
+        "note": "The e-orar.md open-data page offers CFM passenger-rail GTFS version 1.0.11, valid 22 November 2026 through 31 December 2027, and states reuse is permitted with attribution. The archive is downloadable from a stable direct URL. The source terms distinguish its own data from third-party publisher data; this entry covers only the CFM GTFS archive explicitly listed on the open-data page. No standard CC licence is asserted; retain CFM and e-orar.md attribution."
       },
       "licence": {
-        "name": "Moldova Law No. 305/2012 on the reuse of public sector information (as stated by e-orar.md)",
-        "identifier": "MD-305-2012",
+        "name": "Reuse permitted with attribution (e-orar.md terms; Moldova Law No. 305/2012)",
+        "identifier": "MD-305-2012-ATTRIBUTION",
         "url": "https://e-orar.md/en/network/operator/"
       },
-      "attribution": "Source: Calea Ferată din Moldova (CFM) via e-orar.md."
+      "attribution": "Source: Calea Ferată din Moldova (CFM) via e-orar.md; reuse permitted with attribution."
     },
     {
       "country_code": "PT",
@@ -1447,6 +1407,7 @@
       "countries": [
         "RS",
         "RO",
+        "MD",
         "GR",
         "MK",
         "TR",
@@ -1487,8 +1448,7 @@
         "EE",
         "LV",
         "LT",
-        "IS",
-        "MD"
+        "IS"
       ]
     },
     {
