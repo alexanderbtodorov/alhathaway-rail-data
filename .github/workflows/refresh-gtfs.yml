@@ -1,6 +1,11 @@
 name: Refresh international GTFS
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/refresh-gtfs.yml"
   workflow_dispatch:
   schedule:
     - cron: "15 4 * * *"
