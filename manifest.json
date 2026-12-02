@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "repository": "alexanderbtodorov/alhathaway-rail-data",
+  "scope": "international-only",
+  "generated_at": "2026-12-02T14:22:00+02:00",
+  "distribution": {
+    "method": "github-releases",
+    "latest_release": null,
+    "previous_release": null,
+    "asset_naming": "gtfs-{COUNTRY_CODE}-{YYYYMMDD}.zip",
+    "retain_verified_releases": 2,
+    "publish_only_after_validation": true
+  },
+  "country_order": [
+    "LU",
+    "BE",
+    "NL",
+    "FI",
+    "FR"
+  ],
+  "excluded_countries": {
+    "BG": {
+      "reason": "Bulgarian timetable is intentionally independent of GitHub.",
+      "architecture": "Separate BGNAP source, intermediary/proxy, cache and last-verified archive."
+    }
+  },
+  "datasets": [
+    {
+      "country_code": "LU",
+      "country_name": "Luxembourg",
+      "status": "source_verified_not_published",
+      "transport_scope": "Multimodal public-transport GTFS source; expose only validated rail services in the railway timetable.",
+      "source": {
+        "publisher": "Administration des transports publics",
+        "page_url": "https://data.public.lu/en/datasets/horaires-et-arrets-des-transport-publics-gtfs/",
+        "download_url": "https://download.data.public.lu/resources/horaires-et-arrets-des-transport-publics-gtfs/20261126-054921/gtfs-20261125-20261231.zip",
+        "format": "GTFS static ZIP",
+        "source_updated": "2026-11-26",
+        "source_file_size_mb": 17.5,
+        "service_start": "2026-11-25",
+        "service_end": "2026-12-31",
+        "update_frequency": "weekly"
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: Administration des transports publics – Open Data – 2026-11-26",
+      "release_asset": null,
+      "sha256": null,
+      "validated_at": null
+    },
+    {
+      "country_code": "BE",
+      "country_name": "Belgium",
+      "status": "source_listed_download_not_yet_validated",
+      "transport_scope": "National NMBS-SNCB train timetable dataset.",
+      "source": {
+        "publisher": "NMBS-SNCB / Belgian Mobility Open Data Portal",
+        "page_url": "https://data.belgianmobility.io/en/data.html",
+        "operator_information_url": "https://www.belgiantrain.be/en/support/faq/faq-developers/faq-developers-data",
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily",
+        "download_method": "Use the NMBS-SNCB GTFS download on the official portal; verify the exact downloadable endpoint during ingestion."
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://data.belgianmobility.io/en/terms.html"
+      },
+      "attribution": "Source: NMBS-SNCB – Open Data – {dataset_update_date}",
+      "release_asset": null,
+      "sha256": null,
+      "validated_at": null
+    },
+    {
+      "country_code": "NL",
+      "country_name": "Netherlands",
+      "status": "source_verified_not_published",
+      "transport_scope": "National multimodal GTFS source; filter and expose rail services only in the railway timetable.",
+      "source": {
+        "publisher": "OVapi / NDOV-loket (openOV)",
+        "page_url": "https://gtfs.ovapi.nl/nl/",
+        "download_url": "https://gtfs.ovapi.nl/nl/gtfs-nl.zip",
+        "archive_index_url": "https://gtfs.ovapi.nl/nl/archive/",
+        "format": "GTFS static ZIP",
+        "source_updated": "2026-12-01",
+        "source_file_size_mb": 278,
+        "update_frequency": "daily"
+      },
+      "licence": {
+        "name": "CC0 1.0 Universal",
+        "identifier": "CC0-1.0",
+        "url": "https://data.ndovloket.nl/LICENTIE-CC0.TXT"
+      },
+      "attribution": "Data source: NDOV-loket / openOV (CC0 1.0).",
+      "release_asset": null,
+      "sha256": null,
+      "validated_at": null
+    }
+  ],
+  "next_sources_to_assess": [
+    {
+      "country_code": "FI",
+      "country_name": "Finland",
+      "priority": 4
+    },
+    {
+      "country_code": "FR",
+      "country_name": "France",
+      "priority": 5
+    }
+  ]
+}
