@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T19:21:34.496767+00:00",
+  "generated_at": "2026-12-02T19:23:09.180630+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -503,7 +503,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T19:18:30.759623+00:00",
+        "at": "2026-12-02T19:22:26.717170+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -538,7 +538,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T19:18:44.293226+00:00",
+        "at": "2026-12-02T19:22:36.672343+00:00",
         "result": "failed",
         "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
       }
@@ -1288,7 +1288,7 @@
         "min_service_days": 30,
         "transform": "rail_only",
         "note": "Official Rejseplanen Labs static GTFS. The direct public feed URL is confirmed and the source is available under CC BY 4.0, including commercial website use, subject to attribution and respectful presentation. The latest independently indexed feed version covers 20 November 2026 through 10 February 2027 and contains approximately 1,622 routes across 25 agencies before rail filtering. The upstream source is multimodal; only passenger railway route types are retained.",
-        "last_checked_at": "2026-12-02T19:14:26.998977+00:00",
+        "last_checked_at": "2026-12-02T19:23:03.833917+00:00",
         "last_modified": "Mon, 30 Nov 2026 12:58:04 GMT"
       },
       "licence": {
@@ -1298,12 +1298,12 @@
       },
       "attribution": "Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0. Modified by filtering the national multimodal feed to passenger railway services.",
       "release_asset": {
-        "tag": "gtfs-DK-20261202-7c7cb8e6",
+        "tag": "gtfs-DK-20261202-b7c87fde",
         "name": "gtfs-DK-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-DK-20261202-7c7cb8e6/gtfs-DK-20261202.zip",
-        "sha256": "7c7cb8e68b3f39cbb69d3088eedaf59bebe2ab312cce212afbac7e51ce200a27",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-DK-20261202-b7c87fde/gtfs-DK-20261202.zip",
+        "sha256": "b7c87fdebda14bbbceed6c8f83e7ea21e0ee3fb0a4f210088061f38d8203a26c",
         "size_bytes": 1941319,
-        "retrieved_at": "2026-12-02T19:14:26.998943+00:00",
+        "retrieved_at": "2026-12-02T19:23:03.833876+00:00",
         "source_url": "https://www.rejseplanen.info/labs/GTFS.zip",
         "source_last_modified": "Mon, 30 Nov 2026 12:58:04 GMT",
         "source_updated": null,
@@ -1316,14 +1316,14 @@
         "rail_filter": {
           "rail_route_count": 39,
           "route_type_counts": {
-            "0": 4,
-            "1": 4,
-            "2": 32,
             "3": 1397,
+            "0": 4,
+            "715": 157,
             "4": 13,
+            "2": 32,
             "109": 7,
             "700": 7,
-            "715": 157
+            "1": 4
           },
           "included_route_types": [
             2,
@@ -1354,14 +1354,14 @@
           "rail_filter": {
             "rail_route_count": 39,
             "route_type_counts": {
-              "0": 4,
-              "1": 4,
-              "2": 32,
               "3": 1397,
+              "0": 4,
+              "715": 157,
               "4": 13,
+              "2": 32,
               "109": 7,
               "700": 7,
-              "715": 157
+              "1": 4
             },
             "included_route_types": [
               2,
@@ -1391,12 +1391,12 @@
         }
       },
       "previous_release_asset": null,
-      "sha256": "7c7cb8e68b3f39cbb69d3088eedaf59bebe2ab312cce212afbac7e51ce200a27",
-      "validated_at": "2026-12-02T19:14:26.998971+00:00",
+      "sha256": "b7c87fdebda14bbbceed6c8f83e7ea21e0ee3fb0a4f210088061f38d8203a26c",
+      "validated_at": "2026-12-02T19:23:03.833912+00:00",
       "last_attempt": {
-        "at": "2026-12-02T19:14:26.998974+00:00",
+        "at": "2026-12-02T19:23:03.833914+00:00",
         "result": "published",
-        "sha256": "7c7cb8e68b3f39cbb69d3088eedaf59bebe2ab312cce212afbac7e51ce200a27"
+        "sha256": "b7c87fdebda14bbbceed6c8f83e7ea21e0ee3fb0a4f210088061f38d8203a26c"
       }
     },
     {
