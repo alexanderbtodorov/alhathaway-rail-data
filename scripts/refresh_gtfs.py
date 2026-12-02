@@ -364,7 +364,20 @@ def publish_dataset(dataset, today):
         raise ValueError(f"GTFS service period already ended on {stats['service_end']}")
     digest = hashlib.sha256(payload).hexdigest()
     current = dataset.get("release_asset")
-    if current and current.get("sha256") == digest:
+    current_tag = current.get("tag") if current else None
+    current_name = current.get("name") if current else None
+    current_release = subprocess.run(
+        ["gh", "release", "view", current_tag, "--json", "assets"],
+        cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    ) if current_tag else None
+    current_asset_exists = False
+    if current_release and current_release.returncode == 0:
+        try:
+            current_assets = json.loads(current_release.stdout or "{}").get("assets", [])
+            current_asset_exists = any(asset.get("name") == current_name for asset in current_assets)
+        except (json.JSONDecodeError, TypeError):
+            current_asset_exists = False
+    if current and current.get("sha256") == digest and current_asset_exists:
         dataset["status"] = "published"
         dataset["last_attempt"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "unchanged", "sha256": digest}
         source["last_checked_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -392,11 +405,16 @@ def publish_dataset(dataset, today):
         "Archive passed ZIP CRC and core GTFS structural checks.",
     ])
     existing_release = subprocess.run(
-        ["gh", "release", "view", tag],
+        ["gh", "release", "view", tag, "--json", "assets"],
         cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
     )
     if existing_release.returncode == 0:
-        print(f"{code}: reusing existing immutable release {tag}", flush=True)
+        existing_assets = json.loads(existing_release.stdout or "{}").get("assets", [])
+        if not any(asset.get("name") == asset_name for asset in existing_assets):
+            run_gh(["release", "upload", tag, str(asset_path), "--clobber"])
+            print(f"{code}: restored missing asset in release {tag}", flush=True)
+        else:
+            print(f"{code}: reusing existing immutable release {tag}", flush=True)
     else:
         run_gh(["release", "create", tag, str(asset_path), "--title", f"{dataset['country_name']} GTFS {today}", "--notes", notes])
     release_url = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'alexanderbtodorov/alhathaway-rail-data')}/releases/download/{tag}/{asset_name}"
@@ -419,19 +437,39 @@ def publish_dataset(dataset, today):
     return True
 
 
-def prune_releases():
-    result = run_gh(["release", "list", "--limit", "200", "--json", "tagName"], capture=True)
+def prune_releases(manifest):
+    result = run_gh(["release", "list", "--limit", "200", "--json", "tagName,createdAt,publishedAt"], capture=True)
     releases = json.loads(result.stdout or "[]")
+    current_by_country = {}
+    for dataset in manifest.get("datasets", []):
+        code = dataset.get("country_code")
+        tag = (dataset.get("release_asset") or {}).get("tag")
+        if code and tag:
+            current_by_country[code] = tag
     by_country = {}
     for item in releases:
         tag = item.get("tagName", "")
-        match = re.match(r"^gtfs-([A-Z]{2})-\d{8}-", tag)
+        match = re.match(r"^gtfs-([A-Z]{2})-\\d{8}-", tag)
         if match:
-            by_country.setdefault(match.group(1), []).append(tag)
-    for code, country_tags in by_country.items():
-        for tag in sorted(country_tags, reverse=True)[2:]:
-            print(f"Pruning old release {tag}")
-            run_gh(["release", "delete", tag, "--yes"])
+            by_country.setdefault(match.group(1), []).append(item)
+    for code, country_releases in by_country.items():
+        country_releases.sort(
+            key=lambda item: (item.get("createdAt") or item.get("publishedAt") or "", item.get("tagName", "")),
+            reverse=True,
+        )
+        keep = set()
+        current_tag = current_by_country.get(code)
+        if current_tag and any(item.get("tagName") == current_tag for item in country_releases):
+            keep.add(current_tag)
+        for item in country_releases:
+            if len(keep) >= 2:
+                break
+            keep.add(item.get("tagName", ""))
+        for item in country_releases:
+            tag = item.get("tagName", "")
+            if tag and tag not in keep:
+                print(f"Pruning old release {tag}")
+                run_gh(["release", "delete", tag, "--yes"])
 
 
 def main():
@@ -457,7 +495,7 @@ def main():
     manifest["generated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
     MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     run_gh(["release", "list", "--limit", "1"])
-    prune_releases()
+    prune_releases(manifest)
     subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=ROOT, check=True)
     subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], cwd=ROOT, check=True)
     subprocess.run(["git", "add", "manifest.json"], cwd=ROOT, check=True)
