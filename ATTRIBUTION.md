@@ -176,18 +176,21 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - **Coverage limitation:** this is Auckland regional rail only. It is not a national New Zealand timetable and does not include Great Journeys intercity services or other regional networks.
 - Attribution: **Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to passenger rail services. Auckland Transport does not endorse this derived service.**
 
-### Australia — AU (Victoria, South East Queensland and Adelaide only)
+### Australia — AU (Victoria, South East Queensland, Adelaide and Perth only)
 
-- Publishers: Department of Transport and Planning, Victoria (Transport Victoria); Department of Transport and Main Roads / Translink, Queensland; Department for Infrastructure and Transport / Adelaide Metro, South Australia.
+- Publishers: Department of Transport and Planning, Victoria (Transport Victoria); Department of Transport and Main Roads / Translink, Queensland; Department for Infrastructure and Transport / Adelaide Metro, South Australia; Public Transport Authority, Western Australia (Transperth).
 - Official datasets and downloads:
   - [Transport Victoria GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule) · [GTFS ZIP bundle](https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip)
   - [Translink open data](https://translink.com.au/about-translink/open-data) · [South East Queensland GTFS ZIP](https://gtfsrt.api.translink.com.au/gtfs/SEQ_SCH_GTFS.zip)
   - [Adelaide Metro developer information](https://www.adelaidemetro.com.au/developer-info) · [Current GTFS ZIP](https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip)
-- Licence: all three publishers make these datasets available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
-- The Victoria outer ZIP contains separate operational folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Metropolitan Tram), and bus/coach modes. The Al Hathaway pipeline extracts only `1/google_transit.zip` and `2/google_transit.zip`, then merges those two rail feeds with the Translink SEQ GTFS and Adelaide Metro GTFS. All four inputs are filtered to passenger railway services; bus, tram, light rail and ferry services are excluded.
-- The validated 2 December 2026 release contains **101 passenger rail routes, 34,688 trips, 1,010 stops and 704,217 stop-time records**, with service from 25 November 2026 through 9 April 2027.
-- The combined source is refreshed weekly. **Coverage limitation:** this is partial Australian coverage for Victoria, South East Queensland and metropolitan Adelaide only. Other states and territories are not included.
-- Attribution: **Sources: Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia – CC BY 4.0. Modified by extracting and merging passenger rail subfeeds only. Source agencies do not endorse this derived service.**
+  - [Transperth spatial data and licence agreement](https://www.transperth.wa.gov.au/About/Spatial-Data-Access) · [Current GTFS ZIP](https://www.transperth.wa.gov.au/LinkClick.aspx?link=%2FTimetablePDFs%2FGoogleTransit%2FProduction%2Fgoogle_transit.zip&mid=1470&portalid=0&tabid=267)
+- Licences:
+  - Victoria, Queensland and Adelaide: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+  - Transperth: the Public Transport Authority's [Spatial Data Access licence agreement](https://www.transperth.wa.gov.au/About/Spatial-Data-Access) grants non-exclusive, limited and revocable rights to use, reproduce and redistribute the downloadable data. When supplying or incorporating the data into another product, users must state that the data is available free of charge from www.transperth.wa.gov.au. PTA trademarks and copyrighted materials must not be used in association with the data.
+- The Victoria outer ZIP contains separate operational folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Metropolitan Tram), and bus/coach modes. The Al Hathaway pipeline extracts only `1/google_transit.zip` and `2/google_transit.zip`, then merges those two rail feeds with the Translink SEQ GTFS, Adelaide Metro GTFS and Transperth GTFS. All five assembled rail inputs are filtered to passenger railway services; bus, tram, light rail and ferry services are excluded.
+- The validated 2 December 2026 release contains **113 passenger rail routes, 39,185 trips and 1,010 stops**, with service through **9 April 2027**.
+- The pipeline checks the combined source weekly; the publishers' own update cadences vary, and Transperth does not state a fixed refresh interval. **Coverage limitation:** this is partial Australian coverage for Victoria, South East Queensland, metropolitan Adelaide and Perth only. Other states and territories are not included.
+- Attribution: **Sources: Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia (CC BY 4.0); Public Transport Authority, Western Australia (Transperth spatial-data licence). Modified by extracting and merging passenger rail subfeeds only. For Transperth data, state that it is available free of charge from www.transperth.wa.gov.au. Source agencies do not endorse this derived service.**
 
 
 ## Approved sources awaiting automated publication
