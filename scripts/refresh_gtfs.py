@@ -315,7 +315,9 @@ def publish_dataset(dataset, today):
     source = dataset["source"]
     limit = int(source.get("max_download_bytes", MAX_DEFAULT))
     url, source_update = resolve_url(dataset)
+    print(f"{code}: downloading {url}", flush=True)
     payload, final_url, last_modified = fetch_bytes(url, limit)
+    print(f"{code}: downloaded {len(payload)} bytes; validating", flush=True)
     transform_stats = {}
     if source.get('transform') == 'rail_only':
         payload, transform_stats = filter_rail_gtfs(payload)
@@ -381,7 +383,7 @@ def prune_releases():
     by_country = {}
     for item in releases:
         tag = item.get("tagName", "")
-        match = re.match(r"^gtfs-([A-Z]{2})-\\d{8}-", tag)
+        match = re.match(r"^gtfs-([A-Z]{2})-\d{8}-", tag)
         if match:
             by_country.setdefault(match.group(1), []).append(tag)
     for code, country_tags in by_country.items():
