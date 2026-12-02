@@ -182,13 +182,13 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - The official 2027 timetable is valid from 13 December 2026 through 11 December 2027. The pipeline switches to it shortly before the annual timetable changeover and retains passenger railway routes only; buses, trams, metro, boats and cableways are excluded.
 - Planned attribution: **Source: opentransportdata.swiss – Business office SKI, on behalf of the Swiss Federal Office of Transport. Adapted by Al Hathaway by filtering the national GTFS to passenger rail services.**
 
-### United States — US (Amtrak and selected partner rail services)
+### United States — US (Amtrak-operated intercity rail only)
 
 - Publisher: Amtrak (National Railroad Passenger Corporation).
 - Official feed: [Amtrak GTFS Schedule ZIP](https://content.amtrak.com/content/gtfs/GTFS.zip) · [Amtrak official tickets](https://www.amtrak.com/tickets).
 - Reuse basis: Amtrak's written response to FOIA request 26-FOI-00215, dated 7 January 2026, states that Amtrak currently has no restrictions on GTFS use and does not require a licence for commercial use where the user intends to benefit Amtrak and drive Amtrak consumer engagement. The response was publicly linked by the requester in the [OpenStreetMap community discussion](https://community.openstreetmap.org/t/gtfs-data-for-amtrak-us/98342/7) · [response PDF](https://github.com/user-attachments/files/24483097/Response.-.26-FOI-00215.pdf).
 - The Al Hathaway World Railway Navigator links directly to Amtrak's official ticketing page to support the stated consumer-engagement condition. This is a conditional reuse basis, not a standard CC or open-data licence; do not imply Amtrak endorsement.
-- The upstream feed includes multiple agencies and bus routes. The Al Hathaway pipeline retains passenger rail routes only. **Coverage limitation:** Amtrak intercity rail and selected partner services across the United States and cross-border routes into Canada; not a complete feed for all US commuter, regional and intercity operators.
+- The upstream feed includes multiple agencies and bus routes. The Al Hathaway pipeline retains only route_type 2 services belonging to the agency named `Amtrak`; all partner agencies and bus routes are excluded. **Coverage limitation:** Amtrak-operated intercity rail across the United States and cross-border routes into Canada; not a complete feed for all US commuter, regional and intercity operators.
 - Planned attribution: **Source: Amtrak GTFS Schedule Feed. Reuse based on Amtrak's written FOIA response 26-FOI-00215 (7 January 2026), subject to the condition that the use benefits Amtrak and drives consumer engagement. The Al Hathaway World Railway Navigator links directly to Amtrak's official ticketing page. Amtrak does not endorse this derived service.**
 
 
