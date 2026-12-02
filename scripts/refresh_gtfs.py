@@ -467,7 +467,7 @@ def merge_gtfs_feeds(payloads):
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as target:
             for table, headers in headers_by_table.items():
                 buffer = io.StringIO(newline="")
-                writer = csv.DictWriter(buffer, fieldnames=headers, lineterminator="\\n", extrasaction="ignore")
+                writer = csv.DictWriter(buffer, fieldnames=headers, lineterminator="\n", extrasaction="ignore")
                 writer.writeheader()
                 count = 0
                 seen_stops = set()
