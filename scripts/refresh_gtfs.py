@@ -171,12 +171,102 @@ def run_gh(args, capture=False):
     )
 
 
+
+def filter_rail_gtfs(payload):
+    """Reduce a multimodal GTFS archive to rail routes and their referenced timetable rows."""
+    with zipfile.ZipFile(io.BytesIO(payload)) as source_zip:
+        names = source_zip.namelist()
+        lookup = {name.lower().split("/")[-1]: name for name in names}
+        required = ("agency.txt", "stops.txt", "routes.txt", "trips.txt", "stop_times.txt")
+        if any(name not in lookup for name in required):
+            raise ValueError("Cannot rail-filter source: missing core GTFS files")
+        def rows(filename):
+            with source_zip.open(lookup[filename]) as raw:
+                return list(csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline="")))
+        routes = rows("routes.txt")
+        rail_routes = set()
+        for row in routes:
+            try:
+                route_type = int(float(row.get("route_type", "")))
+            except (TypeError, ValueError):
+                continue
+            if route_type in RAIL_TYPES:
+                rail_routes.add(row.get("route_id", ""))
+        rail_routes.discard("")
+        if not rail_routes:
+            raise ValueError("Multimodal source contains no rail routes")
+        trips = [row for row in rows("trips.txt") if row.get("route_id") in rail_routes]
+        trip_ids = {row.get("trip_id") for row in trips}
+        trip_ids.discard(None)
+        if not trips:
+            raise ValueError("Rail filtering produced no trips")
+        stop_times = [row for row in rows("stop_times.txt") if row.get("trip_id") in trip_ids]
+        stop_ids = {row.get("stop_id") for row in stop_times}
+        stop_ids.discard(None)
+        all_stops = rows("stops.txt")
+        stop_by_id = {row.get("stop_id"): row for row in all_stops}
+        # Retain parent stations referenced by rail platforms.
+        pending = list(stop_ids)
+        while pending:
+            row = stop_by_id.get(pending.pop())
+            parent = row.get("parent_station") if row else None
+            if parent and parent not in stop_ids:
+                stop_ids.add(parent)
+                pending.append(parent)
+        stops = [row for row in all_stops if row.get("stop_id") in stop_ids]
+        service_ids = {row.get("service_id") for row in trips}
+        service_ids.discard(None)
+        shapes = {row.get("shape_id") for row in trips if row.get("shape_id")}
+        filtered = {
+            "agency.txt": rows("agency.txt"),
+            "stops.txt": stops,
+            "routes.txt": [row for row in routes if row.get("route_id") in rail_routes],
+            "trips.txt": trips,
+            "stop_times.txt": stop_times,
+        }
+        for filename in ("calendar.txt", "calendar_dates.txt"):
+            if filename in lookup:
+                filtered[filename] = [row for row in rows(filename) if row.get("service_id") in service_ids]
+        if "feed_info.txt" in lookup:
+            filtered["feed_info.txt"] = rows("feed_info.txt")
+        if "frequencies.txt" in lookup:
+            filtered["frequencies.txt"] = [row for row in rows("frequencies.txt") if row.get("trip_id") in trip_ids]
+        if "transfers.txt" in lookup:
+            filtered["transfers.txt"] = [
+                row for row in rows("transfers.txt")
+                if row.get("from_stop_id") in stop_ids and row.get("to_stop_id") in stop_ids
+            ]
+        if "shapes.txt" in lookup and shapes:
+            filtered["shapes.txt"] = [row for row in rows("shapes.txt") if row.get("shape_id") in shapes]
+        if "attributions.txt" in lookup:
+            filtered["attributions.txt"] = rows("attributions.txt")
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as target:
+            for filename, records in filtered.items():
+                if not records:
+                    continue
+                buffer = io.StringIO(newline="")
+                writer = csv.DictWriter(buffer, fieldnames=list(records[0].keys()), lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(records)
+                target.writestr(filename, buffer.getvalue().encode("utf-8"))
+        return output.getvalue(), {
+            "rail_route_count": len(rail_routes),
+            "trip_count": len(trips),
+            "stop_count": len(stops),
+            "stop_time_count": len(stop_times),
+        }
+
+
 def publish_dataset(dataset, today):
     code = dataset["country_code"]
     source = dataset["source"]
     limit = int(source.get("max_download_bytes", MAX_DEFAULT))
     url, source_update = resolve_url(dataset)
     payload, final_url, last_modified = fetch_bytes(url, limit)
+    transform_stats = {}
+    if source.get('transform') == 'rail_only':
+        payload, transform_stats = filter_rail_gtfs(payload)
     if len(payload) < 1000 or payload[:2] != b"PK":
         raise ValueError("Source did not return a ZIP archive")
     stats = validate_gtfs(payload)
