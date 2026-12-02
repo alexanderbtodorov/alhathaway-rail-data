@@ -141,6 +141,17 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - The published feed currently contains 18 validated passenger rail routes. It covers VIA Rail intercity services, including cross-border segments; it is not a complete feed for all Canadian commuter rail operators. Bus routes in the source are excluded.
 - Attribution: **Contains information licensed under the Open Government Licence – Canada (version 2.0). Source: VIA Rail Canada.**
 
+## Approved sources awaiting automated publication
+
+### Denmark — DK
+
+- Publisher: Rejsekort & Rejseplan A/S.
+- Dataset and download: [Rejseplanen GTFS Schedule/Static](https://labs.rejseplan.dk/hc/en-us/articles/21639730766877-Om-GTFS-Schedule-Static) · [Current GTFS ZIP](https://www.rejseplanen.info/labs/GTFS.zip).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Rejseplanen Labs confirms static GTFS may be used commercially, including on websites, subject to attribution and respectful presentation.
+- Update frequency: approximately every 14 days. The source is multimodal and includes trains, buses, metro, tram and ferries; the Al Hathaway dataset retains passenger rail services only.
+- The latest independently indexed feed version covers 20 November 2026 through 10 February 2027 and contains approximately 1,622 routes across 25 agencies before rail filtering. The Al Hathaway pipeline will verify the live archive and actual rail-only service counts before publication.
+- Planned attribution: **Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0. Modified by filtering the national multimodal feed to passenger railway services.**
+
 ## Approved sources awaiting a sufficiently long current timetable
 
 ### Croatia — HR
