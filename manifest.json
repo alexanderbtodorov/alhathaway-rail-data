@@ -879,24 +879,24 @@
     {
       "country_code": "CH",
       "country_name": "Switzerland",
-      "status": "pending_download_endpoint_confirmation",
-      "enabled_for_mirroring": false,
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
       "transport_scope": "Swiss national passenger rail timetable extracted from the national multimodal GTFS; buses, trams, metro, boats and cableways are excluded.",
       "source": {
         "publisher": "Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT)",
-        "page_url": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+        "page_url": "https://opendata.swiss/en/dataset/timetable-2027-gtfs2020",
         "resolver": "ckan_switching_gtfs",
         "catalogues": [
           {
             "name": "Timetable 2026",
             "effective_from": "2025-12-14",
-            "catalogue_url": "https://opendata.swiss/api/3/action/package_show?id=3d2c18f9-9ef1-463f-a249-5c67604efd74",
+            "catalogue_url": "https://ckan.opendata.swiss/api/3/action/package_show?id=fahrplan-2026-gtfs2020",
             "name_prefix": "GTFS_FP2026_"
           },
           {
             "name": "Timetable 2027",
             "effective_from": "2026-12-13",
-            "catalogue_url": "https://opendata.swiss/api/3/action/package_show?id=10155d9d-5625-43a4-988c-88a69b3874ac",
+            "catalogue_url": "https://ckan.opendata.swiss/api/3/action/package_show?id=timetable-2027-gtfs2020",
             "name_prefix": "GTFS_FP2027_"
           }
         ],
@@ -905,9 +905,10 @@
         "timezone": "Europe/Zurich",
         "max_download_bytes": 600000000,
         "check_interval_days": 3,
-        "min_service_days": 5,
+        "min_service_days": 30,
         "transform": "rail_only",
-        "note": "File-based reuse terms are verified as free, no-registration open data with attribution and source-frequency refresh requirements. The official data.opentransportdata.swiss CKAN API returns HTTP 403 from the GitHub runner; the opendata.swiss front end returns an HTML 404 rather than CKAN JSON. No proxy or bypass is used. Keep disabled until a working official resource URL is confirmed."
+        "note": "Official SBB/SKI national GTFS timetable. File-based open data may be downloaded free without registration, transformed and republished; attribution must identify opentransportdata.swiss and raw data must be refreshed at the source's semiweekly cadence. The resolver uses the official CKAN API at ckan.opendata.swiss (not the blocked opendata.swiss or data.opentransportdata.swiss API hosts) and switches to the 2027 timetable within 30 days of its 13 December 2026 effective date. The 2027 GTFS is already officially published and covers 13 December 2026 through 11 December 2027. Only passenger rail routes are retained; buses, trams, metro, boats and cableways are excluded.",
+        "last_checked_at": null
       },
       "licence": {
         "name": "opentransportdata.swiss General Terms and Conditions of Use (file-based open data)",
@@ -1316,14 +1317,14 @@
         "rail_filter": {
           "rail_route_count": 39,
           "route_type_counts": {
-            "3": 1397,
             "0": 4,
-            "715": 157,
-            "4": 13,
+            "1": 4,
             "2": 32,
+            "3": 1397,
+            "4": 13,
             "109": 7,
             "700": 7,
-            "1": 4
+            "715": 157
           },
           "included_route_types": [
             2,
@@ -1354,14 +1355,14 @@
           "rail_filter": {
             "rail_route_count": 39,
             "route_type_counts": {
-              "3": 1397,
               "0": 4,
-              "715": 157,
-              "4": 13,
+              "1": 4,
               "2": 32,
+              "3": 1397,
+              "4": 13,
               "109": 7,
               "700": 7,
-              "1": 4
+              "715": 157
             },
             "included_route_types": [
               2,
@@ -2003,11 +2004,11 @@
         "rail_filter": {
           "rail_route_count": 101,
           "route_type_counts": {
+            "0": 4,
             "2": 101,
-            "400": 34,
             "3": 2197,
             "4": 10,
-            "0": 4,
+            "400": 34,
             "701": 155,
             "712": 163
           },
@@ -2057,11 +2058,11 @@
           "rail_filter": {
             "rail_route_count": 101,
             "route_type_counts": {
+              "0": 4,
               "2": 101,
-              "400": 34,
               "3": 2197,
               "4": 10,
-              "0": 4,
+              "400": 34,
               "701": 155,
               "712": 163
             },
