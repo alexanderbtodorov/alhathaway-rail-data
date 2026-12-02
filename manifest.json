@@ -2,26 +2,30 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T14:22:00+02:00",
+  "generated_at": "2026-12-02",
   "distribution": {
     "method": "github-releases",
+    "release_strategy": "immutable-per-country-release",
     "latest_release": null,
     "previous_release": null,
     "asset_naming": "gtfs-{COUNTRY_CODE}-{YYYYMMDD}.zip",
     "retain_verified_releases": 2,
-    "publish_only_after_validation": true
+    "publish_only_after_validation": true,
+    "manifest_url": "https://raw.githubusercontent.com/alexanderbtodorov/alhathaway-rail-data/main/manifest.json"
   },
   "country_order": [
     "LU",
     "BE",
     "NL",
     "FI",
+    "GR",
+    "MK",
     "FR"
   ],
   "excluded_countries": {
     "BG": {
       "reason": "Bulgarian timetable is intentionally independent of GitHub.",
-      "architecture": "Separate BGNAP source, intermediary/proxy, cache and last-verified archive."
+      "architecture": "Separate BGNAP source, intermediary/proxy, cache and last-verified archive. Never route BG through this repository."
     }
   },
   "datasets": [
@@ -29,40 +33,45 @@
       "country_code": "LU",
       "country_name": "Luxembourg",
       "status": "source_verified_not_published",
-      "transport_scope": "Multimodal public-transport GTFS source; expose only validated rail services in the railway timetable.",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Multimodal national public-transport GTFS; the website exposes only rail services.",
       "source": {
         "publisher": "Administration des transports publics",
         "page_url": "https://data.public.lu/en/datasets/horaires-et-arrets-des-transport-publics-gtfs/",
-        "download_url": "https://download.data.public.lu/resources/horaires-et-arrets-des-transport-publics-gtfs/20261126-054921/gtfs-20261125-20261231.zip",
+        "catalogue_url": "https://data.public.lu/api/1/datasets/horaires-et-arrets-des-transport-publics-gtfs/",
+        "resolver": "data_public_lu_latest",
+        "download_url": null,
         "format": "GTFS static ZIP",
-        "source_updated": "2026-11-26",
-        "source_file_size_mb": 17.5,
-        "service_start": "2026-11-25",
-        "service_end": "2026-12-31",
-        "update_frequency": "weekly"
+        "update_frequency": "weekly",
+        "timezone": "Europe/Luxembourg",
+        "max_download_bytes": 50000000
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
         "identifier": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "attribution": "Source: Administration des transports publics – Open Data – 2026-11-26",
+      "attribution": "Source: Administration des transports publics – Open Data – {dataset_update_date}",
       "release_asset": null,
+      "previous_release_asset": null,
       "sha256": null,
-      "validated_at": null
+      "validated_at": null,
+      "last_attempt": null
     },
     {
       "country_code": "BE",
       "country_name": "Belgium",
-      "status": "source_listed_download_not_yet_validated",
-      "transport_scope": "National NMBS-SNCB train timetable dataset.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "National NMBS-SNCB railway timetable (rail operator feed only).",
       "source": {
         "publisher": "NMBS-SNCB / Belgian Mobility Open Data Portal",
         "page_url": "https://data.belgianmobility.io/en/data.html",
-        "operator_information_url": "https://www.belgiantrain.be/en/support/faq/faq-developers/faq-developers-data",
+        "download_url": "https://opendata-discovery-gtfs-static.api.production.belgianmobility.io/api/gtfs/feed/nmbssncb/static",
         "format": "GTFS static ZIP",
         "update_frequency": "daily",
-        "download_method": "Use the NMBS-SNCB GTFS download on the official portal; verify the exact downloadable endpoint during ingestion."
+        "timezone": "Europe/Brussels",
+        "max_download_bytes": 50000000
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -71,45 +80,226 @@
       },
       "attribution": "Source: NMBS-SNCB – Open Data – {dataset_update_date}",
       "release_asset": null,
+      "previous_release_asset": null,
       "sha256": null,
-      "validated_at": null
+      "validated_at": null,
+      "last_attempt": null
     },
     {
       "country_code": "NL",
       "country_name": "Netherlands",
       "status": "source_verified_not_published",
-      "transport_scope": "National multimodal GTFS source; filter and expose rail services only in the railway timetable.",
+      "enabled_for_mirroring": true,
+      "transport_scope": "NS passenger railway timetable only; not a full all-operator national feed.",
       "source": {
-        "publisher": "OVapi / NDOV-loket (openOV)",
-        "page_url": "https://gtfs.ovapi.nl/nl/",
-        "download_url": "https://gtfs.ovapi.nl/nl/gtfs-nl.zip",
-        "archive_index_url": "https://gtfs.ovapi.nl/nl/archive/",
+        "publisher": "NS timetable via NDOV-loket / openOV",
+        "page_url": "https://data.ndovloket.nl/ns/",
+        "download_url": "https://data.ndovloket.nl/ns/ns-latest.zip",
         "format": "GTFS static ZIP",
-        "source_updated": "2026-12-01",
-        "source_file_size_mb": 278,
-        "update_frequency": "daily"
+        "update_frequency": "daily",
+        "timezone": "Europe/Amsterdam",
+        "max_download_bytes": 50000000
       },
       "licence": {
-        "name": "CC0 1.0 Universal",
+        "name": "Creative Commons Zero 1.0 Universal",
         "identifier": "CC0-1.0",
         "url": "https://data.ndovloket.nl/LICENTIE-CC0.TXT"
       },
-      "attribution": "Data source: NDOV-loket / openOV (CC0 1.0).",
+      "attribution": "Data source: NS / NDOV-loket (CC0 1.0).",
       "release_asset": null,
+      "previous_release_asset": null,
       "sha256": null,
-      "validated_at": null
-    }
-  ],
-  "next_sources_to_assess": [
+      "validated_at": null,
+      "last_attempt": null
+    },
     {
       "country_code": "FI",
       "country_name": "Finland",
-      "priority": 4
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Fintraffic passenger railway services.",
+      "source": {
+        "publisher": "Fintraffic / Digitraffic",
+        "page_url": "https://www.digitraffic.fi/en/railway-traffic/",
+        "download_url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily",
+        "timezone": "Europe/Helsinki",
+        "max_download_bytes": 80000000
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: Fintraffic / Digitraffic – CC BY 4.0.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "GR",
+      "country_name": "Greece",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Hellenic Train GTFS feed; source aggregate includes ferry operators, and the website must expose rail services only.",
+      "source": {
+        "publisher": "Hellenic Train / Transitland feed mirror",
+        "page_url": "https://www.transit.land/data/feeds/f-hellenic~train~gr",
+        "download_url": "https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "source mirror updates",
+        "timezone": "Europe/Athens",
+        "max_download_bytes": 50000000
+      },
+      "licence": {
+        "name": "Open Database License 1.0",
+        "identifier": "ODbL-1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "attribution": "Source: Hellenic Train and associated feed contributors via Transitland; Open Database License (ODbL) 1.0.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "MK",
+      "country_name": "North Macedonia",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "MŽT national railway timetable.",
+      "source": {
+        "publisher": "North Macedonia Railways Transport (MŽT) / community GTFS project",
+        "page_url": "https://github.com/deryclem/gtfs-north-macedonia",
+        "download_url": "https://raw.githubusercontent.com/deryclem/gtfs-north-macedonia/main/gtfs-north-macedonia.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "source repository updates",
+        "timezone": "Europe/Skopje",
+        "max_download_bytes": 30000000
+      },
+      "licence": {
+        "name": "Creative Commons Zero 1.0 Universal",
+        "identifier": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": "Source: North Macedonia Railways Transport (MŽT) GTFS project (CC0 1.0).",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
     },
     {
       "country_code": "FR",
       "country_name": "France",
-      "priority": 5
+      "status": "pending_specific_conditions_review",
+      "enabled_for_mirroring": false,
+      "transport_scope": "SNCF Voyageurs TGV, Intercités and TER only; not the complete French rail network.",
+      "source": {
+        "publisher": "SNCF Voyageurs / transport.data.gouv.fr",
+        "page_url": "https://transport.data.gouv.fr/datasets/horaires-sncf",
+        "download_url": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Paris",
+        "max_download_bytes": 100000000,
+        "note": "Do not mirror until the ODbL-specific conditions and National Access Point republication requirements have been assessed."
+      },
+      "licence": {
+        "name": "ODbL 1.0 plus specific conditions of use",
+        "identifier": "ODbL-1.0+PAN-specific-conditions",
+        "url": "https://doc.transport.data.gouv.fr/le-point-d-acces-national/cadre-juridique/conditions-dutilisation-des-donnees/licence-odbl"
+      },
+      "attribution": "SNCF Voyageurs / transport.data.gouv.fr – ODbL 1.0; publication pending review.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "RO",
+      "country_name": "Romania",
+      "status": "pending_source_licence_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "Romanian passenger railway aggregation; redistribution terms need primary-source confirmation.",
+      "source": {
+        "publisher": "Romanian railway GTFS aggregation",
+        "page_url": "https://trenuriradar.ro/despre",
+        "download_url": "https://jbb.ghsq.de/gtfs/ro-railway.gtfs.zip",
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Bucharest",
+        "max_download_bytes": 80000000,
+        "note": "Do not mirror until the licence and redistribution rights for every included operator are confirmed."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution pending primary-source licence confirmation.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "HR",
+      "country_name": "Croatia",
+      "status": "pending_licence_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "HŽPP passenger railway timetable.",
+      "source": {
+        "publisher": "HŽ Putnički prijevoz",
+        "page_url": "https://www.hzpp.hr/vozni-red",
+        "download_url": "https://www.hzpp.hr/GTFS_files.zip",
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Zagreb",
+        "max_download_bytes": 50000000,
+        "note": "Public availability is not treated as redistribution permission; obtain explicit licence confirmation first."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution pending licence confirmation.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
+    },
+    {
+      "country_code": "TR",
+      "country_name": "Türkiye",
+      "status": "pending_source_terms_confirmation",
+      "enabled_for_mirroring": false,
+      "transport_scope": "TCDD passenger railway timetable; underlying data terms need confirmation.",
+      "source": {
+        "publisher": "TCDD Taşımacılık / community GTFS generator",
+        "page_url": "https://github.com/yasinkaraaslan/tcdd-gtfs",
+        "download_url": "https://raw.githubusercontent.com/yasinkaraaslan/tcdd-gtfs/main/output/tcdd.zip",
+        "format": "GTFS static ZIP",
+        "timezone": "Europe/Istanbul",
+        "max_download_bytes": 50000000,
+        "note": "MIT covers the generator; do not assume it also licenses the underlying TCDD timetable data."
+      },
+      "licence": {
+        "name": "Pending confirmation",
+        "identifier": null,
+        "url": null
+      },
+      "attribution": "Attribution pending confirmation of underlying timetable-data terms.",
+      "release_asset": null,
+      "previous_release_asset": null,
+      "sha256": null,
+      "validated_at": null,
+      "last_attempt": null
     }
   ]
 }
