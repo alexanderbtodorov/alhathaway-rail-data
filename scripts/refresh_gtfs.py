@@ -4,6 +4,8 @@
 import csv
 import datetime as dt
 import hashlib
+import gzip
+import zlib
 import io
 import json
 import os
@@ -28,8 +30,9 @@ def fetch_bytes(url, limit):
     request = urllib.request.Request(url, headers={
         "User-Agent": USER_AGENT,
         "Accept": "application/zip, application/octet-stream, application/json, */*",
+        "Accept-Encoding": "gzip, deflate",
     })
-    with urllib.request.urlopen(request, timeout=90) as response:
+    with urllib.request.urlopen(request, timeout=180) as response:
         chunks, total = [], 0
         while True:
             chunk = response.read(1024 * 1024)
@@ -39,7 +42,15 @@ def fetch_bytes(url, limit):
             if total > limit:
                 raise ValueError(f"Download exceeded configured limit ({limit} bytes)")
             chunks.append(chunk)
-        return b"".join(chunks), response.geturl(), response.headers.get("Last-Modified")
+        payload = b"".join(chunks)
+        encoding = (response.headers.get("Content-Encoding") or "").lower()
+        if encoding == "gzip":
+            payload = gzip.decompress(payload)
+        elif encoding == "deflate":
+            payload = zlib.decompress(payload)
+        if len(payload) > limit:
+            raise ValueError(f"Decompressed download exceeded configured limit ({limit} bytes)")
+        return payload, response.geturl(), response.headers.get("Last-Modified")
 
 
 def resolve_url(dataset):
@@ -311,6 +322,9 @@ def publish_dataset(dataset, today):
     if len(payload) < 1000 or payload[:2] != b"PK":
         raise ValueError("Source did not return a ZIP archive")
     stats = validate_gtfs(payload)
+    today_iso = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    if stats.get("service_end") and stats["service_end"] < today_iso:
+        raise ValueError(f"GTFS service period already ended on {stats['service_end']}")
     digest = hashlib.sha256(payload).hexdigest()
     current = dataset.get("release_asset")
     if current and current.get("sha256") == digest:
@@ -364,10 +378,14 @@ def publish_dataset(dataset, today):
 def prune_releases():
     result = run_gh(["release", "list", "--limit", "200", "--json", "tagName"], capture=True)
     releases = json.loads(result.stdout or "[]")
-    tags = [item.get("tagName", "") for item in releases]
-    for code in ("LU", "BE", "NL", "FI", "GR", "MK"):
-        country_tags = sorted([tag for tag in tags if tag.startswith(f"gtfs-{code}-")], reverse=True)
-        for tag in country_tags[2:]:
+    by_country = {}
+    for item in releases:
+        tag = item.get("tagName", "")
+        match = re.match(r"^gtfs-([A-Z]{2})-\\d{8}-", tag)
+        if match:
+            by_country.setdefault(match.group(1), []).append(tag)
+    for code, country_tags in by_country.items():
+        for tag in sorted(country_tags, reverse=True)[2:]:
             print(f"Pruning old release {tag}")
             run_gh(["release", "delete", tag, "--yes"])
 
@@ -385,7 +403,11 @@ def main():
             changed = publish_dataset(dataset, today) or changed
         except Exception as exc:
             dataset["last_attempt"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "failed", "error": str(exc)[:1000]}
-            if not dataset.get("release_asset"):
+            asset = dataset.get("release_asset") or {}
+            today_iso = dt.datetime.now(dt.timezone.utc).date().isoformat()
+            if asset.get("service_end") and asset["service_end"] < today_iso:
+                dataset["status"] = "stale"
+            elif not asset:
                 dataset["status"] = "source_verified_not_published"
             print(f"{dataset.get('country_code')}: FAILED - {exc}", file=sys.stderr)
     manifest["generated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
