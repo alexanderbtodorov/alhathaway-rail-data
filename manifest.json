@@ -1111,24 +1111,27 @@
     {
       "country_code": "NO",
       "country_name": "Norway",
-      "status": "pending_download_endpoint_confirmation",
-      "enabled_for_mirroring": false,
-      "transport_scope": "Entur national multimodal timetable data, including rail; daily updated GTFS/NeTEx exports under NLOD.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Entur national multimodal timetable data, filtered to passenger rail services only.",
       "source": {
-        "publisher": "Entur",
+        "publisher": "Entur AS",
         "page_url": "https://developer.entur.no/open-data/timetable",
-        "download_url": null,
-        "format": "GTFS static / NeTEx",
+        "download_url": "https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs.zip",
+        "format": "GTFS static ZIP",
         "update_frequency": "daily",
         "timezone": "Europe/Oslo",
-        "note": "Official docs confirm daily national timetable exports and NLOD licence, but the exact stable national GTFS download URL must be resolved before automation."
+        "max_download_bytes": 600000000,
+        "check_interval_days": 1,
+        "transform": "rail_only",
+        "note": "Official Entur national aggregated GTFS. The source contains multiple transport modes; only standard and extended rail routes are retained. Entur recommends no more than one download per 24 hours, enforced by check_interval_days=1. The source archive was listed at approximately 532 MB zipped when checked on 1 December 2026."
       },
       "licence": {
-        "name": "Norwegian Licence for Open Government Data",
+        "name": "Norwegian Licence for Open Government Data (NLOD)",
         "identifier": "NLOD",
         "url": "https://data.norge.no/nlod/en/2.0/"
       },
-      "attribution": "Source: Entur – National timetable data – NLOD.",
+      "attribution": "Data made available by Entur. Contains data under the Norwegian licence for Open Government data (NLOD) distributed by Entur.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
