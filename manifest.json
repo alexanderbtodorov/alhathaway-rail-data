@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T18:04:36.891648+00:00",
+  "generated_at": "2026-12-02T18:07:05.407417+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -501,7 +501,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T18:04:19.565700+00:00",
+        "at": "2026-12-02T18:06:51.698527+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -536,7 +536,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T18:04:33.559067+00:00",
+        "at": "2026-12-02T18:07:01.289485+00:00",
         "result": "failed",
         "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
       }
@@ -920,7 +920,11 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-02T18:07:02.553012+00:00",
+        "result": "failed",
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      }
     },
     {
       "country_code": "IE",
