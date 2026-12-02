@@ -27,7 +27,9 @@ The following country feeds have verified GitHub Release assets:
 - **Germany (DE):** national long-distance and regional rail GTFS feeds are merged; the published dataset currently contains 1,159 validated rail routes. Bus, tram and metro services are excluded.
 - **Canada (CA):** VIA Rail intercity GTFS under the Open Government Licence – Canada 2.0; the published feed currently contains 18 validated passenger rail routes. It is not a complete commuter-rail feed for all Canadian operators.
 - **New Zealand (NZ):** Auckland Transport regional GTFS under CC BY 4.0. The validated archive currently contains 1 rail route, 12 trips and 15 stops, valid through 21 March 2027. This is partial Auckland coverage only, not a national New Zealand timetable; Great Journeys and other regional rail operators are not included.
+- **Australia (AU):** three official CC BY 4.0 sources provide partial coverage of Victoria, South East Queensland and metropolitan Adelaide. The validated merged archive contains 101 passenger rail routes, 34,688 trips and 1,010 stops, valid through 9 April 2027. It is not a national Australian timetable.
 - **Norway (NO):** official Entur national GTFS, filtered to passenger rail services under NLOD 2.0.
+- **Denmark (DK):** official Rejseplanen GTFS under CC BY 4.0; the validated archive contains 39 passenger rail routes, 23,682 trips and 546 stops, valid through 24 February 2027. Bus, metro, tram and ferry services are excluded.
 - **Moldova (MD):** CFM passenger-rail GTFS, reusable with attribution; the current timetable covers 22 November 2026 through 31 December 2027.
 - **Bulgaria (BG):** deliberately not part of this repository; it remains on its independent BGNAP/BDZ integration.
 
