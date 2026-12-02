@@ -210,3 +210,20 @@ Bulgaria is intentionally excluded from this repository. The website continues t
 
 - Estonia has regional GTFS sources and a community mirror; national rail coverage and each source's licence must be checked before combining.
 - Italy publishes fragmented regional/operator datasets rather than one confirmed national GTFS feed. Each region and operator must be assessed separately.
+
+
+## Austria — 2027 follow-up source (pending free registration)
+
+- Publisher: Mobilitätsverbünde Österreich OG.
+- Dataset: [Fahrplandaten Eisenbahn (GTFS) – aktuell](https://data.mobilitaetsverbuende.at/de/data-sets).
+- The 2027 feed includes ÖBB, Raaberbahn/GYSEV, Montafonerbahn, WESTbahn and ÖGEG; additional regional railways are supplied through the responsible transport associations.
+- Licence: [MVO Terms of Use](https://mobilitaetsverbuende.atlassian.net/wiki/spaces/DBP/pages/185237505/Terms+of+Use).
+- The terms permit commercial use, modifications, redistribution and public availability with attribution. The source asks application publishers to notify `services@mobilitaetsverbuende.at`.
+- **Access requirement:** free manual registration at the MVO data platform and manual acceptance of the licence before scripted downloads. No credentials are stored in this repository.
+- Required attribution: **Data source: Mobilitätsverbünde Österreich OG - data.mobilitaetsverbuende.at**.
+
+## Switzerland — CH (pending reliable endpoint)
+
+- The official 2027 GTFS dataset is documented at [opentransportdata.swiss](https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020), with timetable coverage from 13 December 2026 to 11 December 2027 and a stated twice-weekly update interval.
+- The [Open Data Terms of Use](https://opentransportdata.swiss/en/terms-of-use/) allow file-based reuse without payment or registration, subject to attribution and keeping data current.
+- The CKAN API returned HTTP 403 from GitHub Actions, so this source is currently disabled. It will not be retried on every daily run until a reliable download endpoint is confirmed.
