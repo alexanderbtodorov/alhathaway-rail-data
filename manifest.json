@@ -1834,30 +1834,37 @@
       "country_name": "Australia",
       "status": "source_verified_not_published",
       "enabled_for_mirroring": true,
-      "transport_scope": "Victoria regional and metropolitan passenger trains only. This is partial Australia coverage; other states and territories are not included.",
+      "transport_scope": "Partial Australian passenger rail coverage from three jurisdictions: Victoria (regional and metropolitan trains), South East Queensland (Translink rail) and metropolitan Adelaide (Adelaide Metro rail). Other states and territories are not included.",
       "source": {
-        "publisher": "Department of Transport and Planning, Victoria (Transport Victoria)",
+        "publisher": "Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia",
         "page_url": "https://opendata.transport.vic.gov.au/dataset/gtfs-schedule",
         "download_url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/fb152201-859f-4882-9206-b768060b50ad/download/gtfs.zip",
+        "download_urls": [
+          "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/fb152201-859f-4882-9206-b768060b50ad/download/gtfs.zip",
+          "https://gtfsrt.api.translink.com.au/gtfs/SEQ_SCH_GTFS.zip",
+          "https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip"
+        ],
         "nested_gtfs_members": [
           "1/google_transit.zip",
           "2/google_transit.zip"
         ],
-        "format": "GTFS static ZIP bundle containing mode-specific nested GTFS ZIPs",
-        "update_frequency": "weekly or as needed",
+        "nested_gtfs_source_index": 0,
+        "format": "GTFS static ZIPs; Victoria source is an outer bundle with nested mode-specific GTFS ZIPs",
+        "update_frequency": "weekly combined refresh; source providers update independently",
         "timezone": "Australia/Melbourne",
         "max_download_bytes": 400000000,
         "check_interval_days": 7,
         "min_service_days": 14,
         "transform": "rail_only",
-        "note": "Official Victorian GTFS Schedule under CC BY 4.0. The outer bundle contains separate mode folders: 1 (Regional Train), 2 (Metropolitan Train), 3 (Tram), and bus/coach modes. The pipeline extracts only 1/google_transit.zip and 2/google_transit.zip, merges the regional and metropolitan passenger rail feeds, and validates a rolling service window of approximately 30 days. This is Victoria-only coverage, not a national Australian timetable."
+        "note": "All three official sources are free and published under CC BY 4.0. Victoria's outer bundle contains separate mode folders; the pipeline extracts only 1/google_transit.zip (Regional Train) and 2/google_transit.zip (Metropolitan Train). It then merges the Queensland Translink SEQ GTFS and Adelaide Metro GTFS, filtering all four inputs to passenger railway services only. Queensland source: https://translink.com.au/about-translink/open-data. Adelaide source: https://www.adelaidemetro.com.au/developer-info. This is partial coverage of Victoria, South East Queensland and metropolitan Adelaide, not a national Australian timetable."
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
         "identifier": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "attribution": "Source: Department of Transport and Planning, Victoria – GTFS Schedule – CC BY 4.0. Modified by extracting the regional and metropolitan train subfeeds only. The Department does not endorse this derived service."
+      "attribution": "Sources: Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia – CC BY 4.0. Modified by extracting/merging passenger rail subfeeds only. Source agencies do not endorse this derived service.",
+      "last_attempt": null
     }
   ],
   "priority_tiers": [
