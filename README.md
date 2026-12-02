@@ -35,6 +35,8 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 
 ## Countries being prepared
 
+- **Estonia (EE):** official national Public Transport Register GTFS is freely reusable with attribution; public websites/apps must refresh it at least every 7 days. The pipeline is configured for daily refresh and rail-only filtering; automated validation is pending.
+
 - **Denmark (DK):** official Rejseplanen static GTFS is verified under CC BY 4.0, with a public download URL and an approximately 14-day update cycle. The feed is multimodal and will be filtered to passenger rail; publication is pending automated ZIP/GTFS validation and a 30-day minimum service window.
 
 - **Croatia (HR):** official HŽPP GTFS and CC BY reuse terms are identified. The currently available annual feed has fewer than 30 days remaining, so publication waits for the replacement timetable.
