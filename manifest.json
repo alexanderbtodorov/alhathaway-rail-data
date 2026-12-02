@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T21:28:54.808862+00:00",
+  "generated_at": "2026-12-02T21:29:36.012178+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -1871,7 +1871,7 @@
         "check_interval_days": 1,
         "transform": "rail_only",
         "note": "The first source is VIA Rail's official intercity GTFS under the Open Government Licence – Canada 2.0. The second is exo's official Greater Montréal GTFS under CC BY 4.0; it includes commuter trains and bus services, and the pipeline retains passenger rail only. GO Transit/UP Express and other Canadian commuter networks are not included because their access/use agreements require separate review. This remains partial Canadian coverage, not a complete national rail timetable.",
-        "last_checked_at": "2026-12-02T21:24:18.005546+00:00",
+        "last_checked_at": "2026-12-02T21:29:31.928527+00:00",
         "last_modified": "Fri, 20 Nov 2026 13:11:16 GMT; Tue, 01 Dec 2026 15:46:42 GMT",
         "download_urls": [
           "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
@@ -1920,12 +1920,12 @@
         }
       },
       "release_asset": {
-        "tag": "gtfs-CA-20261202-a14e8799",
+        "tag": "gtfs-CA-20261202-44f7cacf",
         "name": "gtfs-CA-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CA-20261202-a14e8799/gtfs-CA-20261202.zip",
-        "sha256": "a14e87997570f6f548e4505d2a40bba5d1cae3a1d6a793f4dac8d938e7521fd0",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CA-20261202-44f7cacf/gtfs-CA-20261202.zip",
+        "sha256": "44f7cacf21ea8dfc30dab21a506d22767a13f70455c41e6d3be8f1ec459af590",
         "size_bytes": 56324,
-        "retrieved_at": "2026-12-02T21:24:18.005511+00:00",
+        "retrieved_at": "2026-12-02T21:29:31.928492+00:00",
         "source_url": "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip; https://exo.quebec/uploads/ressources-telechargeables/a-propos/donnees-ouvertes/trains/google_transit.zip",
         "source_last_modified": "Fri, 20 Nov 2026 13:11:16 GMT; Tue, 01 Dec 2026 15:46:42 GMT",
         "source_updated": null,
@@ -2033,12 +2033,12 @@
           }
         }
       },
-      "sha256": "a14e87997570f6f548e4505d2a40bba5d1cae3a1d6a793f4dac8d938e7521fd0",
-      "validated_at": "2026-12-02T21:24:18.005539+00:00",
+      "sha256": "44f7cacf21ea8dfc30dab21a506d22767a13f70455c41e6d3be8f1ec459af590",
+      "validated_at": "2026-12-02T21:29:31.928521+00:00",
       "last_attempt": {
-        "at": "2026-12-02T21:24:18.005543+00:00",
+        "at": "2026-12-02T21:29:31.928524+00:00",
         "result": "published",
-        "sha256": "a14e87997570f6f548e4505d2a40bba5d1cae3a1d6a793f4dac8d938e7521fd0"
+        "sha256": "44f7cacf21ea8dfc30dab21a506d22767a13f70455c41e6d3be8f1ec459af590"
       }
     },
     {
@@ -2233,7 +2233,7 @@
         "min_service_days": 14,
         "transform": "rail_only",
         "note": "Victoria, South East Queensland and Adelaide sources are available under CC BY 4.0. Victoria's outer bundle contains separate mode folders; the pipeline extracts only 1/google_transit.zip (Regional Train) and 2/google_transit.zip (Metropolitan Train). These are merged with the Translink SEQ GTFS and Adelaide Metro GTFS. A fourth official feed from Transperth (Western Australia) is added under the Public Transport Authority spatial-data licence, which expressly permits use, reproduction and redistribution and requires any downstream recipient to be told the data is available free of charge from www.transperth.wa.gov.au; PTA trademarks and copyrighted materials must not be used in association with the data. All four sources are filtered to passenger railway services only. This is partial coverage of Victoria, South East Queensland, metropolitan Adelaide and Perth, not a national Australian timetable. The Transperth source does not publish an explicit refresh interval, so it is checked weekly.",
-        "last_checked_at": "2026-12-02T21:28:50.696614+00:00",
+        "last_checked_at": "2026-12-02T21:23:47.460835+00:00",
         "last_modified": "Sat, 28 Nov 2026 00:02:14 GMT; Wed, 02 Dec 2026 16:54:09 GMT; Wed, 02 Dec 2026 03:28:31 GMT; Tue, 01 Dec 2026 03:23:20 GMT",
         "source_pages": [
           "https://opendata.transport.vic.gov.au/dataset/gtfs-schedule",
@@ -2249,17 +2249,17 @@
       },
       "attribution": "Sources: Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia (CC BY 4.0); Public Transport Authority, Western Australia (Transperth spatial-data licence). Modified by extracting and merging passenger rail subfeeds only. For Transperth data, state that it is available free of charge from www.transperth.wa.gov.au. Source agencies do not endorse this derived service.",
       "last_attempt": {
-        "at": "2026-12-02T21:28:50.696611+00:00",
+        "at": "2026-12-02T21:23:47.460833+00:00",
         "result": "published",
-        "sha256": "d93052b13ad70f8b4489c633eba947cd90cdf6ec8dac850d25d5da7acb6fd367"
+        "sha256": "7c38aefdff681024102537cd811bd6270864b13e433d6dc2f364682c8fa7999e"
       },
       "release_asset": {
-        "tag": "gtfs-AU-20261202-d93052b1",
+        "tag": "gtfs-AU-20261202-7c38aefd",
         "name": "gtfs-AU-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-AU-20261202-d93052b1/gtfs-AU-20261202.zip",
-        "sha256": "d93052b13ad70f8b4489c633eba947cd90cdf6ec8dac850d25d5da7acb6fd367",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-AU-20261202-7c38aefd/gtfs-AU-20261202.zip",
+        "sha256": "7c38aefdff681024102537cd811bd6270864b13e433d6dc2f364682c8fa7999e",
         "size_bytes": 5953022,
-        "retrieved_at": "2026-12-02T21:28:50.696578+00:00",
+        "retrieved_at": "2026-12-02T21:23:47.460801+00:00",
         "source_url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip [members: 1/google_transit.zip, 2/google_transit.zip]; https://gtfsrt.api.translink.com.au/gtfs/SEQ_SCH_GTFS.zip; https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip; https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
         "source_last_modified": "Sat, 28 Nov 2026 00:02:14 GMT; Wed, 02 Dec 2026 16:54:09 GMT; Wed, 02 Dec 2026 03:28:31 GMT; Tue, 01 Dec 2026 03:23:20 GMT",
         "source_updated": null,
@@ -2505,8 +2505,8 @@
           }
         }
       },
-      "sha256": "d93052b13ad70f8b4489c633eba947cd90cdf6ec8dac850d25d5da7acb6fd367",
-      "validated_at": "2026-12-02T21:28:50.696608+00:00"
+      "sha256": "7c38aefdff681024102537cd811bd6270864b13e433d6dc2f364682c8fa7999e",
+      "validated_at": "2026-12-02T21:23:47.460830+00:00"
     },
     {
       "country_code": "US",
@@ -2693,7 +2693,7 @@
         "min_service_days": 30,
         "transform": "rail_only",
         "note": "Official Malaysian Public Sector Open Data GTFS endpoint for KTMB. The government API documentation identifies KTMB as the national railway operator, states that the endpoint returns a ZIP file, and specifies a daily update at 00:01. The feed is free and licensed under CC BY 4.0. Only KTMB passenger rail is included; Prasarana LRT/MRT/monorail is a separate urban-rail feed and is not mixed into this railway dataset.",
-        "last_checked_at": "2026-12-02T21:28:54.808820+00:00"
+        "last_checked_at": "2026-12-02T21:29:36.012145+00:00"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -2702,7 +2702,7 @@
       },
       "attribution": "Source: Keretapi Tanah Melayu Berhad (KTMB), via Malaysia Public Sector Open Data (data.gov.my) – GTFS Static – CC BY 4.0. Modified by filtering the national feed to passenger railway services only.",
       "last_attempt": {
-        "at": "2026-12-02T21:28:54.808820+00:00",
+        "at": "2026-12-02T21:29:36.012145+00:00",
         "result": "failed",
         "error": "GTFS has only 15 days of service remaining; at least 30 days are required before publication"
       }
