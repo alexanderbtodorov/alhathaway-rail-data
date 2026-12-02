@@ -38,10 +38,11 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 ## Countries being prepared
 
 - **Estonia (EE):** the official Public Transport Register data is freely reusable with attribution and a 7-day maximum data age, but the documented peatus.ee GTFS download currently redirects to an application-closed page. The source remains disabled until an official direct ZIP endpoint is restored; no unverified community mirror is used.
+- **Malaysia (MY):** official KTMB national GTFS is available free under CC BY 4.0 and is documented to update daily. Automated ZIP/GTFS validation is in progress; only passenger trains are included, not urban LRT/MRT or buses.
+- **Taiwan (TW):** the official TDX API requires a registered access token. The public Transitland mirror returned HTTP 401, so automated mirroring is disabled until authorised access is available.
 
 - **Croatia (HR):** official HŽPP GTFS and CC BY reuse terms are identified. The currently available annual feed has fewer than 30 days remaining, so publication waits for the replacement timetable.
 - **Romania (RO):** seven-operator GTFS source identified with OGL-ROU-1.0 / CC BY 4.0 source licensing. The 2025/26 edition ends on 12 December 2026; the pipeline checks daily for the 2026/27 edition and requires at least 30 days of service validity.
-- **Switzerland (CH):** official file-based open data terms permit free reuse without registration, with source attribution and semiweekly refresh. The official CKAN endpoints are corrected and the pipeline now selects the 2027 timetable before the 13 December changeover; ZIP/GTFS validation is pending.
 
 **New Zealand (NZ)** is published for Auckland regional rail only; do not treat it as national coverage. **Slovakia (SK)** remains pending: the candidate ŽSR URL returned a non-ZIP response, so no invalid timetable was published. Other countries remain pending where redistribution rights, access, source quality, country separation or technical coverage are not yet sufficiently confirmed. A generator's software licence is never treated as a licence for the timetable data it processes.
 
