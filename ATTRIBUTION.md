@@ -133,3 +133,80 @@ Bulgaria is intentionally excluded from this repository. The website continues t
 - Producer: [JrUtil](https://data.jr.ggu.cz/), which converts source timetable data to GTFS.
 - Transitland metadata reports CC0-1.0, but the producer's own page does not clearly state the underlying timetable-data licence. The producer also warns that the source data may not be sufficiently accurate.
 - Status: **not mirrored** until primary-source terms and quality are confirmed.
+
+
+## Switzerland — CH
+
+- Publisher: Business office SKI, on behalf of the Swiss Federal Office of Transport.
+- Dataset: [Timetable 2027 (GTFS2020)](https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020).
+- The dataset is published twice weekly and covers 13 December 2026 through 11 December 2027.
+- Terms: [opentransportdata.swiss Open Data Terms of Use](https://opentransportdata.swiss/en/terms-of-use/).
+- The terms permit processing and publication of file-based open data without registration or payment, require source citation, and require raw data to be updated at the same frequency as the source.
+- The pipeline retains rail services only.
+- Attribution: **Source: opentransportdata.swiss – Timetable 2027 (GTFS2020).**
+
+## Ireland — IE
+
+- Publisher: National Transport Authority (NTA).
+- Dataset: [NTA GTFS](https://data.gov.ie/dataset/nta-gtfs).
+- Download: [Transport for Ireland GTFS](https://www.transportforireland.ie/transitData/Data/GTFS_All.zip).
+- Licence: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- The national feed is multimodal. The pipeline retains rail routes, trips, stops and stop times only.
+- Attribution: **Source: National Transport Authority / Transport for Ireland – GTFS – CC BY 4.0.**
+
+## Poland — PL
+
+- Producer/source: [Polish Trains GTFS](https://gtfs.kasznia.net/), based on public railway timetable data.
+- Download: [Unified Polish Trains GTFS](https://gtfs.kasznia.net/static/polish-trains.zip).
+- Licence: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- The archive is larger than 300 MB. Preserve its `attributions.txt` entries and source attribution.
+- Attribution: **PKP Polskie Linie Kolejowe S.A. and the Polish Trains GTFS producer – CC BY 4.0.**
+
+## Spain — ES
+
+- Publisher: Renfe-Operadora.
+- Dataset: [High-speed, long-distance and medium-distance timetables](https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia/resource/25d6b043-9e47-4f99-bd91-edd51d782450).
+- Download: [Renfe GTFS](https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip).
+- Licence: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- Scope excludes Cercanías and FEVE. The required attribution is **Powered by MITRAMS**, with a link to the Spanish Ministry of Transport.
+- Attribution: **Powered by MITRAMS – Source: Renfe-Operadora. https://www.transportes.gob.es/**.
+
+## Germany — DE (pending feed merge)
+
+- Publisher: GTFS.DE / DELFI e.V.
+- Free feeds: [Long-distance rail](https://download.gtfs.de/germany/fv_free/latest.zip) and [regional rail](https://download.gtfs.de/germany/rv_free/latest.zip).
+- Licence: [Creative Commons 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Free feeds cover the next seven days and are published daily. A combined national rail feed requires safe merging of both datasets.
+- Status: **not mirrored as a combined country feed yet**.
+
+## Norway — NO (pending endpoint confirmation)
+
+- Publisher: Entur.
+- Dataset information: [Entur national timetable exports](https://developer.entur.no/open-data/timetable).
+- The official documentation confirms daily timetable dumps and NLOD licensing. The stable national GTFS download URL still needs to be identified and tested before mirroring.
+- Licence: [Norwegian Licence for Open Government Data (NLOD)](https://data.norge.no/nlod/en/2.0/).
+
+## Denmark — DK (pending endpoint confirmation)
+
+- Publisher: Rejsekort & Rejseplan A/S.
+- Dataset: [Rejseplanen GTFS](https://datavejviser-indtastning.digst.govcloud.dk/dataset/rejseplanen-gtfs).
+- Licence: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- Scope includes trains and buses; the exact stable download endpoint must be confirmed before automation.
+
+## Sweden — SE (pending API access)
+
+- Publisher: Samtrafiken / Trafiklab.
+- Dataset: [GTFS Sweden 3](https://www.trafiklab.se/sv/api/gtfs-datasets/gtfs-sweden/).
+- Static national GTFS is updated daily, but an API key is required. Access and licence terms must be confirmed before mirroring.
+
+## United Kingdom — GB (pending registration)
+
+- Publisher: Rail Settlement Plan / Association of Train Operating Companies.
+- Dataset: [Rail Timetables](https://data.europa.eu/data/datasets/rail-timetables).
+- Licence: [Creative Commons Attribution 2.0 UK](https://creativecommons.org/licenses/by/2.0/uk/legalcode), with additional terms and annual licence acceptance.
+- Free registered access is described as allowing the user's own business purposes, including end-user timetable information. Registration and terms review are required before use.
+
+## Estonia — EE and Italy — IT
+
+- Estonia has regional GTFS sources and a community mirror; national rail coverage and each source's licence must be checked before combining.
+- Italy publishes fragmented regional/operator datasets rather than one confirmed national GTFS feed. Each region and operator must be assessed separately.
