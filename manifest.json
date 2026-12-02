@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T19:15:59.702064+00:00",
+  "generated_at": "2026-12-02T19:21:34.496767+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -503,7 +503,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T19:15:13.211068+00:00",
+        "at": "2026-12-02T19:18:30.759623+00:00",
         "result": "failed",
         "error": "GTFS has only 10 days of service remaining; at least 30 days are required before publication"
       }
@@ -538,7 +538,7 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-02T19:15:25.264910+00:00",
+        "at": "2026-12-02T19:18:44.293226+00:00",
         "result": "failed",
         "error": "GTFS has only 11 days of service remaining; at least 30 days are required before publication"
       }
@@ -1288,7 +1288,7 @@
         "min_service_days": 30,
         "transform": "rail_only",
         "note": "Official Rejseplanen Labs static GTFS. The direct public feed URL is confirmed and the source is available under CC BY 4.0, including commercial website use, subject to attribution and respectful presentation. The latest independently indexed feed version covers 20 November 2026 through 10 February 2027 and contains approximately 1,622 routes across 25 agencies before rail filtering. The upstream source is multimodal; only passenger railway route types are retained.",
-        "last_checked_at": "2026-12-02T19:15:55.216074+00:00",
+        "last_checked_at": "2026-12-02T19:14:26.998977+00:00",
         "last_modified": "Mon, 30 Nov 2026 12:58:04 GMT"
       },
       "licence": {
@@ -1298,12 +1298,12 @@
       },
       "attribution": "Source: Rejsekort & Rejseplan A/S – Rejseplanen GTFS – CC BY 4.0. Modified by filtering the national multimodal feed to passenger railway services.",
       "release_asset": {
-        "tag": "gtfs-DK-20261202-07347e61",
+        "tag": "gtfs-DK-20261202-7c7cb8e6",
         "name": "gtfs-DK-20261202.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-DK-20261202-07347e61/gtfs-DK-20261202.zip",
-        "sha256": "07347e61e072a72f832ef998056e11a06b1e1cc10b42056644e55639f9e8876a",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-DK-20261202-7c7cb8e6/gtfs-DK-20261202.zip",
+        "sha256": "7c7cb8e68b3f39cbb69d3088eedaf59bebe2ab312cce212afbac7e51ce200a27",
         "size_bytes": 1941319,
-        "retrieved_at": "2026-12-02T19:15:55.216034+00:00",
+        "retrieved_at": "2026-12-02T19:14:26.998943+00:00",
         "source_url": "https://www.rejseplanen.info/labs/GTFS.zip",
         "source_last_modified": "Mon, 30 Nov 2026 12:58:04 GMT",
         "source_updated": null,
@@ -1391,12 +1391,12 @@
         }
       },
       "previous_release_asset": null,
-      "sha256": "07347e61e072a72f832ef998056e11a06b1e1cc10b42056644e55639f9e8876a",
-      "validated_at": "2026-12-02T19:15:55.216064+00:00",
+      "sha256": "7c7cb8e68b3f39cbb69d3088eedaf59bebe2ab312cce212afbac7e51ce200a27",
+      "validated_at": "2026-12-02T19:14:26.998971+00:00",
       "last_attempt": {
-        "at": "2026-12-02T19:15:55.216069+00:00",
+        "at": "2026-12-02T19:14:26.998974+00:00",
         "result": "published",
-        "sha256": "07347e61e072a72f832ef998056e11a06b1e1cc10b42056644e55639f9e8876a"
+        "sha256": "7c7cb8e68b3f39cbb69d3088eedaf59bebe2ab312cce212afbac7e51ce200a27"
       }
     },
     {
@@ -1929,7 +1929,7 @@
     {
       "country_code": "AU",
       "country_name": "Australia",
-      "status": "source_verified_not_published",
+      "status": "published",
       "enabled_for_mirroring": true,
       "transport_scope": "Partial Australian passenger rail coverage from three jurisdictions: Victoria (regional and metropolitan trains), South East Queensland (Translink rail) and metropolitan Adelaide (Adelaide Metro rail). Other states and territories are not included.",
       "source": {
@@ -1954,7 +1954,8 @@
         "min_service_days": 14,
         "transform": "rail_only",
         "note": "All three official sources are free and published under CC BY 4.0. Victoria's outer bundle contains separate mode folders; the pipeline extracts only 1/google_transit.zip (Regional Train) and 2/google_transit.zip (Metropolitan Train). It then merges the Queensland Translink SEQ GTFS and Adelaide Metro GTFS, filtering all four inputs to passenger railway services only. Queensland source: https://translink.com.au/about-translink/open-data. Adelaide source: https://www.adelaidemetro.com.au/developer-info. This is partial coverage of Victoria, South East Queensland and metropolitan Adelaide, not a national Australian timetable. The previous Victoria resource identifier returned HTTP 404; the official dataset's current resource identifier is 8af7737c-5c9e-4022-aa98-911aa04370a7 (reporting period ends 27 November 2026).",
-        "last_checked_at": null
+        "last_checked_at": "2026-12-02T19:21:34.489420+00:00",
+        "last_modified": "Sat, 28 Nov 2026 00:02:14 GMT; Wed, 02 Dec 2026 16:54:09 GMT; Wed, 02 Dec 2026 03:28:31 GMT"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -1962,7 +1963,138 @@
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
       "attribution": "Sources: Department of Transport and Planning, Victoria; Translink, Queensland; Adelaide Metro, South Australia – CC BY 4.0. Modified by extracting/merging passenger rail subfeeds only. Source agencies do not endorse this derived service.",
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-02T19:21:34.489418+00:00",
+        "result": "published",
+        "sha256": "2e54f97903b07ef50d841134f020e9a54bba858c7a192b7b5c3f26eec99b50d6"
+      },
+      "release_asset": {
+        "tag": "gtfs-AU-20261202-2e54f979",
+        "name": "gtfs-AU-20261202.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-AU-20261202-2e54f979/gtfs-AU-20261202.zip",
+        "sha256": "2e54f97903b07ef50d841134f020e9a54bba858c7a192b7b5c3f26eec99b50d6",
+        "size_bytes": 5461948,
+        "retrieved_at": "2026-12-02T19:21:34.489384+00:00",
+        "source_url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip [members: 1/google_transit.zip, 2/google_transit.zip]; https://gtfsrt.api.translink.com.au/gtfs/SEQ_SCH_GTFS.zip; https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip",
+        "source_last_modified": "Sat, 28 Nov 2026 00:02:14 GMT; Wed, 02 Dec 2026 16:54:09 GMT; Wed, 02 Dec 2026 03:28:31 GMT",
+        "source_updated": null,
+        "zip_entries": 8,
+        "route_count": 101,
+        "rail_route_count": 101,
+        "service_start": "2026-11-25",
+        "service_end": "2027-04-09",
+        "merge": {
+          "input_feeds": 4,
+          "deduplicated_stop_rows": 0,
+          "rows_by_table": {
+            "agency.txt": 37,
+            "stops.txt": 29933,
+            "routes.txt": 2664,
+            "trips.txt": 295515,
+            "stop_times.txt": 7246993,
+            "calendar.txt": 443,
+            "calendar_dates.txt": 2191,
+            "shapes.txt": 7345615,
+            "transfers.txt": 15148,
+            "pathways.txt": 4819,
+            "levels.txt": 11
+          }
+        },
+        "rail_filter": {
+          "rail_route_count": 101,
+          "route_type_counts": {
+            "2": 101,
+            "400": 34,
+            "3": 2197,
+            "4": 10,
+            "0": 4,
+            "701": 155,
+            "712": 163
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "trip_count": 34688,
+          "stop_count": 1010,
+          "stop_time_count": 704217
+        },
+        "transform_stats": {
+          "merge": {
+            "input_feeds": 4,
+            "deduplicated_stop_rows": 0,
+            "rows_by_table": {
+              "agency.txt": 37,
+              "stops.txt": 29933,
+              "routes.txt": 2664,
+              "trips.txt": 295515,
+              "stop_times.txt": 7246993,
+              "calendar.txt": 443,
+              "calendar_dates.txt": 2191,
+              "shapes.txt": 7345615,
+              "transfers.txt": 15148,
+              "pathways.txt": 4819,
+              "levels.txt": 11
+            }
+          },
+          "rail_filter": {
+            "rail_route_count": 101,
+            "route_type_counts": {
+              "2": 101,
+              "400": 34,
+              "3": 2197,
+              "4": 10,
+              "0": 4,
+              "701": 155,
+              "712": 163
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "trip_count": 34688,
+            "stop_count": 1010,
+            "stop_time_count": 704217
+          }
+        }
+      },
+      "previous_release_asset": null,
+      "sha256": "2e54f97903b07ef50d841134f020e9a54bba858c7a192b7b5c3f26eec99b50d6",
+      "validated_at": "2026-12-02T19:21:34.489415+00:00"
     }
   ],
   "priority_tiers": [
