@@ -493,7 +493,7 @@
         "check_interval_days": 1,
         "min_service_days": 30,
         "transform": "rail_only",
-        "note": "The combined timetable covers seven passenger operators. Six operator datasets are published by S.C. Informatică Feroviară S.A. on data.gov.ro under OGL-ROU-1.0; Ferotrafic TFI is under CC BY 4.0. The GTFS conversion code is separately MIT-licensed. The currently available 2025/26 edition ends 12 December 2026; the pipeline checks daily and will not publish a feed until at least 30 days of service remain, allowing the 2026/27 edition to arrive.",
+        "note": "The combined timetable covers seven passenger operators. Six operator datasets are published by S.C. Informatică Feroviară S.A. on data.gov.ro under OGL-ROU-1.0; Ferotrafic TFI is under CC BY 4.0. The GTFS conversion code is separately MIT-licensed. The 2025/26 edition ends on 12 December 2026. CFR Călători has officially announced that its 2026/27 timetable takes effect on 13 December 2026 and runs through 11 December 2027; however, the replacement combined seven-operator GTFS has not yet been published. The pipeline checks daily and will not publish until the new combined feed has at least 30 days of service validity.",
         "last_checked_at": "2026-12-02T20:48:00.777674+00:00"
       },
       "licence": {
@@ -904,13 +904,13 @@
         "rail_filter": {
           "rail_route_count": 97,
           "route_type_counts": {
-            "1": 3,
             "0": 37,
-            "7": 1,
-            "11": 5,
+            "1": 3,
+            "2": 97,
             "3": 730,
             "4": 2,
-            "2": 97
+            "7": 1,
+            "11": 5
           },
           "included_route_types": [
             2,
@@ -943,13 +943,13 @@
           "rail_filter": {
             "rail_route_count": 97,
             "route_type_counts": {
-              "1": 3,
               "0": 37,
-              "7": 1,
-              "11": 5,
+              "1": 3,
+              "2": 97,
               "3": 730,
               "4": 2,
-              "2": 97
+              "7": 1,
+              "11": 5
             },
             "included_route_types": [
               2,
