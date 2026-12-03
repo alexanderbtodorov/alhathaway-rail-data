@@ -22,7 +22,7 @@ The repository and selected sources must remain free to use. No paid services or
 
 The following country feeds have verified GitHub Release assets:
 
-**LU, BE, NL, FI, GR, MK, SI, AT, CZ, CH, IE, PL, ES, DE, NO, DK, LV, MD, PT, CA, NZ, AU, US and CZ.**
+**LU, BE, NL, FI, GR, MK, SI, AT, CZ, CH, IE, PL, ES, DE, NO, DK, LV, MD, PT, US, CA, NZ and AU.**
 
 - **Germany (DE):** national long-distance and regional rail GTFS feeds are merged; the published dataset currently contains 1,159 validated rail routes. Bus, tram and metro services are excluded.
 - **Canada (CA):** VIA Rail intercity services plus exo commuter trains in Greater Montréal. The merged feed contains 23 passenger rail routes, 345 trips and 491 stops. VIA Rail uses the Open Government Licence – Canada 2.0; exo uses CC BY 4.0. GO Transit and other commuter networks are not included.
