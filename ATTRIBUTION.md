@@ -236,7 +236,7 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - Source: S.C. Informatică Feroviară S.A. via [data.gov.ro](https://data.gov.ro/organization/sc-informatica-feroviara-sa); GTFS conversion by [Jonah Brüchert's exporter](https://github.com/jbruechert/data.gov.ro-gtfs-exporter).
 - Candidate combined GTFS: [Romanian railway GTFS](https://jbb.ghsq.de/gtfs/ro-railway.gtfs.zip).
 - Six operator datasets are published under [OGL-ROU-1.0](https://data.gov.ro/base/images/logoinst/OGL-ROU-1.0.pdf); Ferotrafic TFI is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The converter code is separately MIT-licensed; that software licence does not replace the data licences.
-- The currently available 2025/26 feed ends 12 December 2026. The pipeline checks daily and will publish only when the 2026/27 feed has at least 30 days of validity.
+- The currently available 2025/26 feed ends 12 December 2026. CFR Călători has announced that its 2026/27 timetable takes effect on 13 December 2026 and runs through 11 December 2027; the replacement combined seven-operator GTFS is not yet available. The pipeline checks daily and will publish only when the new combined feed has at least 30 days of validity. [Official CFR Călători announcement](https://www.cfrcalatori.ro/comunicate/noul-mers-al-trenurilor-2026-2027/).
 - Planned attribution: **Source: S.C. Informatică Feroviară S.A. via data.gov.ro (OGL-ROU-1.0) for six operators; Ferotrafic TFI (CC BY 4.0). GTFS conversion by Jonah Brüchert.**
 
 ### Italy — IT (Lombardia only; Trenord regional rail)
