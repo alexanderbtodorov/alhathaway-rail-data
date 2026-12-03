@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-03T08:08:23.805980+00:00",
+  "generated_at": "2026-12-03T08:09:24.933873+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -861,7 +861,7 @@
     {
       "country_code": "CZ",
       "country_name": "Czechia",
-      "status": "source_verified_not_published",
+      "status": "published",
       "enabled_for_mirroring": true,
       "transport_scope": "Partial regional coverage: passenger railway services within Pražská integrovaná doprava (PID), covering Prague and its region. This is not a national Czech railway timetable.",
       "source": {
@@ -875,7 +875,9 @@
         "transform": "rail_only",
         "min_service_days": 7,
         "check_interval_days": 1,
-        "note": "Official PID GTFS feed, updated daily, covering all PID lines in Prague and its region, including trains. Only passenger rail services are retained by the rail-only filter. The publisher states that datasets downloaded directly from the PID website are CC BY; the feed is a 14-day preview and may omit information subject to stricter licences. Coverage is regional only and must not be presented as the whole Czech Republic."
+        "note": "Official PID GTFS feed, updated daily, covering all PID lines in Prague and its region, including trains. Only passenger rail services are retained by the rail-only filter. The publisher states that datasets downloaded directly from the PID website are CC BY; the feed is a 14-day preview and may omit information subject to stricter licences. Coverage is regional only and must not be presented as the whole Czech Republic.",
+        "last_checked_at": "2026-12-03T08:09:14.634773+00:00",
+        "last_modified": "Thu, 03 Dec 2026 03:10:42 GMT"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -883,11 +885,109 @@
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
       "attribution": "Source: Pražská integrovaná doprava (PID) – PID GTFS timetable, CC BY 4.0. Modified by filtering the source GTFS to passenger rail services only. Coverage is Prague and the PID region, not all of Czechia.",
-      "release_asset": null,
+      "release_asset": {
+        "tag": "gtfs-CZ-20261203-248d2172",
+        "name": "gtfs-CZ-20261203.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CZ-20261203-248d2172/gtfs-CZ-20261203.zip",
+        "sha256": "248d2172f2076ca9ac5f960123c67c9530a3ef90582d24f5a7f85664fdb584cf",
+        "size_bytes": 1181811,
+        "retrieved_at": "2026-12-03T08:09:14.634740+00:00",
+        "source_url": "https://data.pid.cz/PID_GTFS.zip",
+        "source_last_modified": "Thu, 03 Dec 2026 03:10:42 GMT",
+        "source_updated": null,
+        "zip_entries": 9,
+        "route_count": 97,
+        "rail_route_count": 97,
+        "service_start": "2025-12-13",
+        "service_end": "2027-12-11",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 97,
+          "route_type_counts": {
+            "1": 3,
+            "0": 37,
+            "7": 1,
+            "11": 5,
+            "3": 730,
+            "4": 2,
+            "2": 97
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "included_agency_ids": [],
+          "included_agency_names": [],
+          "trip_count": 9109,
+          "stop_count": 1044,
+          "stop_time_count": 151361
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 97,
+            "route_type_counts": {
+              "1": 3,
+              "0": 37,
+              "7": 1,
+              "11": 5,
+              "3": 730,
+              "4": 2,
+              "2": 97
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "included_agency_ids": [],
+            "included_agency_names": [],
+            "trip_count": 9109,
+            "stop_count": 1044,
+            "stop_time_count": 151361
+          }
+        }
+      },
       "previous_release_asset": null,
-      "sha256": null,
-      "validated_at": null,
-      "last_attempt": null
+      "sha256": "248d2172f2076ca9ac5f960123c67c9530a3ef90582d24f5a7f85664fdb584cf",
+      "validated_at": "2026-12-03T08:09:14.634765+00:00",
+      "last_attempt": {
+        "at": "2026-12-03T08:09:14.634769+00:00",
+        "result": "published",
+        "sha256": "248d2172f2076ca9ac5f960123c67c9530a3ef90582d24f5a7f85664fdb584cf"
+      }
     },
     {
       "country_code": "CH",
