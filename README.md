@@ -22,7 +22,7 @@ The repository and selected sources must remain free to use. No paid services or
 
 The following country feeds have verified GitHub Release assets:
 
-**LU, BE, NL, FI, GR, MK, SI, AT, IE, PL, ES, NO, CH, DK, LV, MD, DE, PT, US, CA, NZ and AU.**
+**LU, BE, NL, FI, GR, MK, SI, AT, CZ, CH, IE, PL, ES, DE, NO, DK, LV, MD, PT, CA, NZ, AU, US and CZ.**
 
 - **Germany (DE):** national long-distance and regional rail GTFS feeds are merged; the published dataset currently contains 1,159 validated rail routes. Bus, tram and metro services are excluded.
 - **Canada (CA):** VIA Rail intercity services plus exo commuter trains in Greater Montréal. The merged feed contains 23 passenger rail routes, 345 trips and 491 stops. VIA Rail uses the Open Government Licence – Canada 2.0; exo uses CC BY 4.0. GO Transit and other commuter networks are not included.
@@ -45,7 +45,7 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 - **Croatia (HR):** official HŽPP GTFS and CC BY reuse terms are identified. The currently available annual feed has fewer than 30 days remaining, so publication waits for the replacement timetable.
 - **Romania (RO):** seven-operator GTFS source identified with OGL-ROU-1.0 / CC BY 4.0 source licensing. The 2025/26 edition ends on 12 December 2026; the pipeline checks daily for the 2026/27 edition and requires at least 30 days of service validity.
 
-**New Zealand (NZ)** is published for Auckland regional rail only; do not treat it as national coverage. **Italy (IT)** is being prepared using the licensed Trenord regional GTFS for Lombardia only; it is not national coverage and will publish only after a refreshed timetable has at least 30 days of validity. **Czechia (CZ)** is being prepared using the official PID GTFS for Prague and its region only; it is not national coverage and will publish only after the daily feed passes validation with at least 7 days of remaining service. **Slovakia (SK)** remains pending: the candidate ŽSR URL returned a non-ZIP response, so no invalid timetable was published. Other countries remain pending where redistribution rights, access, source quality, country separation or technical coverage are not yet sufficiently confirmed. A generator's software licence is never treated as a licence for the timetable data it processes.
+**New Zealand (NZ)** is published for Auckland regional rail only; do not treat it as national coverage. **Italy (IT)** is being prepared using the licensed Trenord regional GTFS for Lombardia only; it is not national coverage and will publish only after a refreshed timetable has at least 30 days of validity. **Czechia (CZ):** the official PID GTFS for Prague and its region is published under CC BY; the validated rail-only archive contains 97 passenger rail routes, 9,109 trips and 1,044 stops. The feed updates daily; this is regional, not national coverage. **Slovakia (SK)** remains pending: the candidate ŽSR URL returned a non-ZIP response, so no invalid timetable was published. Other countries remain pending where redistribution rights, access, source quality, country separation or technical coverage are not yet sufficiently confirmed. A generator's software licence is never treated as a licence for the timetable data it processes.
 
 ## Country separation and priority
 
