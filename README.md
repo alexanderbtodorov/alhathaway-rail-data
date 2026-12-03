@@ -45,7 +45,7 @@ See [ATTRIBUTION.md](ATTRIBUTION.md) for the exact publisher, licence and requir
 - **Croatia (HR):** official HŽPP GTFS and CC BY reuse terms are identified. The currently available annual feed has fewer than 30 days remaining, so publication waits for the replacement timetable.
 - **Romania (RO):** seven-operator GTFS source identified with OGL-ROU-1.0 / CC BY 4.0 source licensing. The 2025/26 edition ends on 12 December 2026; the pipeline checks daily for the 2026/27 edition and requires at least 30 days of service validity.
 
-**New Zealand (NZ)** is published for Auckland regional rail only; do not treat it as national coverage. **Slovakia (SK)** remains pending: the candidate ŽSR URL returned a non-ZIP response, so no invalid timetable was published. Other countries remain pending where redistribution rights, access, source quality, country separation or technical coverage are not yet sufficiently confirmed. A generator's software licence is never treated as a licence for the timetable data it processes.
+**New Zealand (NZ)** is published for Auckland regional rail only; do not treat it as national coverage. **Italy (IT)** is being prepared using the licensed Trenord regional GTFS for Lombardia only; it is not national coverage and will publish only after a refreshed timetable has at least 30 days of validity. **Slovakia (SK)** remains pending: the candidate ŽSR URL returned a non-ZIP response, so no invalid timetable was published. Other countries remain pending where redistribution rights, access, source quality, country separation or technical coverage are not yet sufficiently confirmed. A generator's software licence is never treated as a licence for the timetable data it processes.
 
 ## Country separation and priority
 

@@ -1638,23 +1638,29 @@
     {
       "country_code": "IT",
       "country_name": "Italy",
-      "status": "pending_regional_source_discovery",
-      "enabled_for_mirroring": false,
-      "transport_scope": "Rail timetable data is fragmented by region, mode and operator; no single national GTFS feed confirmed.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Partial regional coverage: Trenord passenger railway services in Lombardia, including Malpensa Express. This is not a national Italian timetable.",
       "source": {
-        "publisher": "Italian National Access Point / regional transport authorities",
-        "page_url": "https://opentransportdata.swiss/en/cookbook/neighbours-timetables/",
-        "download_url": null,
-        "format": "GTFS / NeTEx",
+        "publisher": "Trenord S.r.l.; Regione Lombardia (Open Data Lombardia)",
+        "page_url": "https://www.dati.lombardia.it/d/asyc-aywm",
+        "download_url": "https://www.dati.lombardia.it/download/3z4k-mxz9/application/zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "irregular; monitor daily",
         "timezone": "Europe/Rome",
-        "note": "Source discovery must be done per region/operator. A national all-rail timetable must not be claimed from a partial regional feed."
+        "max_download_bytes": 100000000,
+        "transform": "rail_only",
+        "min_service_days": 30,
+        "check_interval_days": 1,
+        "source_updated": "2026-06-30",
+        "note": "Official regional dataset for Trenord and Malpensa Express. The current independently validated feed version covers 26 July 2026 through 12 December 2026 and is too close to expiry for publication under the 30-day safety rule. The pipeline checks daily for the next timetable version. Coverage is Lombardia only, not all of Italy. Only passenger rail routes are retained; any bus services in the source are excluded."
       },
       "licence": {
-        "name": "Pending source-specific confirmation",
-        "identifier": null,
-        "url": null
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "attribution": "Attribution pending source-specific licence and regional coverage confirmation.",
+      "attribution": "Source: Trenord S.r.l. / Regione Lombardia – Orario Ferroviario Regionale (Trenord and Malpensa Express), CC BY 4.0. Modified by filtering the source GTFS to passenger rail services only. This dataset covers Lombardia only; source providers do not endorse this derived service.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,

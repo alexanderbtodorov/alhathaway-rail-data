@@ -239,6 +239,16 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - The currently available 2025/26 feed ends 12 December 2026. The pipeline checks daily and will publish only when the 2026/27 feed has at least 30 days of validity.
 - Planned attribution: **Source: S.C. Informatică Feroviară S.A. via data.gov.ro (OGL-ROU-1.0) for six operators; Ferotrafic TFI (CC BY 4.0). GTFS conversion by Jonah Brüchert.**
 
+### Italy — IT (Lombardia only; Trenord regional rail)
+
+- Publisher/data owner: Trenord S.r.l.; published through Regione Lombardia's Open Data portal.
+- Dataset: [Orario Ferroviario Regionale – Trips](https://www.dati.lombardia.it/d/asyc-aywm), covering Trenord and Malpensa Express.
+- GTFS download: [Current GTFS ZIP](https://www.dati.lombardia.it/download/3z4k-mxz9/application/zip).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The feed is identified as CC BY 4.0 in the Transitland feed record; Regione Lombardia's open-data policy also adopts CC BY 4.0 unless a dataset specifies otherwise.
+- The current independently validated feed version covers 26 July 2026 through 12 December 2026. The pipeline checks daily and will publish only after a refreshed feed has at least 30 days of service validity.
+- **Coverage limitation:** Lombardia regional rail only, including Trenord and Malpensa Express. This is not a national Italian timetable. Bus services are excluded by the rail-only filter.
+- Planned attribution: **Source: Trenord S.r.l. / Regione Lombardia – Orario Ferroviario Regionale (Trenord and Malpensa Express), CC BY 4.0. Modified by filtering the source GTFS to passenger rail services only.**
+
 ## Sources not mirrored pending rights, access or technical confirmation
 - **Estonia (EE):** Transpordiamet's official open data is free to reuse with attribution and may not be older than 7 days in public applications. However, the official [Public Transport Register Open Data page](https://transpordiamet.static.live.vportal.ee/uhistranspordi-infosusteem) points to peatus.ee/gtfs, whose documented GTFS ZIP route currently redirects to an application-closed page. No community mirror is used until its freshness and redistribution terms can be independently verified.
 
