@@ -528,7 +528,7 @@
         "max_download_bytes": 50000000,
         "check_interval_days": 1,
         "transform": "rail_only",
-        "note": "Official HŽPP timetable page links a GTFS download. The Croatian Open Data Portal states that catalogued datasets default to a Creative Commons Attribution licence unless another licence is specified; reuse is permitted commercially and non-commercially with source attribution. The CKAN record lists public access and daily refresh. The currently discoverable feed has only a short remaining 2025/26 validity window, so it will not be published until a replacement feed has at least 30 days of service remaining.",
+        "note": "Official HŽPP timetable page currently identifies the 2025/26 timetable as valid through 12 December 2026 and provides a GTFS download. HŽ Infrastruktura's 2026/27 Network Statement confirms the next timetable period runs 13 December 2026 through 11 December 2027, but a replacement 2026/27 HŽPP GTFS has not yet been confirmed in the official timetable page or recent archived feed versions. Keep publication disabled until the new GTFS is available and passes the 30-day validity check. The Croatian Open Data Portal states that catalogue datasets default to CC BY unless another licence is specified; retain attribution.",
         "min_service_days": 30,
         "last_checked_at": "2026-12-02T20:48:10.816494+00:00"
       },
@@ -768,7 +768,7 @@
         "format": "GTFS static ZIP",
         "timezone": "Europe/Belgrade",
         "max_download_bytes": 30000000,
-        "note": "The public generator README identifies w3.srbvoz.rs as the source, but no explicit redistribution licence for the underlying timetable data has been confirmed. Do not mirror until terms are confirmed."
+        "note": "The public community project vozovi.rs identifies a daily-built merged GTFS feed from vekejsn/gtfs-generators as its timetable source for Srbija Voz and ŽPCG. The generator's code licence does not establish a licence for the underlying operator timetable data. vozovi.rs terms identify the timetable source but do not grant redistribution rights for the raw GTFS. Do not mirror until Srbija Voz / ŽPCG or the data owner confirms permission and attribution terms."
       },
       "licence": {
         "name": "Pending confirmation",
@@ -832,7 +832,7 @@
         "format": "GTFS static ZIP",
         "timezone": "Europe/Podgorica",
         "max_download_bytes": 30000000,
-        "note": "Merged feed also covers Serbia, Hungary and Bosnia and Herzegovina. Country partitioning and underlying data redistribution rights must be confirmed before mirroring."
+        "note": "A community catalogue identifies a ŽPCG regional feed with 8 routes, but the listed service period ends 12 December 2026. A separate merged Serbia/ŽPCG feed is referenced by vozovi.rs. No explicit licence for the underlying ŽPCG timetable data or permission for commercial redistribution has been confirmed. Do not mirror until the operator confirms rights and a refreshed feed is validated."
       },
       "licence": {
         "name": "Pending confirmation",
@@ -859,7 +859,7 @@
         "format": "GTFS static ZIP",
         "timezone": "Europe/Sarajevo",
         "max_download_bytes": 30000000,
-        "note": "Merged feed also covers Serbia, Montenegro and Hungary. Country partitioning and underlying data redistribution rights must be confirmed before mirroring."
+        "note": "No standalone national GTFS dataset with clear redistribution terms has been confirmed for ŽFBH / ŽRS. A community merged feed lists cross-border coverage in Bosnia and Herzegovina alongside Serbia, Montenegro and Hungary, but it does not establish country-specific completeness or the underlying operators' redistribution rights. Keep disabled until an official or explicitly licensed source is identified."
       },
       "licence": {
         "name": "Pending confirmation",
