@@ -493,8 +493,8 @@
         "check_interval_days": 1,
         "min_service_days": 30,
         "transform": "rail_only",
-        "note": "The combined timetable covers seven passenger operators. Six operator datasets are published by S.C. Informatică Feroviară S.A. on data.gov.ro under OGL-ROU-1.0; Ferotrafic TFI is under CC BY 4.0. The GTFS conversion code is separately MIT-licensed. The 2025/26 edition ends on 12 December 2026. CFR Călători has officially announced that its 2026/27 timetable takes effect on 13 December 2026 and runs through 11 December 2027; however, the replacement combined seven-operator GTFS has not yet been published. The pipeline checks daily and will not publish until the new combined feed has at least 30 days of service validity.",
-        "last_checked_at": "2026-12-02T20:48:00.777674+00:00"
+        "note": "The combined timetable covers seven passenger operators. Six operator datasets are published by S.C. Informatică Feroviară S.A. on data.gov.ro under OGL-ROU-1.0; Ferotrafic TFI is under CC BY 4.0. The GTFS conversion code is separately MIT-licensed. Rechecked 3 December 2026: the published combined 2025/26 GTFS still covers only 14 December 2025–12 December 2026 (2,069 defined trips; 1,835 active on 7 September), and no 2026/27 replacement has been published. CFR Călători confirms the new timetable starts 13 December 2026, but ticketing availability does not prove that the seven-operator open GTFS has been released. The pipeline checks daily and will not publish until the replacement combined feed has at least 30 days of service validity.",
+        "last_checked_at": "2026-12-03T10:35:00Z"
       },
       "licence": {
         "name": "Mixed source licences: OGL-ROU-1.0 (six operators) and CC BY 4.0 (Ferotrafic TFI)",
@@ -528,9 +528,9 @@
         "max_download_bytes": 50000000,
         "check_interval_days": 1,
         "transform": "rail_only",
-        "note": "Official HŽPP timetable page currently identifies the 2025/26 timetable as valid through 12 December 2026 and provides a GTFS download. HŽ Infrastruktura's 2026/27 Network Statement confirms the next timetable period runs 13 December 2026 through 11 December 2027, but a replacement 2026/27 HŽPP GTFS has not yet been confirmed in the official timetable page or recent archived feed versions. Keep publication disabled until the new GTFS is available and passes the 30-day validity check. The Croatian Open Data Portal states that catalogue datasets default to CC BY unless another licence is specified; retain attribution.",
+        "note": "Rechecked 3 December 2026: HŽPP's official timetable page was last changed 25 November and still states the 2025/26 timetable ends 12 December 2026. Transitland's latest captured official GTFS version (fetched 27 November) contains 143 routes and service dates 8 December 2025–13 December 2026; no 2026/27 replacement is visible. The Croatian Open Data Portal identifies the dataset as public and refreshes the source daily, but does not state a licence in its dataset metadata; the default CC BY policy must be checked against the current dataset terms. Do not publish until a refreshed feed, licence basis and at least 30 days of service validity are verified.",
         "min_service_days": 30,
-        "last_checked_at": "2026-12-02T20:48:10.816494+00:00"
+        "last_checked_at": "2026-12-03T10:35:00Z"
       },
       "licence": {
         "name": "Creative Commons Attribution (CC BY), default data.gov.hr reuse licence",
@@ -684,13 +684,14 @@
           "license_acceptance_required": true,
           "download_url": null,
           "attribution": "Data source: Mobilitätsverbünde Österreich OG - data.mobilitaetsverbuende.at",
-          "note": "The 2027 rail feed is available but automated download requires a manually registered MVO account and manual acceptance of the licence. The terms permit commercial use, modification, redistribution and publication with attribution. MVO also asks publishers to notify services@mobilitaetsverbuende.at about their application.",
+          "note": "The 2027 railway GTFS is available as dataset version 29792 (20261128-0133_gtfs_evu_2027_cleaned.zip), covering ÖBB-Personenverkehr, Raaberbahn/GYSEV, Montafonerbahn, WESTbahn and ÖGEG. MVO's published terms explicitly permit reproduction, distribution, commercial use, public availability and modifications, subject to attribution and notification of the service to services@mobilitaetsverbuende.at. Download still requires a manually registered MVO account and acceptance of the licence; no unauthenticated mirror will be used.",
           "latest_observed_version": "20261128-0133_gtfs_evu_2027_cleaned.zip",
           "dataset_version": 29792,
           "dataset_created_at": "2026-11-28T04:31:48.183Z",
           "observed_by": "route.lw1.at dataset catalogue; cross-checked against official MVO dataset description",
           "scope_note": "Includes ÖBB-Personenverkehr AG, Raaberbahn/GYSEV, Montafonerbahn, WESTbahn and ÖGEG. Other railways may be in the relevant regional transport association datasets; cross-border foreign intermediate stops may be omitted for legal reasons.",
-          "status": "available_but_manual_account_and_terms_acceptance_required"
+          "status": "available_but_manual_account_and_terms_acceptance_required",
+          "last_checked_at": "2026-12-03T10:35:00Z"
         },
         "check_interval_days": 1,
         "min_service_days": 30
