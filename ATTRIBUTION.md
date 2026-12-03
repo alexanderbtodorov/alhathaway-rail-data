@@ -253,15 +253,6 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 - Publisher: Pražská integrovaná doprava (PID) / Regional Organiser of Prague Integrated Transport.
 - Dataset and official download: [PID Open Data](https://pid.cz/en/opendata/) · [PID GTFS ZIP](https://data.pid.cz/PID_GTFS.zip).
-- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). PID states that datasets downloaded directly from its website are CC BY; datasets linked from other sources may have different licences.
-- The PID GTFS is updated daily and contains all PID lines in Prague and its region, including trains, with a 14-day timetable horizon. The pipeline filters the feed to passenger railway services only and requires at least 7 days of remaining validity before publication.
-- **Coverage limitation:** PID regional rail services in Prague and its region only. This is not a national Czech railway timetable. PID describes the feed as a preview and warns that some information subject to stricter licences may be omitted.
-- Planned attribution: **Source: Pražská integrovaná doprava (PID) – PID GTFS timetable, CC BY 4.0. Modified by filtering the source GTFS to passenger rail services only.**
-
-### Czechia — CZ (PID regional rail; partial coverage)
-
-- Publisher: Pražská integrovaná doprava (PID) / Regional Organiser of Prague Integrated Transport.
-- Dataset and official download: [PID Open Data](https://pid.cz/en/opendata/) · [PID GTFS ZIP](https://data.pid.cz/PID_GTFS.zip).
 - Licence: [Creative Commons Attribution (CC BY)](https://creativecommons.org/licenses/by/4.0/). PID states that datasets downloaded directly from its website may be redistributed with attribution and disclosure of modifications.
 - The validated 3 December 2026 archive contains **97 passenger rail routes, 9,109 trips, 1,044 stops and 151,361 stop-time records**. The source is generated daily and the current feed reports service through **11 December 2027**.
 - **Coverage limitation:** PID regional rail services in Prague and its region only. This is not a national Czech railway timetable. The source feed is a 14-day preview and may omit information subject to stricter licences; only passenger railway services are retained.

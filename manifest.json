@@ -684,7 +684,13 @@
           "license_acceptance_required": true,
           "download_url": null,
           "attribution": "Data source: Mobilitätsverbünde Österreich OG - data.mobilitaetsverbuende.at",
-          "note": "The 2027 rail feed is available but automated download requires a manually registered MVO account and manual acceptance of the licence. The terms permit commercial use, modification, redistribution and publication with attribution. MVO also asks publishers to notify services@mobilitaetsverbuende.at about their application."
+          "note": "The 2027 rail feed is available but automated download requires a manually registered MVO account and manual acceptance of the licence. The terms permit commercial use, modification, redistribution and publication with attribution. MVO also asks publishers to notify services@mobilitaetsverbuende.at about their application.",
+          "latest_observed_version": "20261128-0133_gtfs_evu_2027_cleaned.zip",
+          "dataset_version": 29792,
+          "dataset_created_at": "2026-11-28T04:31:48.183Z",
+          "observed_by": "route.lw1.at dataset catalogue; cross-checked against official MVO dataset description",
+          "scope_note": "Includes ÖBB-Personenverkehr AG, Raaberbahn/GYSEV, Montafonerbahn, WESTbahn and ÖGEG. Other railways may be in the relevant regional transport association datasets; cross-border foreign intermediate stops may be omitted for legal reasons.",
+          "status": "available_but_manual_account_and_terms_acceptance_required"
         },
         "check_interval_days": 1,
         "min_service_days": 30
@@ -790,7 +796,16 @@
         "timezone": "Europe/Budapest",
         "access_mode": "company_request_form",
         "free_of_charge": true,
-        "note": "MÁV says its regularly updated GTFS timetable database is free, but its request form requires company name, address, contact person, phone and email. No automatic scraping or mirroring before access and terms are approved."
+        "note": "MÁV says its regularly updated GTFS timetable database is free, but its request form requires company name, address, contact person, phone and email. No automatic scraping or mirroring before access and terms are approved. MÁV has published its 2026/27 domestic public-service timetable, valid 13 December 2026 through 11 December 2027; the published PDF is not a substitute for GTFS.",
+        "official_timetable_2027": {
+          "publisher": "MÁV-csoport",
+          "title": "2026–2027. évi belföldi közszolgáltatási menetrend",
+          "published_on": "2026-12-02",
+          "valid_from": "2026-12-13",
+          "valid_through": "2027-12-11",
+          "url": "https://www.mavcsoport.hu/printpdf/210973",
+          "note": "Official timetable PDF is public, but this is not a GTFS feed. GTFS remains free of charge but requires a company request and confirmation of reuse conditions."
+        }
       },
       "licence": {
         "name": "Pending confirmation",
