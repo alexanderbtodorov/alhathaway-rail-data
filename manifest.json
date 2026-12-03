@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-02T21:31:39.265565+00:00",
+  "generated_at": "2026-12-03T08:08:23.805980+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -1653,7 +1653,8 @@
         "min_service_days": 30,
         "check_interval_days": 1,
         "source_updated": "2026-06-30",
-        "note": "Official regional dataset for Trenord and Malpensa Express. The current independently validated feed version covers 26 July 2026 through 12 December 2026 and is too close to expiry for publication under the 30-day safety rule. The pipeline checks daily for the next timetable version. Coverage is Lombardia only, not all of Italy. Only passenger rail routes are retained; any bus services in the source are excluded."
+        "note": "Official regional dataset for Trenord and Malpensa Express. The current independently validated feed version covers 26 July 2026 through 12 December 2026 and is too close to expiry for publication under the 30-day safety rule. The pipeline checks daily for the next timetable version. Coverage is Lombardia only, not all of Italy. Only passenger rail routes are retained; any bus services in the source are excluded.",
+        "last_checked_at": "2026-12-03T08:08:16.594265+00:00"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -1665,7 +1666,11 @@
       "previous_release_asset": null,
       "sha256": null,
       "validated_at": null,
-      "last_attempt": null
+      "last_attempt": {
+        "at": "2026-12-03T08:08:16.594265+00:00",
+        "result": "failed",
+        "error": "GTFS has only 9 days of service remaining; at least 30 days are required before publication"
+      }
     },
     {
       "country_code": "LV",
