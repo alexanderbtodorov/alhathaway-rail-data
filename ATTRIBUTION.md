@@ -249,6 +249,15 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - **Coverage limitation:** Lombardia regional rail only, including Trenord and Malpensa Express. This is not a national Italian timetable. Bus services are excluded by the rail-only filter.
 - Planned attribution: **Source: Trenord S.r.l. / Regione Lombardia – Orario Ferroviario Regionale (Trenord and Malpensa Express), CC BY 4.0. Modified by filtering the source GTFS to passenger rail services only.**
 
+### Czechia — CZ (PID regional rail; partial coverage)
+
+- Publisher: Pražská integrovaná doprava (PID) / Regional Organiser of Prague Integrated Transport.
+- Dataset and official download: [PID Open Data](https://pid.cz/en/opendata/) · [PID GTFS ZIP](https://data.pid.cz/PID_GTFS.zip).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). PID states that datasets downloaded directly from its website are CC BY; datasets linked from other sources may have different licences.
+- The PID GTFS is updated daily and contains all PID lines in Prague and its region, including trains, with a 14-day timetable horizon. The pipeline filters the feed to passenger railway services only and requires at least 7 days of remaining validity before publication.
+- **Coverage limitation:** PID regional rail services in Prague and its region only. This is not a national Czech railway timetable. PID describes the feed as a preview and warns that some information subject to stricter licences may be omitted.
+- Planned attribution: **Source: Pražská integrovaná doprava (PID) – PID GTFS timetable, CC BY 4.0. Modified by filtering the source GTFS to passenger rail services only.**
+
 ## Sources not mirrored pending rights, access or technical confirmation
 - **Estonia (EE):** Transpordiamet's official open data is free to reuse with attribution and may not be older than 7 days in public applications. However, the official [Public Transport Register Open Data page](https://transpordiamet.static.live.vportal.ee/uhistranspordi-infosusteem) points to peatus.ee/gtfs, whose documented GTFS ZIP route currently redirects to an application-closed page. No community mirror is used until its freshness and redistribution terms can be independently verified.
 
