@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-05T13:27:30.237499+00:00",
+  "generated_at": "2026-12-06T13:33:30.245852+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -157,7 +157,7 @@
         "update_frequency": "daily",
         "timezone": "Europe/Brussels",
         "max_download_bytes": 50000000,
-        "last_checked_at": "2026-12-05T13:15:08.056773+00:00",
+        "last_checked_at": "2026-12-06T13:22:05.682091+00:00",
         "last_modified": "Fri, 04 Dec 2026 00:14:41 GMT",
         "check_interval_days": 1
       },
@@ -205,7 +205,7 @@
       "sha256": "85be9eb4a1b2add3b809334230a7c05dd6f93b23579c366b582284c4e3d2374b",
       "validated_at": "2026-12-04T05:09:39.729156+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:15:08.056755+00:00",
+        "at": "2026-12-06T13:22:05.682072+00:00",
         "result": "unchanged",
         "sha256": "85be9eb4a1b2add3b809334230a7c05dd6f93b23579c366b582284c4e3d2374b"
       }
@@ -228,7 +228,7 @@
         "max_download_bytes": 450000000,
         "transform": "rail_only",
         "note": "The source is multimodal. The automated pipeline filters routes, trips, stop times, stops, service calendars and related data to rail only before release.",
-        "last_checked_at": "2026-12-05T13:17:58.915606+00:00",
+        "last_checked_at": "2026-12-06T13:24:40.392415+00:00",
         "last_modified": "Sat, 05 Dec 2026 00:13:36 GMT",
         "check_interval_days": 1
       },
@@ -239,6 +239,97 @@
       },
       "attribution": "Data source: OVapi / NDOV-loket (CC0 1.0).",
       "release_asset": {
+        "tag": "gtfs-NL-20261206-c7dbf863",
+        "name": "gtfs-NL-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NL-20261206-c7dbf863/gtfs-NL-20261206.zip",
+        "sha256": "c7dbf8635dc91951d625a1ad06a475584100813f520c2c8c994c51e89724a2d2",
+        "size_bytes": 7567805,
+        "retrieved_at": "2026-12-06T13:24:40.392379+00:00",
+        "source_url": "https://gtfs.ovapi.nl/nl/gtfs-nl.zip",
+        "source_last_modified": "Sat, 05 Dec 2026 00:13:36 GMT",
+        "source_updated": "2026-12-01",
+        "zip_entries": 8,
+        "route_count": 235,
+        "rail_route_count": 235,
+        "service_start": "2026-12-04",
+        "service_end": "2027-12-11",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 235,
+          "route_type_counts": {
+            "3": 3017,
+            "2": 235,
+            "4": 23,
+            "0": 53,
+            "1": 10
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "included_agency_ids": [],
+          "included_agency_names": [],
+          "trip_count": 42654,
+          "stop_count": 2137,
+          "stop_time_count": 447253
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 235,
+            "route_type_counts": {
+              "3": 3017,
+              "2": 235,
+              "4": 23,
+              "0": 53,
+              "1": 10
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "included_agency_ids": [],
+            "included_agency_names": [],
+            "trip_count": 42654,
+            "stop_count": 2137,
+            "stop_time_count": 447253
+          }
+        }
+      },
+      "previous_release_asset": {
         "tag": "gtfs-NL-20261205-67b58953",
         "name": "gtfs-NL-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NL-20261205-67b58953/gtfs-NL-20261205.zip",
@@ -329,30 +420,133 @@
           }
         }
       },
+      "sha256": "c7dbf8635dc91951d625a1ad06a475584100813f520c2c8c994c51e89724a2d2",
+      "validated_at": "2026-12-06T13:24:40.392407+00:00",
+      "last_attempt": {
+        "at": "2026-12-06T13:24:40.392410+00:00",
+        "result": "published",
+        "sha256": "c7dbf8635dc91951d625a1ad06a475584100813f520c2c8c994c51e89724a2d2"
+      }
+    },
+    {
+      "country_code": "FI",
+      "country_name": "Finland",
+      "status": "published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Fintraffic passenger railway services.",
+      "source": {
+        "publisher": "Fintraffic / Digitraffic",
+        "page_url": "https://www.digitraffic.fi/en/railway-traffic/",
+        "download_url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily",
+        "timezone": "Europe/Helsinki",
+        "max_download_bytes": 80000000,
+        "last_checked_at": "2026-12-06T13:24:46.604677+00:00",
+        "last_modified": null,
+        "check_interval_days": 1
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: Fintraffic / Digitraffic – CC BY 4.0.",
+      "release_asset": {
+        "tag": "gtfs-FI-20261206-4085a432",
+        "name": "gtfs-FI-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-FI-20261206-4085a432/gtfs-FI-20261206.zip",
+        "sha256": "4085a4323071524d5f84c87b6113392597ebd34823259dfaa08a47d03beec9b0",
+        "size_bytes": 5208839,
+        "retrieved_at": "2026-12-06T13:24:46.604643+00:00",
+        "source_url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger.zip",
+        "source_last_modified": null,
+        "source_updated": null,
+        "zip_entries": 10,
+        "route_count": 578,
+        "rail_route_count": 578,
+        "service_start": "2026-11-29",
+        "service_end": "2027-12-31",
+        "merge": null,
+        "rail_filter": {},
+        "transform_stats": {}
+      },
       "previous_release_asset": {
-        "tag": "gtfs-NL-20261204-4a43c05b",
-        "name": "gtfs-NL-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NL-20261204-4a43c05b/gtfs-NL-20261204.zip",
-        "sha256": "4a43c05b8a1d046d897f447f1fffc5031e7e890c462aaf211d4daa535626ba85",
-        "size_bytes": 7657779,
-        "retrieved_at": "2026-12-04T05:12:01.070446+00:00",
-        "source_url": "https://gtfs.ovapi.nl/nl/gtfs-nl.zip",
-        "source_last_modified": "Fri, 04 Dec 2026 04:22:09 GMT",
-        "source_updated": "2026-12-01",
+        "tag": "gtfs-FI-20261205-c5a10941",
+        "name": "gtfs-FI-20261205.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-FI-20261205-c5a10941/gtfs-FI-20261205.zip",
+        "sha256": "c5a10941692bd20cbd37c3b174fb71d2e90e9f5b5a44aca97776fcbe227db14e",
+        "size_bytes": 5313332,
+        "retrieved_at": "2026-12-05T13:18:08.905063+00:00",
+        "source_url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger.zip",
+        "source_last_modified": null,
+        "source_updated": null,
+        "zip_entries": 10,
+        "route_count": 598,
+        "rail_route_count": 598,
+        "service_start": "2026-11-28",
+        "service_end": "2027-12-31",
+        "merge": null,
+        "rail_filter": {},
+        "transform_stats": {}
+      },
+      "sha256": "4085a4323071524d5f84c87b6113392597ebd34823259dfaa08a47d03beec9b0",
+      "validated_at": "2026-12-06T13:24:46.604670+00:00",
+      "last_attempt": {
+        "at": "2026-12-06T13:24:46.604673+00:00",
+        "result": "published",
+        "sha256": "4085a4323071524d5f84c87b6113392597ebd34823259dfaa08a47d03beec9b0"
+      }
+    },
+    {
+      "country_code": "GR",
+      "country_name": "Greece",
+      "status": "published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Hellenic Train GTFS feed; source aggregate includes ferry operators, and the website must expose rail services only.",
+      "source": {
+        "publisher": "Hellenic Train / Transitland feed mirror",
+        "page_url": "https://www.transit.land/data/feeds/f-hellenic~train~gr",
+        "download_url": "https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "source mirror updates",
+        "timezone": "Europe/Athens",
+        "max_download_bytes": 50000000,
+        "last_checked_at": "2026-12-06T13:24:52.426163+00:00",
+        "last_modified": "Sun, 06 Dec 2026 01:00:04 GMT",
+        "transform": "rail_only",
+        "check_interval_days": 1
+      },
+      "licence": {
+        "name": "Open Database License 1.0",
+        "identifier": "ODbL-1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "attribution": "Source: Hellenic Train and associated feed contributors via Transitland; Open Database License (ODbL) 1.0.",
+      "release_asset": {
+        "tag": "gtfs-GR-20261206-52ea65c1",
+        "name": "gtfs-GR-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-GR-20261206-52ea65c1/gtfs-GR-20261206.zip",
+        "sha256": "52ea65c103d2f139385525059c98bf363c9d803adb4adaf22e74663e8058b0e8",
+        "size_bytes": 376479,
+        "retrieved_at": "2026-12-06T13:24:52.426129+00:00",
+        "source_url": "https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip",
+        "source_last_modified": "Sun, 06 Dec 2026 01:00:04 GMT",
+        "source_updated": null,
         "zip_entries": 8,
-        "route_count": 235,
-        "rail_route_count": 235,
-        "service_start": "2026-12-03",
-        "service_end": "2027-12-11",
+        "route_count": 268,
+        "rail_route_count": 268,
+        "service_start": "2026-09-29",
+        "service_end": "2027-02-28",
         "merge": null,
         "rail_filter": {
-          "rail_route_count": 235,
+          "rail_route_count": 268,
           "route_type_counts": {
-            "3": 2818,
-            "2": 235,
-            "4": 23,
-            "0": 53,
-            "1": 10
+            "4": 324,
+            "109": 246,
+            "2": 16,
+            "106": 2,
+            "102": 4
           },
           "included_route_types": [
             2,
@@ -377,19 +571,19 @@
           ],
           "included_agency_ids": [],
           "included_agency_names": [],
-          "trip_count": 43096,
-          "stop_count": 2137,
-          "stop_time_count": 453031
+          "trip_count": 5522,
+          "stop_count": 167,
+          "stop_time_count": 84772
         },
         "transform_stats": {
           "rail_filter": {
-            "rail_route_count": 235,
+            "rail_route_count": 268,
             "route_type_counts": {
-              "3": 2818,
-              "2": 235,
-              "4": 23,
-              "0": 53,
-              "1": 10
+              "4": 324,
+              "109": 246,
+              "2": 16,
+              "106": 2,
+              "102": 4
             },
             "included_route_types": [
               2,
@@ -414,116 +608,13 @@
             ],
             "included_agency_ids": [],
             "included_agency_names": [],
-            "trip_count": 43096,
-            "stop_count": 2137,
-            "stop_time_count": 453031
+            "trip_count": 5522,
+            "stop_count": 167,
+            "stop_time_count": 84772
           }
         }
       },
-      "sha256": "67b58953c08ffee2beb13cef2037d73d8255909668bce880adefeb337e73a3e6",
-      "validated_at": "2026-12-05T13:17:58.915599+00:00",
-      "last_attempt": {
-        "at": "2026-12-05T13:17:58.915602+00:00",
-        "result": "published",
-        "sha256": "67b58953c08ffee2beb13cef2037d73d8255909668bce880adefeb337e73a3e6"
-      }
-    },
-    {
-      "country_code": "FI",
-      "country_name": "Finland",
-      "status": "published",
-      "enabled_for_mirroring": true,
-      "transport_scope": "Fintraffic passenger railway services.",
-      "source": {
-        "publisher": "Fintraffic / Digitraffic",
-        "page_url": "https://www.digitraffic.fi/en/railway-traffic/",
-        "download_url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger.zip",
-        "format": "GTFS static ZIP",
-        "update_frequency": "daily",
-        "timezone": "Europe/Helsinki",
-        "max_download_bytes": 80000000,
-        "last_checked_at": "2026-12-05T13:18:08.905096+00:00",
-        "last_modified": null,
-        "check_interval_days": 1
-      },
-      "licence": {
-        "name": "Creative Commons Attribution 4.0 International",
-        "identifier": "CC-BY-4.0",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "attribution": "Source: Fintraffic / Digitraffic – CC BY 4.0.",
-      "release_asset": {
-        "tag": "gtfs-FI-20261205-c5a10941",
-        "name": "gtfs-FI-20261205.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-FI-20261205-c5a10941/gtfs-FI-20261205.zip",
-        "sha256": "c5a10941692bd20cbd37c3b174fb71d2e90e9f5b5a44aca97776fcbe227db14e",
-        "size_bytes": 5313332,
-        "retrieved_at": "2026-12-05T13:18:08.905063+00:00",
-        "source_url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger.zip",
-        "source_last_modified": null,
-        "source_updated": null,
-        "zip_entries": 10,
-        "route_count": 598,
-        "rail_route_count": 598,
-        "service_start": "2026-11-28",
-        "service_end": "2027-12-31",
-        "merge": null,
-        "rail_filter": {},
-        "transform_stats": {}
-      },
       "previous_release_asset": {
-        "tag": "gtfs-FI-20261204-e5b80aec",
-        "name": "gtfs-FI-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-FI-20261204-e5b80aec/gtfs-FI-20261204.zip",
-        "sha256": "e5b80aecc17310dfc12ed15450471956da90c44bcc3766e70a46ea9c0b43100a",
-        "size_bytes": 5339368,
-        "retrieved_at": "2026-12-04T05:12:07.303236+00:00",
-        "source_url": "https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger.zip",
-        "source_last_modified": null,
-        "source_updated": null,
-        "zip_entries": 10,
-        "route_count": 598,
-        "rail_route_count": 598,
-        "service_start": "2026-11-27",
-        "service_end": "2027-12-31",
-        "merge": null,
-        "rail_filter": {},
-        "transform_stats": {}
-      },
-      "sha256": "c5a10941692bd20cbd37c3b174fb71d2e90e9f5b5a44aca97776fcbe227db14e",
-      "validated_at": "2026-12-05T13:18:08.905089+00:00",
-      "last_attempt": {
-        "at": "2026-12-05T13:18:08.905092+00:00",
-        "result": "published",
-        "sha256": "c5a10941692bd20cbd37c3b174fb71d2e90e9f5b5a44aca97776fcbe227db14e"
-      }
-    },
-    {
-      "country_code": "GR",
-      "country_name": "Greece",
-      "status": "published",
-      "enabled_for_mirroring": true,
-      "transport_scope": "Hellenic Train GTFS feed; source aggregate includes ferry operators, and the website must expose rail services only.",
-      "source": {
-        "publisher": "Hellenic Train / Transitland feed mirror",
-        "page_url": "https://www.transit.land/data/feeds/f-hellenic~train~gr",
-        "download_url": "https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip",
-        "format": "GTFS static ZIP",
-        "update_frequency": "source mirror updates",
-        "timezone": "Europe/Athens",
-        "max_download_bytes": 50000000,
-        "last_checked_at": "2026-12-05T13:18:16.746739+00:00",
-        "last_modified": "Sat, 05 Dec 2026 01:01:13 GMT",
-        "transform": "rail_only",
-        "check_interval_days": 1
-      },
-      "licence": {
-        "name": "Open Database License 1.0",
-        "identifier": "ODbL-1.0",
-        "url": "https://opendatacommons.org/licenses/odbl/1-0/"
-      },
-      "attribution": "Source: Hellenic Train and associated feed contributors via Transitland; Open Database License (ODbL) 1.0.",
-      "release_asset": {
         "tag": "gtfs-GR-20261205-c3ccd315",
         "name": "gtfs-GR-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-GR-20261205-c3ccd315/gtfs-GR-20261205.zip",
@@ -614,103 +705,12 @@
           }
         }
       },
-      "previous_release_asset": {
-        "tag": "gtfs-GR-20261204-f6f0117e",
-        "name": "gtfs-GR-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-GR-20261204-f6f0117e/gtfs-GR-20261204.zip",
-        "sha256": "f6f0117e19ef2e90ff4620d23b9a7d2691b81fa181a67edf128f295bdf506fd3",
-        "size_bytes": 402223,
-        "retrieved_at": "2026-12-04T05:12:13.758681+00:00",
-        "source_url": "https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip",
-        "source_last_modified": "Fri, 04 Dec 2026 01:01:05 GMT",
-        "source_updated": null,
-        "zip_entries": 8,
-        "route_count": 268,
-        "rail_route_count": 268,
-        "service_start": "2026-09-29",
-        "service_end": "2027-02-28",
-        "merge": null,
-        "rail_filter": {
-          "rail_route_count": 268,
-          "route_type_counts": {
-            "4": 324,
-            "109": 246,
-            "2": 16,
-            "106": 2,
-            "102": 4
-          },
-          "included_route_types": [
-            2,
-            100,
-            101,
-            102,
-            103,
-            104,
-            105,
-            106,
-            107,
-            108,
-            109,
-            110,
-            111,
-            112,
-            113,
-            114,
-            115,
-            116,
-            117
-          ],
-          "included_agency_ids": [],
-          "included_agency_names": [],
-          "trip_count": 5932,
-          "stop_count": 167,
-          "stop_time_count": 91102
-        },
-        "transform_stats": {
-          "rail_filter": {
-            "rail_route_count": 268,
-            "route_type_counts": {
-              "4": 324,
-              "109": 246,
-              "2": 16,
-              "106": 2,
-              "102": 4
-            },
-            "included_route_types": [
-              2,
-              100,
-              101,
-              102,
-              103,
-              104,
-              105,
-              106,
-              107,
-              108,
-              109,
-              110,
-              111,
-              112,
-              113,
-              114,
-              115,
-              116,
-              117
-            ],
-            "included_agency_ids": [],
-            "included_agency_names": [],
-            "trip_count": 5932,
-            "stop_count": 167,
-            "stop_time_count": 91102
-          }
-        }
-      },
-      "sha256": "c3ccd3155cfef1373b8cce2e37e223d521f9ce9ff42925d6ce468eb34b0337b7",
-      "validated_at": "2026-12-05T13:18:16.746729+00:00",
+      "sha256": "52ea65c103d2f139385525059c98bf363c9d803adb4adaf22e74663e8058b0e8",
+      "validated_at": "2026-12-06T13:24:52.426156+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:18:16.746733+00:00",
+        "at": "2026-12-06T13:24:52.426159+00:00",
         "result": "published",
-        "sha256": "c3ccd3155cfef1373b8cce2e37e223d521f9ce9ff42925d6ce468eb34b0337b7"
+        "sha256": "52ea65c103d2f139385525059c98bf363c9d803adb4adaf22e74663e8058b0e8"
       }
     },
     {
@@ -727,7 +727,7 @@
         "update_frequency": "source repository updates",
         "timezone": "Europe/Skopje",
         "max_download_bytes": 30000000,
-        "last_checked_at": "2026-12-05T13:18:17.519755+00:00",
+        "last_checked_at": "2026-12-06T13:24:52.848858+00:00",
         "last_modified": null,
         "check_interval_days": 1
       },
@@ -757,7 +757,7 @@
       "sha256": "1fd60f73da25652a1435fd369c2179b7e8d6f9d2ab5ac4384be11746f1b16d90",
       "validated_at": "2026-12-02T12:56:01.467184+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:18:17.519744+00:00",
+        "at": "2026-12-06T13:24:52.848850+00:00",
         "result": "unchanged",
         "sha256": "1fd60f73da25652a1435fd369c2179b7e8d6f9d2ab5ac4384be11746f1b16d90"
       }
@@ -808,7 +808,7 @@
         "min_service_days": 30,
         "transform": "rail_only",
         "note": "The combined timetable covers seven passenger operators. Six operator datasets are published by S.C. Informatică Feroviară S.A. on data.gov.ro under OGL-ROU-1.0; Ferotrafic TFI is under CC BY 4.0. The GTFS conversion code is separately MIT-licensed. Rechecked 3 December 2026: the published combined 2025/26 GTFS still covers only 14 December 2025–12 December 2026 (2,069 defined trips; 1,835 active on 7 September), and no 2026/27 replacement has been published. CFR Călători confirms the new timetable starts 13 December 2026, but ticketing availability does not prove that the seven-operator open GTFS has been released. The pipeline checks daily and will not publish until the replacement combined feed has at least 30 days of service validity.",
-        "last_checked_at": "2026-12-05T13:18:45.915860+00:00",
+        "last_checked_at": "2026-12-06T13:25:20.159015+00:00",
         "last_modified": "Fri, 04 Dec 2026 23:01:59 GMT"
       },
       "licence": {
@@ -818,6 +818,97 @@
       },
       "attribution": "Source: S.C. Informatică Feroviară S.A. via data.gov.ro (OGL-ROU-1.0) for six operators; Ferotrafic TFI (CC BY 4.0). GTFS conversion by Jonah Brüchert (MIT-licensed converter). Adapted by filtering to passenger rail services. Contains public-sector information under OGL-ROU v1.0.",
       "release_asset": {
+        "tag": "gtfs-RO-20261206-85825119",
+        "name": "gtfs-RO-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-RO-20261206-85825119/gtfs-RO-20261206.zip",
+        "sha256": "85825119dc84d4d153d24624a20996e1701638846e95c818c2a6912ec0034025",
+        "size_bytes": 3510265,
+        "retrieved_at": "2026-12-06T13:25:20.158983+00:00",
+        "source_url": "https://jbb.ghsq.de/gtfs/ro-railway.gtfs.zip",
+        "source_last_modified": "Fri, 04 Dec 2026 23:01:59 GMT",
+        "source_updated": null,
+        "zip_entries": 8,
+        "route_count": 2341,
+        "rail_route_count": 2341,
+        "service_start": "2025-12-14",
+        "service_end": "2027-12-11",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 2341,
+          "route_type_counts": {
+            "3": 192,
+            "106": 1927,
+            "103": 314,
+            "105": 50,
+            "102": 50
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "included_agency_ids": [],
+          "included_agency_names": [],
+          "trip_count": 3832,
+          "stop_count": 1660,
+          "stop_time_count": 55461
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 2341,
+            "route_type_counts": {
+              "3": 192,
+              "106": 1927,
+              "103": 314,
+              "105": 50,
+              "102": 50
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "included_agency_ids": [],
+            "included_agency_names": [],
+            "trip_count": 3832,
+            "stop_count": 1660,
+            "stop_time_count": 55461
+          }
+        }
+      },
+      "previous_release_asset": {
         "tag": "gtfs-RO-20261205-32e8307a",
         "name": "gtfs-RO-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-RO-20261205-32e8307a/gtfs-RO-20261205.zip",
@@ -908,13 +999,12 @@
           }
         }
       },
-      "previous_release_asset": null,
-      "sha256": "32e8307a92510f0a6057f7708498045c5128e54cb05159782dd063181710acdc",
-      "validated_at": "2026-12-05T13:18:45.915854+00:00",
+      "sha256": "85825119dc84d4d153d24624a20996e1701638846e95c818c2a6912ec0034025",
+      "validated_at": "2026-12-06T13:25:20.159008+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:18:45.915857+00:00",
+        "at": "2026-12-06T13:25:20.159011+00:00",
         "result": "published",
-        "sha256": "32e8307a92510f0a6057f7708498045c5128e54cb05159782dd063181710acdc"
+        "sha256": "85825119dc84d4d153d24624a20996e1701638846e95c818c2a6912ec0034025"
       }
     },
     {
@@ -935,7 +1025,7 @@
         "transform": "rail_only",
         "note": "Rechecked 3 December 2026: HŽPP's official timetable page was last changed 25 November and still states the 2025/26 timetable ends 12 December 2026. Transitland's latest captured official GTFS version (fetched 27 November) contains 143 routes and service dates 8 December 2025–13 December 2026; no 2026/27 replacement is visible. The Croatian Open Data Portal identifies the dataset as public and refreshes the source daily, but does not state a licence in its dataset metadata; the default CC BY policy must be checked against the current dataset terms. Do not publish until a refreshed feed, licence basis and at least 30 days of service validity are verified.",
         "min_service_days": 30,
-        "last_checked_at": "2026-12-05T13:18:58.818918+00:00"
+        "last_checked_at": "2026-12-06T13:25:30.019422+00:00"
       },
       "licence": {
         "name": "Creative Commons Attribution (CC BY), default data.gov.hr reuse licence",
@@ -948,9 +1038,9 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-05T13:18:58.818918+00:00",
+        "at": "2026-12-06T13:25:30.019422+00:00",
         "result": "failed",
-        "error": "GTFS has only 8 days of service remaining; at least 30 days are required before publication"
+        "error": "GTFS has only 7 days of service remaining; at least 30 days are required before publication"
       }
     },
     {
@@ -996,8 +1086,8 @@
         "max_download_bytes": 150000000,
         "transform": "rail_only",
         "note": "Official national GTFS includes scheduled rail and bus. Only rail routes, trips, stops and stop times are mirrored.",
-        "last_checked_at": "2026-12-05T13:19:07.331550+00:00",
-        "last_modified": "Sat, 05 Dec 2026 01:01:03 GMT",
+        "last_checked_at": "2026-12-06T13:25:36.842563+00:00",
+        "last_modified": "Sun, 06 Dec 2026 01:01:04 GMT",
         "check_interval_days": 1
       },
       "licence": {
@@ -1007,6 +1097,91 @@
       },
       "attribution": "Source: DUJPP – National Timetables (GTFS), Slovenia – CC BY-SA 4.0.",
       "release_asset": {
+        "tag": "gtfs-SI-20261206-5004c42e",
+        "name": "gtfs-SI-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-SI-20261206-5004c42e/gtfs-SI-20261206.zip",
+        "sha256": "5004c42e7801bf34572256b9694ebd945faaa7484f09d27a0a8f7203c2e4be03",
+        "size_bytes": 100234,
+        "retrieved_at": "2026-12-06T13:25:36.842529+00:00",
+        "source_url": "https://dujpp.si/gtfs/dujpp-ijpp.zip",
+        "source_last_modified": "Sun, 06 Dec 2026 01:01:04 GMT",
+        "source_updated": null,
+        "zip_entries": 8,
+        "route_count": 724,
+        "rail_route_count": 724,
+        "service_start": "2025-12-29",
+        "service_end": "2028-01-02",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 724,
+          "route_type_counts": {
+            "3": 1747,
+            "2": 724
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "included_agency_ids": [],
+          "included_agency_names": [],
+          "trip_count": 724,
+          "stop_count": 267,
+          "stop_time_count": 9617
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 724,
+            "route_type_counts": {
+              "3": 1747,
+              "2": 724
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "included_agency_ids": [],
+            "included_agency_names": [],
+            "trip_count": 724,
+            "stop_count": 267,
+            "stop_time_count": 9617
+          }
+        }
+      },
+      "previous_release_asset": {
         "tag": "gtfs-SI-20261205-ebbbe804",
         "name": "gtfs-SI-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-SI-20261205-ebbbe804/gtfs-SI-20261205.zip",
@@ -1091,97 +1266,12 @@
           }
         }
       },
-      "previous_release_asset": {
-        "tag": "gtfs-SI-20261204-1912da4e",
-        "name": "gtfs-SI-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-SI-20261204-1912da4e/gtfs-SI-20261204.zip",
-        "sha256": "1912da4e3fc11f8797faa79629a8514fcf27265dc63c763a1a07ab32ab4a31fd",
-        "size_bytes": 100268,
-        "retrieved_at": "2026-12-04T05:12:20.530763+00:00",
-        "source_url": "https://dujpp.si/gtfs/dujpp-ijpp.zip",
-        "source_last_modified": "Fri, 04 Dec 2026 01:01:03 GMT",
-        "source_updated": null,
-        "zip_entries": 8,
-        "route_count": 724,
-        "rail_route_count": 724,
-        "service_start": "2025-12-29",
-        "service_end": "2028-01-02",
-        "merge": null,
-        "rail_filter": {
-          "rail_route_count": 724,
-          "route_type_counts": {
-            "3": 1746,
-            "2": 724
-          },
-          "included_route_types": [
-            2,
-            100,
-            101,
-            102,
-            103,
-            104,
-            105,
-            106,
-            107,
-            108,
-            109,
-            110,
-            111,
-            112,
-            113,
-            114,
-            115,
-            116,
-            117
-          ],
-          "included_agency_ids": [],
-          "included_agency_names": [],
-          "trip_count": 724,
-          "stop_count": 267,
-          "stop_time_count": 9617
-        },
-        "transform_stats": {
-          "rail_filter": {
-            "rail_route_count": 724,
-            "route_type_counts": {
-              "3": 1746,
-              "2": 724
-            },
-            "included_route_types": [
-              2,
-              100,
-              101,
-              102,
-              103,
-              104,
-              105,
-              106,
-              107,
-              108,
-              109,
-              110,
-              111,
-              112,
-              113,
-              114,
-              115,
-              116,
-              117
-            ],
-            "included_agency_ids": [],
-            "included_agency_names": [],
-            "trip_count": 724,
-            "stop_count": 267,
-            "stop_time_count": 9617
-          }
-        }
-      },
-      "sha256": "ebbbe804c4a8d257030bf82b87955ed45665771f041d2061ac0ba5f27d62ae04",
-      "validated_at": "2026-12-05T13:19:07.331543+00:00",
+      "sha256": "5004c42e7801bf34572256b9694ebd945faaa7484f09d27a0a8f7203c2e4be03",
+      "validated_at": "2026-12-06T13:25:36.842556+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:19:07.331546+00:00",
+        "at": "2026-12-06T13:25:36.842559+00:00",
         "result": "published",
-        "sha256": "ebbbe804c4a8d257030bf82b87955ed45665771f041d2061ac0ba5f27d62ae04"
+        "sha256": "5004c42e7801bf34572256b9694ebd945faaa7484f09d27a0a8f7203c2e4be03"
       }
     },
     {
@@ -1201,7 +1291,7 @@
         "transform": "rail_only",
         "service_end": "2026-12-12",
         "note": "Current official ÖBB 2026 GTFS is valid through 12 December 2026. The 2027 MVO feed is identified as a broader next source, but it requires free manual registration and licence acceptance; see source.next_source. The current feed is automatically marked stale after expiry.",
-        "last_checked_at": "2026-12-05T13:22:24.439144+00:00",
+        "last_checked_at": "2026-12-06T13:27:56.199918+00:00",
         "last_modified": "Fri, 12 Dec 2025 09:02:01 GMT",
         "next_source": {
           "publisher": "Mobilitätsverbünde Österreich OG",
@@ -1280,9 +1370,9 @@
       "sha256": "d69f249d1c2489640f30280135bc36dfd895fda342211ea15e8f9e144bc64f85",
       "validated_at": "2026-12-02T17:02:20.794797+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:22:24.439144+00:00",
+        "at": "2026-12-06T13:27:56.199918+00:00",
         "result": "failed",
-        "error": "GTFS has only 7 days of service remaining; at least 30 days are required before publication"
+        "error": "GTFS has only 6 days of service remaining; at least 30 days are required before publication"
       }
     },
     {
@@ -1423,8 +1513,8 @@
         "min_service_days": 7,
         "check_interval_days": 1,
         "note": "Official PID GTFS feed, updated daily, covering all PID lines in Prague and its region, including trains. Only passenger rail services are retained by the rail-only filter. The publisher states that datasets downloaded directly from the PID website are CC BY; the feed is a 14-day preview and may omit information subject to stricter licences. Coverage is regional only and must not be presented as the whole Czech Republic.",
-        "last_checked_at": "2026-12-05T13:22:42.137894+00:00",
-        "last_modified": "Sat, 05 Dec 2026 03:12:14 GMT"
+        "last_checked_at": "2026-12-06T13:28:10.864769+00:00",
+        "last_modified": "Sun, 06 Dec 2026 03:11:03 GMT"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -1433,6 +1523,101 @@
       },
       "attribution": "Source: Pražská integrovaná doprava (PID) – PID GTFS timetable, CC BY 4.0. Modified by filtering the source GTFS to passenger rail services only. Coverage is Prague and the PID region, not all of Czechia.",
       "release_asset": {
+        "tag": "gtfs-CZ-20261206-44b1aa6c",
+        "name": "gtfs-CZ-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CZ-20261206-44b1aa6c/gtfs-CZ-20261206.zip",
+        "sha256": "44b1aa6c6acfb1922218fc976bcd5fde2dc3b77faf99ade9db6ab3ca7001e127",
+        "size_bytes": 1179001,
+        "retrieved_at": "2026-12-06T13:28:10.864734+00:00",
+        "source_url": "https://data.pid.cz/PID_GTFS.zip",
+        "source_last_modified": "Sun, 06 Dec 2026 03:11:03 GMT",
+        "source_updated": null,
+        "zip_entries": 9,
+        "route_count": 97,
+        "rail_route_count": 97,
+        "service_start": "2025-12-13",
+        "service_end": "2027-12-11",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 97,
+          "route_type_counts": {
+            "1": 3,
+            "0": 38,
+            "7": 1,
+            "11": 5,
+            "3": 729,
+            "4": 2,
+            "2": 97
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "included_agency_ids": [],
+          "included_agency_names": [],
+          "trip_count": 9089,
+          "stop_count": 1044,
+          "stop_time_count": 150823
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 97,
+            "route_type_counts": {
+              "1": 3,
+              "0": 38,
+              "7": 1,
+              "11": 5,
+              "3": 729,
+              "4": 2,
+              "2": 97
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "included_agency_ids": [],
+            "included_agency_names": [],
+            "trip_count": 9089,
+            "stop_count": 1044,
+            "stop_time_count": 150823
+          }
+        }
+      },
+      "previous_release_asset": {
         "tag": "gtfs-CZ-20261205-c907defa",
         "name": "gtfs-CZ-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CZ-20261205-c907defa/gtfs-CZ-20261205.zip",
@@ -1527,107 +1712,12 @@
           }
         }
       },
-      "previous_release_asset": {
-        "tag": "gtfs-CZ-20261203-248d2172",
-        "name": "gtfs-CZ-20261203.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CZ-20261203-248d2172/gtfs-CZ-20261203.zip",
-        "sha256": "248d2172f2076ca9ac5f960123c67c9530a3ef90582d24f5a7f85664fdb584cf",
-        "size_bytes": 1181811,
-        "retrieved_at": "2026-12-03T08:09:14.634740+00:00",
-        "source_url": "https://data.pid.cz/PID_GTFS.zip",
-        "source_last_modified": "Thu, 03 Dec 2026 03:10:42 GMT",
-        "source_updated": null,
-        "zip_entries": 9,
-        "route_count": 97,
-        "rail_route_count": 97,
-        "service_start": "2025-12-13",
-        "service_end": "2027-12-11",
-        "merge": null,
-        "rail_filter": {
-          "rail_route_count": 97,
-          "route_type_counts": {
-            "0": 37,
-            "1": 3,
-            "2": 97,
-            "3": 730,
-            "4": 2,
-            "7": 1,
-            "11": 5
-          },
-          "included_route_types": [
-            2,
-            100,
-            101,
-            102,
-            103,
-            104,
-            105,
-            106,
-            107,
-            108,
-            109,
-            110,
-            111,
-            112,
-            113,
-            114,
-            115,
-            116,
-            117
-          ],
-          "included_agency_ids": [],
-          "included_agency_names": [],
-          "trip_count": 9109,
-          "stop_count": 1044,
-          "stop_time_count": 151361
-        },
-        "transform_stats": {
-          "rail_filter": {
-            "rail_route_count": 97,
-            "route_type_counts": {
-              "0": 37,
-              "1": 3,
-              "2": 97,
-              "3": 730,
-              "4": 2,
-              "7": 1,
-              "11": 5
-            },
-            "included_route_types": [
-              2,
-              100,
-              101,
-              102,
-              103,
-              104,
-              105,
-              106,
-              107,
-              108,
-              109,
-              110,
-              111,
-              112,
-              113,
-              114,
-              115,
-              116,
-              117
-            ],
-            "included_agency_ids": [],
-            "included_agency_names": [],
-            "trip_count": 9109,
-            "stop_count": 1044,
-            "stop_time_count": 151361
-          }
-        }
-      },
-      "sha256": "c907defaeb8509cca9c72e9ca56d0f8aa40aee21724ab046d39d2cb5288a0d48",
-      "validated_at": "2026-12-05T13:22:42.137886+00:00",
+      "sha256": "44b1aa6c6acfb1922218fc976bcd5fde2dc3b77faf99ade9db6ab3ca7001e127",
+      "validated_at": "2026-12-06T13:28:10.864762+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:22:42.137890+00:00",
+        "at": "2026-12-06T13:28:10.864765+00:00",
         "result": "published",
-        "sha256": "c907defaeb8509cca9c72e9ca56d0f8aa40aee21724ab046d39d2cb5288a0d48"
+        "sha256": "44b1aa6c6acfb1922218fc976bcd5fde2dc3b77faf99ade9db6ab3ca7001e127"
       }
     },
     {
@@ -1662,11 +1752,11 @@
         "min_service_days": 30,
         "transform": "rail_only",
         "note": "Official SBB/SKI national GTFS timetable. File-based open data may be downloaded free without registration, transformed and republished; attribution must identify opentransportdata.swiss and raw data must be refreshed at the source's semiweekly cadence. The resolver uses the official CKAN API at ckan.opendata.swiss (not the blocked opendata.swiss or data.opentransportdata.swiss API hosts) and switches to the 2027 timetable within 30 days of its 13 December 2026 effective date. The 2027 GTFS is already officially published and covers 13 December 2026 through 11 December 2027. Only passenger rail routes are retained; buses, trams, metro, boats and cableways are excluded.",
-        "last_checked_at": "2026-12-02T21:17:11.205906+00:00",
-        "last_modified": "Mon, 30 Nov 2026 07:31:44 GMT",
-        "source_updated": "2026-11-30T08:04:21.978208",
+        "last_checked_at": "2026-12-06T13:29:46.846704+00:00",
+        "last_modified": "Thu, 03 Dec 2026 08:30:29 GMT",
+        "source_updated": "2026-12-04T08:06:12.143331",
         "selected_timetable": "Timetable 2027",
-        "selected_resource_date": "20261129"
+        "selected_resource_date": "20261202"
       },
       "licence": {
         "name": "opentransportdata.swiss General Terms and Conditions of Use (file-based open data)",
@@ -1675,6 +1765,133 @@
       },
       "attribution": "Source: opentransportdata.swiss – Business office SKI, on behalf of the Swiss Federal Office of Transport (FOT). Adapted by Al Hathaway by filtering the national GTFS to passenger rail services.",
       "release_asset": {
+        "tag": "gtfs-CH-20261206-bb215fe0",
+        "name": "gtfs-CH-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CH-20261206-bb215fe0/gtfs-CH-20261206.zip",
+        "sha256": "bb215fe0347ea6783dddad2db9862b8d270c74c32aafdd0c6a3760223f5eecb7",
+        "size_bytes": 12968732,
+        "retrieved_at": "2026-12-06T13:29:46.846671+00:00",
+        "source_url": "https://83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com/dx-omd-prod/resources/e93d2bc1-9f11-44dc-a159-fe303112879d/gtfs_fp2027_20261202.zip?response-content-disposition=attachment%3B%20filename%3Dgtfs_fp2027_20261202.zip&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=9bd93e9511bb186699e38b472e825929%2F20261206%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261206T132812Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host&X-Amz-Signature=ff1abc68d29c0d9db81329fc3bbcc39c4d099494e785fc5c3253a6c2a05685b7",
+        "source_last_modified": "Thu, 03 Dec 2026 08:30:29 GMT",
+        "source_updated": "2026-12-04T08:06:12.143331",
+        "zip_entries": 10,
+        "route_count": 725,
+        "rail_route_count": 725,
+        "service_start": "2026-12-13",
+        "service_end": "2027-12-11",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 725,
+          "route_type_counts": {
+            "109": 181,
+            "106": 351,
+            "900": 46,
+            "102": 42,
+            "103": 45,
+            "101": 42,
+            "117": 38,
+            "107": 10,
+            "105": 3,
+            "100": 1,
+            "401": 2,
+            "715": 83,
+            "700": 2895,
+            "1500": 6,
+            "702": 12,
+            "705": 202,
+            "202": 1,
+            "710": 2,
+            "1400": 54,
+            "1300": 302,
+            "1303": 2,
+            "116": 12,
+            "1000": 63
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "included_agency_ids": [],
+          "included_agency_names": [],
+          "trip_count": 96932,
+          "stop_count": 8427,
+          "stop_time_count": 1099992
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 725,
+            "route_type_counts": {
+              "109": 181,
+              "106": 351,
+              "900": 46,
+              "102": 42,
+              "103": 45,
+              "101": 42,
+              "117": 38,
+              "107": 10,
+              "105": 3,
+              "100": 1,
+              "401": 2,
+              "715": 83,
+              "700": 2895,
+              "1500": 6,
+              "702": 12,
+              "705": 202,
+              "202": 1,
+              "710": 2,
+              "1400": 54,
+              "1300": 302,
+              "1303": 2,
+              "116": 12,
+              "1000": 63
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "included_agency_ids": [],
+            "included_agency_names": [],
+            "trip_count": 96932,
+            "stop_count": 8427,
+            "stop_time_count": 1099992
+          }
+        }
+      },
+      "previous_release_asset": {
         "tag": "gtfs-CH-20261202-43e6909b",
         "name": "gtfs-CH-20261202.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CH-20261202-43e6909b/gtfs-CH-20261202.zip",
@@ -1801,13 +2018,12 @@
           }
         }
       },
-      "previous_release_asset": null,
-      "sha256": "43e6909ba427a4f7f721621c07b315d4db15fefe01338399cf7e3269b04dbfdc",
-      "validated_at": "2026-12-02T21:17:11.205899+00:00",
+      "sha256": "bb215fe0347ea6783dddad2db9862b8d270c74c32aafdd0c6a3760223f5eecb7",
+      "validated_at": "2026-12-06T13:29:46.846697+00:00",
       "last_attempt": {
-        "at": "2026-12-02T21:17:11.205902+00:00",
+        "at": "2026-12-06T13:29:46.846700+00:00",
         "result": "published",
-        "sha256": "43e6909ba427a4f7f721621c07b315d4db15fefe01338399cf7e3269b04dbfdc"
+        "sha256": "bb215fe0347ea6783dddad2db9862b8d270c74c32aafdd0c6a3760223f5eecb7"
       }
     },
     {
@@ -1826,8 +2042,8 @@
         "max_download_bytes": 300000000,
         "transform": "rail_only",
         "note": "National multimodal NTA GTFS is licensed CC BY 4.0. The railway timetable is extracted from the national feed.",
-        "last_checked_at": "2026-12-05T13:23:43.568090+00:00",
-        "last_modified": "Fri, 04 Dec 2026 23:27:36 GMT",
+        "last_checked_at": "2026-12-06T13:30:34.969918+00:00",
+        "last_modified": "Sat, 05 Dec 2026 23:26:55 GMT",
         "check_interval_days": 1
       },
       "licence": {
@@ -1837,6 +2053,93 @@
       },
       "attribution": "Source: National Transport Authority / Transport for Ireland – GTFS – CC BY 4.0.",
       "release_asset": {
+        "tag": "gtfs-IE-20261206-c63c75c9",
+        "name": "gtfs-IE-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-IE-20261206-c63c75c9/gtfs-IE-20261206.zip",
+        "sha256": "c63c75c95c1ba567fe5f6153ce2c074b0d4bce83401ca9428c18d9957ff702f1",
+        "size_bytes": 615502,
+        "retrieved_at": "2026-12-06T13:30:34.969884+00:00",
+        "source_url": "https://www.transportforireland.ie/transitData/Data/GTFS_All.zip",
+        "source_last_modified": "Sat, 05 Dec 2026 23:26:55 GMT",
+        "source_updated": null,
+        "zip_entries": 8,
+        "route_count": 36,
+        "rail_route_count": 36,
+        "service_start": "2026-12-04",
+        "service_end": "2027-12-05",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 36,
+          "route_type_counts": {
+            "3": 793,
+            "0": 2,
+            "2": 36
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "included_agency_ids": [],
+          "included_agency_names": [],
+          "trip_count": 6008,
+          "stop_count": 152,
+          "stop_time_count": 86116
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 36,
+            "route_type_counts": {
+              "3": 793,
+              "0": 2,
+              "2": 36
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "included_agency_ids": [],
+            "included_agency_names": [],
+            "trip_count": 6008,
+            "stop_count": 152,
+            "stop_time_count": 86116
+          }
+        }
+      },
+      "previous_release_asset": {
         "tag": "gtfs-IE-20261205-6a68c37c",
         "name": "gtfs-IE-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-IE-20261205-6a68c37c/gtfs-IE-20261205.zip",
@@ -1923,99 +2226,12 @@
           }
         }
       },
-      "previous_release_asset": {
-        "tag": "gtfs-IE-20261204-edd7d18c",
-        "name": "gtfs-IE-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-IE-20261204-edd7d18c/gtfs-IE-20261204.zip",
-        "sha256": "edd7d18c977053353fb1f9c1162cd730e85ecf4ffbd3824d9a9b06892bd9a76e",
-        "size_bytes": 625430,
-        "retrieved_at": "2026-12-04T05:15:50.787307+00:00",
-        "source_url": "https://www.transportforireland.ie/transitData/Data/GTFS_All.zip",
-        "source_last_modified": "Thu, 03 Dec 2026 23:34:19 GMT",
-        "source_updated": null,
-        "zip_entries": 8,
-        "route_count": 36,
-        "rail_route_count": 36,
-        "service_start": "2026-12-02",
-        "service_end": "2027-12-03",
-        "merge": null,
-        "rail_filter": {
-          "rail_route_count": 36,
-          "route_type_counts": {
-            "3": 793,
-            "0": 2,
-            "2": 36
-          },
-          "included_route_types": [
-            2,
-            100,
-            101,
-            102,
-            103,
-            104,
-            105,
-            106,
-            107,
-            108,
-            109,
-            110,
-            111,
-            112,
-            113,
-            114,
-            115,
-            116,
-            117
-          ],
-          "included_agency_ids": [],
-          "included_agency_names": [],
-          "trip_count": 6117,
-          "stop_count": 152,
-          "stop_time_count": 87180
-        },
-        "transform_stats": {
-          "rail_filter": {
-            "rail_route_count": 36,
-            "route_type_counts": {
-              "3": 793,
-              "0": 2,
-              "2": 36
-            },
-            "included_route_types": [
-              2,
-              100,
-              101,
-              102,
-              103,
-              104,
-              105,
-              106,
-              107,
-              108,
-              109,
-              110,
-              111,
-              112,
-              113,
-              114,
-              115,
-              116,
-              117
-            ],
-            "included_agency_ids": [],
-            "included_agency_names": [],
-            "trip_count": 6117,
-            "stop_count": 152,
-            "stop_time_count": 87180
-          }
-        }
-      },
-      "sha256": "6a68c37cc71c59db6ce89e595e369dcea27a7f6cf51cc5687b5aba2e169775e7",
-      "validated_at": "2026-12-05T13:23:43.568083+00:00",
+      "sha256": "c63c75c95c1ba567fe5f6153ce2c074b0d4bce83401ca9428c18d9957ff702f1",
+      "validated_at": "2026-12-06T13:30:34.969911+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:23:43.568086+00:00",
+        "at": "2026-12-06T13:30:34.969914+00:00",
         "result": "published",
-        "sha256": "6a68c37cc71c59db6ce89e595e369dcea27a7f6cf51cc5687b5aba2e169775e7"
+        "sha256": "c63c75c95c1ba567fe5f6153ce2c074b0d4bce83401ca9428c18d9957ff702f1"
       }
     },
     {
@@ -2033,7 +2249,7 @@
         "timezone": "Europe/Warsaw",
         "max_download_bytes": 600000000,
         "note": "Unified rail-only feed is over 300 MB. Preserve attributions.txt and show source attribution for PKP PLK and the GTFS producer.",
-        "last_checked_at": "2026-12-05T13:24:38.466852+00:00",
+        "last_checked_at": "2026-12-06T13:31:07.381005+00:00",
         "last_modified": "Fri, 04 Dec 2026 03:45:04 GMT",
         "check_interval_days": 1
       },
@@ -2082,7 +2298,7 @@
       "sha256": "3cd5d8847e1fec82db18b207b12a68b6508a17a796c3dcb2bee984dbe993f0e9",
       "validated_at": "2026-12-04T05:16:45.152904+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:24:38.466835+00:00",
+        "at": "2026-12-06T13:31:07.380986+00:00",
         "result": "unchanged",
         "sha256": "3cd5d8847e1fec82db18b207b12a68b6508a17a796c3dcb2bee984dbe993f0e9"
       }
@@ -2102,8 +2318,8 @@
         "timezone": "Europe/Madrid",
         "max_download_bytes": 100000000,
         "note": "Feed covers high-speed, long-distance and medium-distance trains only. Validate the service dates and keep the required Renfe / MITRAMS attribution.",
-        "last_checked_at": "2026-12-05T13:24:45.432451+00:00",
-        "last_modified": "Sat, 05 Dec 2026 00:16:50 GMT",
+        "last_checked_at": "2026-12-06T13:31:11.518544+00:00",
+        "last_modified": "Sun, 06 Dec 2026 00:04:47 GMT",
         "check_interval_days": 1
       },
       "licence": {
@@ -2113,6 +2329,25 @@
       },
       "attribution": "Powered by MITRAMS – Source: Renfe-Operadora. https://www.transportes.gob.es/",
       "release_asset": {
+        "tag": "gtfs-ES-20261206-e8d6458b",
+        "name": "gtfs-ES-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-ES-20261206-e8d6458b/gtfs-ES-20261206.zip",
+        "sha256": "e8d6458b1d43de9ed6ef100828aef21a563442afa9003ae7f2467da47eb047dc",
+        "size_bytes": 757892,
+        "retrieved_at": "2026-12-06T13:31:11.518511+00:00",
+        "source_url": "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip",
+        "source_last_modified": "Sun, 06 Dec 2026 00:04:47 GMT",
+        "source_updated": null,
+        "zip_entries": 7,
+        "route_count": 683,
+        "rail_route_count": 683,
+        "service_start": "2026-11-30",
+        "service_end": "2027-09-29",
+        "merge": null,
+        "rail_filter": {},
+        "transform_stats": {}
+      },
+      "previous_release_asset": {
         "tag": "gtfs-ES-20261205-90b95a82",
         "name": "gtfs-ES-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-ES-20261205-90b95a82/gtfs-ES-20261205.zip",
@@ -2131,31 +2366,12 @@
         "rail_filter": {},
         "transform_stats": {}
       },
-      "previous_release_asset": {
-        "tag": "gtfs-ES-20261204-c5400bc8",
-        "name": "gtfs-ES-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-ES-20261204-c5400bc8/gtfs-ES-20261204.zip",
-        "sha256": "c5400bc8224b6a21c736a6dc755dfdaa1d28a30426d552cb07abb768f078213f",
-        "size_bytes": 758659,
-        "retrieved_at": "2026-12-04T05:16:50.145405+00:00",
-        "source_url": "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip",
-        "source_last_modified": "Fri, 04 Dec 2026 00:14:11 GMT",
-        "source_updated": null,
-        "zip_entries": 7,
-        "route_count": 681,
-        "rail_route_count": 681,
-        "service_start": "2026-11-30",
-        "service_end": "2027-09-29",
-        "merge": null,
-        "rail_filter": {},
-        "transform_stats": {}
-      },
-      "sha256": "90b95a82d985acf3c8813c678caee17ebe6c8f12fda984a40abeedfdd10d50d3",
-      "validated_at": "2026-12-05T13:24:45.432445+00:00",
+      "sha256": "e8d6458b1d43de9ed6ef100828aef21a563442afa9003ae7f2467da47eb047dc",
+      "validated_at": "2026-12-06T13:31:11.518538+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:24:45.432448+00:00",
+        "at": "2026-12-06T13:31:11.518541+00:00",
         "result": "published",
-        "sha256": "90b95a82d985acf3c8813c678caee17ebe6c8f12fda984a40abeedfdd10d50d3"
+        "sha256": "e8d6458b1d43de9ed6ef100828aef21a563442afa9003ae7f2467da47eb047dc"
       }
     },
     {
@@ -2177,7 +2393,7 @@
         "max_download_bytes": 25000000,
         "transform": "rail_only",
         "note": "The two free GTFS.DE feeds cover national long-distance rail and regional rail separately. They are published under CC BY 4.0. The source pages state that the feeds are generated from the DELFI NeTEx dataset and do not guarantee completeness or correctness. Merge the two rail feeds, deduplicate identical stops, namespace source-specific IDs, then retain passenger rail route types only.",
-        "last_checked_at": "2026-12-05T13:25:27.398045+00:00",
+        "last_checked_at": "2026-12-06T13:31:46.994703+00:00",
         "last_modified": "Sat, 05 Dec 2026 02:43:24 GMT; Sat, 05 Dec 2026 02:43:56 GMT",
         "check_interval_days": 1
       },
@@ -2188,6 +2404,116 @@
       },
       "attribution": "Timetable data: DELFI e.V., distributed via GTFS.DE; CC BY 4.0. Source ZIP attributions (including OpenStreetMap contributors) are retained. Adapted by merging long-distance and regional rail GTFS and filtering to passenger rail services.",
       "release_asset": {
+        "tag": "gtfs-DE-20261206-4c9b6b82",
+        "name": "gtfs-DE-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-DE-20261206-4c9b6b82/gtfs-DE-20261206.zip",
+        "sha256": "4c9b6b821002a062971e224028c875e34fc357aecc032ec3d7744c961f4d757e",
+        "size_bytes": 16275816,
+        "retrieved_at": "2026-12-06T13:31:46.994668+00:00",
+        "source_url": "https://download.gtfs.de/germany/fv_free/latest.zip; https://download.gtfs.de/germany/rv_free/latest.zip",
+        "source_last_modified": "Sat, 05 Dec 2026 02:43:24 GMT; Sat, 05 Dec 2026 02:43:56 GMT",
+        "source_updated": null,
+        "zip_entries": 8,
+        "route_count": 1160,
+        "rail_route_count": 1160,
+        "service_start": "2026-12-05",
+        "service_end": "2027-01-04",
+        "merge": {
+          "input_feeds": 2,
+          "deduplicated_stop_rows": 820,
+          "rows_by_table": {
+            "agency.txt": 242,
+            "stops.txt": 17996,
+            "routes.txt": 1160,
+            "trips.txt": 146684,
+            "stop_times.txt": 2209880,
+            "calendar.txt": 3079,
+            "calendar_dates.txt": 4299,
+            "attributions.txt": 6
+          }
+        },
+        "rail_filter": {
+          "rail_route_count": 1160,
+          "route_type_counts": {
+            "2": 1160
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "included_agency_ids": [],
+          "included_agency_names": [],
+          "trip_count": 146684,
+          "stop_count": 17996,
+          "stop_time_count": 2209880
+        },
+        "transform_stats": {
+          "merge": {
+            "input_feeds": 2,
+            "deduplicated_stop_rows": 820,
+            "rows_by_table": {
+              "agency.txt": 242,
+              "stops.txt": 17996,
+              "routes.txt": 1160,
+              "trips.txt": 146684,
+              "stop_times.txt": 2209880,
+              "calendar.txt": 3079,
+              "calendar_dates.txt": 4299,
+              "attributions.txt": 6
+            }
+          },
+          "rail_filter": {
+            "rail_route_count": 1160,
+            "route_type_counts": {
+              "2": 1160
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "included_agency_ids": [],
+            "included_agency_names": [],
+            "trip_count": 146684,
+            "stop_count": 17996,
+            "stop_time_count": 2209880
+          }
+        }
+      },
+      "previous_release_asset": {
         "tag": "gtfs-DE-20261205-7a555965",
         "name": "gtfs-DE-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-DE-20261205-7a555965/gtfs-DE-20261205.zip",
@@ -2297,39 +2623,88 @@
           }
         }
       },
-      "previous_release_asset": {
-        "tag": "gtfs-DE-20261204-fc28299b",
-        "name": "gtfs-DE-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-DE-20261204-fc28299b/gtfs-DE-20261204.zip",
-        "sha256": "fc28299b51715313f567cb2f3abc59c9fef705cd6e7050b3c2cc366567cd7377",
-        "size_bytes": 15958167,
-        "retrieved_at": "2026-12-04T05:17:22.466094+00:00",
-        "source_url": "https://download.gtfs.de/germany/fv_free/latest.zip; https://download.gtfs.de/germany/rv_free/latest.zip",
-        "source_last_modified": "Sat, 28 Nov 2026 02:37:41 GMT; Sat, 28 Nov 2026 02:38:13 GMT",
+      "sha256": "4c9b6b821002a062971e224028c875e34fc357aecc032ec3d7744c961f4d757e",
+      "validated_at": "2026-12-06T13:31:46.994696+00:00",
+      "last_attempt": {
+        "at": "2026-12-06T13:31:46.994699+00:00",
+        "result": "published",
+        "sha256": "4c9b6b821002a062971e224028c875e34fc357aecc032ec3d7744c961f4d757e"
+      }
+    },
+    {
+      "country_code": "NO",
+      "country_name": "Norway",
+      "status": "published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Entur national multimodal timetable data, filtered to passenger rail services only.",
+      "source": {
+        "publisher": "Entur AS",
+        "page_url": "https://developer.entur.no/open-data/timetable",
+        "download_url": "https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily",
+        "timezone": "Europe/Oslo",
+        "max_download_bytes": 600000000,
+        "check_interval_days": 1,
+        "transform": "rail_only",
+        "note": "Official Entur national aggregated GTFS. The source contains multiple transport modes; only standard and extended rail routes are retained. Entur recommends no more than one download per 24 hours, enforced by check_interval_days=1. The source archive was listed at approximately 532 MB zipped when checked on 1 December 2026.",
+        "last_checked_at": "2026-12-06T13:32:48.866074+00:00",
+        "last_modified": "Sun, 06 Dec 2026 12:28:40 GMT"
+      },
+      "licence": {
+        "name": "Norwegian Licence for Open Government Data (NLOD)",
+        "identifier": "NLOD",
+        "url": "https://data.norge.no/nlod/en/2.0/"
+      },
+      "attribution": "Data made available by Entur. Contains data under the Norwegian licence for Open Government data (NLOD) distributed by Entur.",
+      "release_asset": {
+        "tag": "gtfs-NO-20261206-82bd6186",
+        "name": "gtfs-NO-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NO-20261206-82bd6186/gtfs-NO-20261206.zip",
+        "sha256": "82bd618612a247ffe4644ecb3bc8851fb16fde57e72337e2d5b7c27f67f3d90b",
+        "size_bytes": 1731196,
+        "retrieved_at": "2026-12-06T13:32:48.866042+00:00",
+        "source_url": "https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs.zip",
+        "source_last_modified": "Sun, 06 Dec 2026 12:28:40 GMT",
         "source_updated": null,
-        "zip_entries": 8,
-        "route_count": 1159,
-        "rail_route_count": 1159,
-        "service_start": "2026-11-28",
-        "service_end": "2026-12-28",
-        "merge": {
-          "input_feeds": 2,
-          "deduplicated_stop_rows": 811,
-          "rows_by_table": {
-            "agency.txt": 243,
-            "stops.txt": 17940,
-            "routes.txt": 1159,
-            "trips.txt": 147050,
-            "stop_times.txt": 2156019,
-            "calendar.txt": 3308,
-            "calendar_dates.txt": 4501,
-            "attributions.txt": 6
-          }
-        },
+        "zip_entries": 9,
+        "route_count": 50,
+        "rail_route_count": 50,
+        "service_start": "2025-10-31",
+        "service_end": "2027-12-01",
+        "merge": null,
         "rail_filter": {
-          "rail_route_count": 1159,
+          "rail_route_count": 50,
           "route_type_counts": {
-            "2": 1159
+            "701": 238,
+            "704": 1915,
+            "712": 1294,
+            "1014": 62,
+            "1004": 136,
+            "705": 62,
+            "700": 30,
+            "1013": 2,
+            "902": 7,
+            "1102": 106,
+            "201": 6,
+            "202": 43,
+            "1008": 41,
+            "702": 30,
+            "1001": 8,
+            "101": 2,
+            "100": 40,
+            "200": 1,
+            "1002": 2,
+            "711": 10,
+            "710": 1,
+            "401": 5,
+            "106": 3,
+            "714": 1,
+            "105": 3,
+            "102": 2,
+            "901": 2,
+            "1300": 2,
+            "1015": 1
           },
           "included_route_types": [
             2,
@@ -2354,29 +2729,43 @@
           ],
           "included_agency_ids": [],
           "included_agency_names": [],
-          "trip_count": 147050,
-          "stop_count": 17940,
-          "stop_time_count": 2156019
+          "trip_count": 27208,
+          "stop_count": 1715,
+          "stop_time_count": 236513
         },
         "transform_stats": {
-          "merge": {
-            "input_feeds": 2,
-            "deduplicated_stop_rows": 811,
-            "rows_by_table": {
-              "agency.txt": 243,
-              "stops.txt": 17940,
-              "routes.txt": 1159,
-              "trips.txt": 147050,
-              "stop_times.txt": 2156019,
-              "calendar.txt": 3308,
-              "calendar_dates.txt": 4501,
-              "attributions.txt": 6
-            }
-          },
           "rail_filter": {
-            "rail_route_count": 1159,
+            "rail_route_count": 50,
             "route_type_counts": {
-              "2": 1159
+              "701": 238,
+              "704": 1915,
+              "712": 1294,
+              "1014": 62,
+              "1004": 136,
+              "705": 62,
+              "700": 30,
+              "1013": 2,
+              "902": 7,
+              "1102": 106,
+              "201": 6,
+              "202": 43,
+              "1008": 41,
+              "702": 30,
+              "1001": 8,
+              "101": 2,
+              "100": 40,
+              "200": 1,
+              "1002": 2,
+              "711": 10,
+              "710": 1,
+              "401": 5,
+              "106": 3,
+              "714": 1,
+              "105": 3,
+              "102": 2,
+              "901": 2,
+              "1300": 2,
+              "1015": 1
             },
             "included_route_types": [
               2,
@@ -2401,47 +2790,13 @@
             ],
             "included_agency_ids": [],
             "included_agency_names": [],
-            "trip_count": 147050,
-            "stop_count": 17940,
-            "stop_time_count": 2156019
+            "trip_count": 27208,
+            "stop_count": 1715,
+            "stop_time_count": 236513
           }
         }
       },
-      "sha256": "7a5559659f919c74d0932a1445be8841ad3dd6a0f6244cfe55671323d9ba2cac",
-      "validated_at": "2026-12-05T13:25:27.398039+00:00",
-      "last_attempt": {
-        "at": "2026-12-05T13:25:27.398042+00:00",
-        "result": "published",
-        "sha256": "7a5559659f919c74d0932a1445be8841ad3dd6a0f6244cfe55671323d9ba2cac"
-      }
-    },
-    {
-      "country_code": "NO",
-      "country_name": "Norway",
-      "status": "published",
-      "enabled_for_mirroring": true,
-      "transport_scope": "Entur national multimodal timetable data, filtered to passenger rail services only.",
-      "source": {
-        "publisher": "Entur AS",
-        "page_url": "https://developer.entur.no/open-data/timetable",
-        "download_url": "https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs.zip",
-        "format": "GTFS static ZIP",
-        "update_frequency": "daily",
-        "timezone": "Europe/Oslo",
-        "max_download_bytes": 600000000,
-        "check_interval_days": 1,
-        "transform": "rail_only",
-        "note": "Official Entur national aggregated GTFS. The source contains multiple transport modes; only standard and extended rail routes are retained. Entur recommends no more than one download per 24 hours, enforced by check_interval_days=1. The source archive was listed at approximately 532 MB zipped when checked on 1 December 2026.",
-        "last_checked_at": "2026-12-05T13:26:46.588733+00:00",
-        "last_modified": "Sat, 05 Dec 2026 12:28:38 GMT"
-      },
-      "licence": {
-        "name": "Norwegian Licence for Open Government Data (NLOD)",
-        "identifier": "NLOD",
-        "url": "https://data.norge.no/nlod/en/2.0/"
-      },
-      "attribution": "Data made available by Entur. Contains data under the Norwegian licence for Open Government data (NLOD) distributed by Entur.",
-      "release_asset": {
+      "previous_release_asset": {
         "tag": "gtfs-NO-20261205-f0e44a65",
         "name": "gtfs-NO-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NO-20261205-f0e44a65/gtfs-NO-20261205.zip",
@@ -2580,151 +2935,12 @@
           }
         }
       },
-      "previous_release_asset": {
-        "tag": "gtfs-NO-20261204-3ac415b9",
-        "name": "gtfs-NO-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NO-20261204-3ac415b9/gtfs-NO-20261204.zip",
-        "sha256": "3ac415b998818d16b6d6f845e25e1a831ba3bcf903c203b56b1075e218cf3f89",
-        "size_bytes": 1715383,
-        "retrieved_at": "2026-12-04T05:18:17.033217+00:00",
-        "source_url": "https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs.zip",
-        "source_last_modified": "Fri, 04 Dec 2026 04:27:55 GMT",
-        "source_updated": null,
-        "zip_entries": 9,
-        "route_count": 50,
-        "rail_route_count": 50,
-        "service_start": "2025-10-31",
-        "service_end": "2027-12-01",
-        "merge": null,
-        "rail_filter": {
-          "rail_route_count": 50,
-          "route_type_counts": {
-            "701": 238,
-            "704": 1915,
-            "712": 1294,
-            "1014": 62,
-            "1004": 136,
-            "705": 62,
-            "700": 30,
-            "1013": 2,
-            "902": 7,
-            "1102": 108,
-            "201": 6,
-            "202": 43,
-            "1008": 41,
-            "702": 30,
-            "1001": 8,
-            "101": 2,
-            "100": 40,
-            "200": 1,
-            "1002": 2,
-            "711": 10,
-            "710": 1,
-            "401": 5,
-            "106": 3,
-            "714": 1,
-            "105": 3,
-            "102": 2,
-            "901": 2,
-            "1300": 2,
-            "1015": 1
-          },
-          "included_route_types": [
-            2,
-            100,
-            101,
-            102,
-            103,
-            104,
-            105,
-            106,
-            107,
-            108,
-            109,
-            110,
-            111,
-            112,
-            113,
-            114,
-            115,
-            116,
-            117
-          ],
-          "included_agency_ids": [],
-          "included_agency_names": [],
-          "trip_count": 27072,
-          "stop_count": 1547,
-          "stop_time_count": 242140
-        },
-        "transform_stats": {
-          "rail_filter": {
-            "rail_route_count": 50,
-            "route_type_counts": {
-              "701": 238,
-              "704": 1915,
-              "712": 1294,
-              "1014": 62,
-              "1004": 136,
-              "705": 62,
-              "700": 30,
-              "1013": 2,
-              "902": 7,
-              "1102": 108,
-              "201": 6,
-              "202": 43,
-              "1008": 41,
-              "702": 30,
-              "1001": 8,
-              "101": 2,
-              "100": 40,
-              "200": 1,
-              "1002": 2,
-              "711": 10,
-              "710": 1,
-              "401": 5,
-              "106": 3,
-              "714": 1,
-              "105": 3,
-              "102": 2,
-              "901": 2,
-              "1300": 2,
-              "1015": 1
-            },
-            "included_route_types": [
-              2,
-              100,
-              101,
-              102,
-              103,
-              104,
-              105,
-              106,
-              107,
-              108,
-              109,
-              110,
-              111,
-              112,
-              113,
-              114,
-              115,
-              116,
-              117
-            ],
-            "included_agency_ids": [],
-            "included_agency_names": [],
-            "trip_count": 27072,
-            "stop_count": 1547,
-            "stop_time_count": 242140
-          }
-        }
-      },
-      "sha256": "f0e44a65c7cbbf0bb958cebdcdfb93935530c02f09b1650d8055ccd237499b0a",
-      "validated_at": "2026-12-05T13:26:46.588726+00:00",
+      "sha256": "82bd618612a247ffe4644ecb3bc8851fb16fde57e72337e2d5b7c27f67f3d90b",
+      "validated_at": "2026-12-06T13:32:48.866068+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:26:46.588729+00:00",
+        "at": "2026-12-06T13:32:48.866070+00:00",
         "result": "published",
-        "sha256": "f0e44a65c7cbbf0bb958cebdcdfb93935530c02f09b1650d8055ccd237499b0a"
+        "sha256": "82bd618612a247ffe4644ecb3bc8851fb16fde57e72337e2d5b7c27f67f3d90b"
       }
     },
     {
@@ -2967,7 +3183,7 @@
         "check_interval_days": 1,
         "source_updated": "2026-06-30",
         "note": "Official regional dataset for Trenord and Malpensa Express. The current independently validated feed version covers 26 July 2026 through 12 December 2026 and is too close to expiry for publication under the 30-day safety rule. The pipeline checks daily for the next timetable version. Coverage is Lombardia only, not all of Italy. Only passenger rail routes are retained; any bus services in the source are excluded.",
-        "last_checked_at": "2026-12-05T13:26:51.862776+00:00"
+        "last_checked_at": "2026-12-06T13:32:53.087543+00:00"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -2980,9 +3196,9 @@
       "sha256": null,
       "validated_at": null,
       "last_attempt": {
-        "at": "2026-12-05T13:26:51.862776+00:00",
+        "at": "2026-12-06T13:32:53.087543+00:00",
         "result": "failed",
-        "error": "GTFS has only 7 days of service remaining; at least 30 days are required before publication"
+        "error": "GTFS has only 6 days of service remaining; at least 30 days are required before publication"
       }
     },
     {
@@ -3003,7 +3219,7 @@
         "service_end": "2026-12-12",
         "note": "Official domestic passenger rail GTFS, CC0 1.0. The currently catalogued feed covers 14 Dec 2025–12 Dec 2026; the next timetable must be picked up when published.",
         "check_interval_days": 1,
-        "last_checked_at": "2026-12-05T13:26:53.127659+00:00",
+        "last_checked_at": "2026-12-06T13:32:53.840193+00:00",
         "last_modified": "Tue, 01 Dec 2026 23:50:05 GMT",
         "min_service_days": 30
       },
@@ -3034,9 +3250,9 @@
       "sha256": "993d1f6391faec433483c9c49875b17f0fc38be9fc3b9fe67d946785621b9258",
       "validated_at": "2026-12-02T13:53:47.742563+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:26:53.127659+00:00",
+        "at": "2026-12-06T13:32:53.840193+00:00",
         "result": "failed",
-        "error": "GTFS has only 7 days of service remaining; at least 30 days are required before publication"
+        "error": "GTFS has only 6 days of service remaining; at least 30 days are required before publication"
       }
     },
     {
@@ -3059,8 +3275,8 @@
         "access_mode": "public_direct_download",
         "service_period": "2026-11-22 to 2027-12-31",
         "note": "The e-orar.md open-data page offers CFM passenger-rail GTFS version 1.0.11, valid 22 November 2026 through 31 December 2027, and states reuse is permitted with attribution. The archive is downloadable from a stable direct URL. The source terms distinguish its own data from third-party publisher data; this entry covers only the CFM GTFS archive explicitly listed on the open-data page. No standard CC licence is asserted; retain CFM and e-orar.md attribution.",
-        "last_checked_at": "2026-12-05T13:26:57.737590+00:00",
-        "last_modified": "Sat, 05 Dec 2026 13:11:24 GMT"
+        "last_checked_at": "2026-12-06T13:32:57.521034+00:00",
+        "last_modified": "Sun, 06 Dec 2026 04:26:09 GMT"
       },
       "licence": {
         "name": "Reuse permitted with attribution (e-orar.md terms; Moldova Law No. 305/2012)",
@@ -3069,89 +3285,6 @@
       },
       "attribution": "Source: Calea Ferată din Moldova (CFM) via e-orar.md; reuse permitted with attribution.",
       "previous_release_asset": {
-        "tag": "gtfs-MD-20261204-0e8a0658",
-        "name": "gtfs-MD-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-MD-20261204-0e8a0658/gtfs-MD-20261204.zip",
-        "sha256": "0e8a065892e080f092d1e7d0acf97d238baa14013cd6c744f4af33b8dfba1859",
-        "size_bytes": 5358,
-        "retrieved_at": "2026-12-04T05:18:21.298341+00:00",
-        "source_url": "https://e-orar.md/gtfs/cfm_gtfs.zip",
-        "source_last_modified": "Fri, 04 Dec 2026 04:27:15 GMT",
-        "source_updated": null,
-        "zip_entries": 10,
-        "route_count": 5,
-        "rail_route_count": 5,
-        "service_start": "2026-11-22",
-        "service_end": "2027-12-31",
-        "merge": null,
-        "rail_filter": {
-          "rail_route_count": 5,
-          "route_type_counts": {
-            "2": 5
-          },
-          "included_route_types": [
-            2,
-            100,
-            101,
-            102,
-            103,
-            104,
-            105,
-            106,
-            107,
-            108,
-            109,
-            110,
-            111,
-            112,
-            113,
-            114,
-            115,
-            116,
-            117
-          ],
-          "included_agency_ids": [],
-          "included_agency_names": [],
-          "trip_count": 10,
-          "stop_count": 31,
-          "stop_time_count": 117
-        },
-        "transform_stats": {
-          "rail_filter": {
-            "rail_route_count": 5,
-            "route_type_counts": {
-              "2": 5
-            },
-            "included_route_types": [
-              2,
-              100,
-              101,
-              102,
-              103,
-              104,
-              105,
-              106,
-              107,
-              108,
-              109,
-              110,
-              111,
-              112,
-              113,
-              114,
-              115,
-              116,
-              117
-            ],
-            "included_agency_ids": [],
-            "included_agency_names": [],
-            "trip_count": 10,
-            "stop_count": 31,
-            "stop_time_count": 117
-          }
-        }
-      },
-      "release_asset": {
         "tag": "gtfs-MD-20261205-f9003a17",
         "name": "gtfs-MD-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-MD-20261205-f9003a17/gtfs-MD-20261205.zip",
@@ -3234,12 +3367,95 @@
           }
         }
       },
-      "sha256": "f9003a17f159ece45e92ae4a49445176739603eddd41a721fa20fcc17a8758b4",
-      "validated_at": "2026-12-05T13:26:57.737584+00:00",
+      "release_asset": {
+        "tag": "gtfs-MD-20261206-9f9c7126",
+        "name": "gtfs-MD-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-MD-20261206-9f9c7126/gtfs-MD-20261206.zip",
+        "sha256": "9f9c71262360c0b56691e764769e196eb4309c7513ee48e7be2cc35e96d096e2",
+        "size_bytes": 5358,
+        "retrieved_at": "2026-12-06T13:32:57.521002+00:00",
+        "source_url": "https://e-orar.md/gtfs/cfm_gtfs.zip",
+        "source_last_modified": "Sun, 06 Dec 2026 04:26:09 GMT",
+        "source_updated": null,
+        "zip_entries": 10,
+        "route_count": 5,
+        "rail_route_count": 5,
+        "service_start": "2026-11-22",
+        "service_end": "2027-12-31",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 5,
+          "route_type_counts": {
+            "2": 5
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "included_agency_ids": [],
+          "included_agency_names": [],
+          "trip_count": 10,
+          "stop_count": 31,
+          "stop_time_count": 117
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 5,
+            "route_type_counts": {
+              "2": 5
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "included_agency_ids": [],
+            "included_agency_names": [],
+            "trip_count": 10,
+            "stop_count": 31,
+            "stop_time_count": 117
+          }
+        }
+      },
+      "sha256": "9f9c71262360c0b56691e764769e196eb4309c7513ee48e7be2cc35e96d096e2",
+      "validated_at": "2026-12-06T13:32:57.521028+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:26:57.737587+00:00",
+        "at": "2026-12-06T13:32:57.521030+00:00",
         "result": "published",
-        "sha256": "f9003a17f159ece45e92ae4a49445176739603eddd41a721fa20fcc17a8758b4"
+        "sha256": "9f9c71262360c0b56691e764769e196eb4309c7513ee48e7be2cc35e96d096e2"
       }
     },
     {
@@ -3426,7 +3642,7 @@
         "check_interval_days": 1,
         "transform": "rail_only",
         "note": "The first source is VIA Rail's official intercity GTFS under the Open Government Licence – Canada 2.0. The second is exo's official Greater Montréal GTFS under CC BY 4.0; it includes commuter trains and bus services, and the pipeline retains passenger rail only. GO Transit/UP Express and other Canadian commuter networks are not included because their access/use agreements require separate review. This remains partial Canadian coverage, not a complete national rail timetable.",
-        "last_checked_at": "2026-12-05T13:27:03.353720+00:00",
+        "last_checked_at": "2026-12-06T13:33:01.777724+00:00",
         "last_modified": "Fri, 20 Nov 2026 13:11:16 GMT; Tue, 01 Dec 2026 15:46:42 GMT",
         "download_urls": [
           "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
@@ -3444,120 +3660,6 @@
       },
       "attribution": "Sources: VIA Rail Canada Inc. – VIA Rail GTFS – Open Government Licence – Canada 2.0; exo – Greater Montréal commuter train GTFS – CC BY 4.0. Modified by filtering the source feeds to passenger railway services only. Neither provider endorses this derived service.",
       "previous_release_asset": {
-        "tag": "gtfs-CA-20261204-1c3f4bbc",
-        "name": "gtfs-CA-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CA-20261204-1c3f4bbc/gtfs-CA-20261204.zip",
-        "sha256": "1c3f4bbc0ac565d84af4366dc8df150bd16631eb7530d4151dbb3f6d1844dff0",
-        "size_bytes": 56324,
-        "retrieved_at": "2026-12-04T05:18:25.302391+00:00",
-        "source_url": "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip; https://exo.quebec/uploads/ressources-telechargeables/a-propos/donnees-ouvertes/trains/google_transit.zip",
-        "source_last_modified": "Fri, 20 Nov 2026 13:11:16 GMT; Tue, 01 Dec 2026 15:46:42 GMT",
-        "source_updated": null,
-        "zip_entries": 8,
-        "route_count": 23,
-        "rail_route_count": 23,
-        "service_start": "2026-01-01",
-        "service_end": "2030-12-31",
-        "merge": {
-          "input_feeds": 2,
-          "deduplicated_stop_rows": 0,
-          "rows_by_table": {
-            "agency.txt": 2,
-            "stops.txt": 492,
-            "routes.txt": 24,
-            "trips.txt": 346,
-            "stop_times.txt": 4561,
-            "calendar.txt": 89,
-            "calendar_dates.txt": 36,
-            "shapes.txt": 96120,
-            "frequencies.txt": 1
-          }
-        },
-        "rail_filter": {
-          "rail_route_count": 23,
-          "route_type_counts": {
-            "2": 23,
-            "3": 1
-          },
-          "included_route_types": [
-            2,
-            100,
-            101,
-            102,
-            103,
-            104,
-            105,
-            106,
-            107,
-            108,
-            109,
-            110,
-            111,
-            112,
-            113,
-            114,
-            115,
-            116,
-            117
-          ],
-          "included_agency_ids": [],
-          "included_agency_names": [],
-          "trip_count": 345,
-          "stop_count": 491,
-          "stop_time_count": 4558
-        },
-        "transform_stats": {
-          "merge": {
-            "input_feeds": 2,
-            "deduplicated_stop_rows": 0,
-            "rows_by_table": {
-              "agency.txt": 2,
-              "stops.txt": 492,
-              "routes.txt": 24,
-              "trips.txt": 346,
-              "stop_times.txt": 4561,
-              "calendar.txt": 89,
-              "calendar_dates.txt": 36,
-              "shapes.txt": 96120,
-              "frequencies.txt": 1
-            }
-          },
-          "rail_filter": {
-            "rail_route_count": 23,
-            "route_type_counts": {
-              "2": 23,
-              "3": 1
-            },
-            "included_route_types": [
-              2,
-              100,
-              101,
-              102,
-              103,
-              104,
-              105,
-              106,
-              107,
-              108,
-              109,
-              110,
-              111,
-              112,
-              113,
-              114,
-              115,
-              116,
-              117
-            ],
-            "included_agency_ids": [],
-            "included_agency_names": [],
-            "trip_count": 345,
-            "stop_count": 491,
-            "stop_time_count": 4558
-          }
-        }
-      },
-      "release_asset": {
         "tag": "gtfs-CA-20261205-04ad841a",
         "name": "gtfs-CA-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CA-20261205-04ad841a/gtfs-CA-20261205.zip",
@@ -3671,67 +3773,41 @@
           }
         }
       },
-      "sha256": "04ad841a2a9ee8edd830a5c733bb454067cd864b1e6bea98aaf958448bad0797",
-      "validated_at": "2026-12-05T13:27:03.353714+00:00",
-      "last_attempt": {
-        "at": "2026-12-05T13:27:03.353717+00:00",
-        "result": "published",
-        "sha256": "04ad841a2a9ee8edd830a5c733bb454067cd864b1e6bea98aaf958448bad0797"
-      }
-    },
-    {
-      "country_code": "NZ",
-      "country_name": "New Zealand",
-      "status": "published",
-      "enabled_for_mirroring": true,
-      "transport_scope": "Auckland regional passenger rail only: 1 validated rail route, 12 trips and 15 stops in the 2 December 2026 archive. This is partial New Zealand coverage; Great Journeys intercity services and other regional networks are not included.",
-      "source": {
-        "publisher": "Auckland Transport",
-        "page_url": "https://at.govt.nz/about-us/at-data/gtfs-data/",
-        "download_url": "https://gtfs.at.govt.nz/gtfs.zip",
-        "format": "GTFS static ZIP",
-        "update_frequency": "daily",
-        "timezone": "Pacific/Auckland",
-        "max_download_bytes": 100000000,
-        "check_interval_days": 1,
-        "min_service_days": 14,
-        "transform": "rail_only",
-        "note": "Official Auckland Transport multimodal GTFS, filtered to passenger rail. The validated 2 December 2026 archive contains 1 rail route, 12 trips, 15 stops and 72 stop-time records, with service from 25 November 2026 through 21 March 2027. This is limited Auckland regional rail coverage, not the full New Zealand railway network. The source also contains buses and ferries, which are excluded. The current feed uses standard GTFS route_type 2 for the rail route.",
-        "last_checked_at": "2026-12-05T13:27:24.463626+00:00",
-        "last_modified": "Thu, 03 Dec 2026 09:32:07 GMT",
-        "extra_rail_types": [
-          401,
-          402
-        ]
-      },
-      "licence": {
-        "name": "Creative Commons Attribution 4.0 International",
-        "identifier": "CC-BY-4.0",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "attribution": "Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to passenger rail services. Auckland Transport does not endorse this derived service.",
-      "previous_release_asset": {
-        "tag": "gtfs-NZ-20261204-ffdfc03f",
-        "name": "gtfs-NZ-20261204.zip",
-        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NZ-20261204-ffdfc03f/gtfs-NZ-20261204.zip",
-        "sha256": "ffdfc03fd8ac2718912dbd1cdda648f95f80ed7162d17f4078b0556403adbdbe",
-        "size_bytes": 254734,
-        "retrieved_at": "2026-12-04T05:18:34.058221+00:00",
-        "source_url": "https://gtfs.at.govt.nz/gtfs.zip",
-        "source_last_modified": "Thu, 03 Dec 2026 09:32:07 GMT",
+      "release_asset": {
+        "tag": "gtfs-CA-20261206-e4f87d0e",
+        "name": "gtfs-CA-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-CA-20261206-e4f87d0e/gtfs-CA-20261206.zip",
+        "sha256": "e4f87d0ede4ee91ece9dc01867eb6b05543854a1220bcc0ca0862157a0dbe55b",
+        "size_bytes": 56324,
+        "retrieved_at": "2026-12-06T13:33:01.777692+00:00",
+        "source_url": "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip; https://exo.quebec/uploads/ressources-telechargeables/a-propos/donnees-ouvertes/trains/google_transit.zip",
+        "source_last_modified": "Fri, 20 Nov 2026 13:11:16 GMT; Tue, 01 Dec 2026 15:46:42 GMT",
         "source_updated": null,
-        "zip_entries": 10,
-        "route_count": 4,
-        "rail_route_count": 4,
-        "service_start": "2026-11-26",
-        "service_end": "2027-03-21",
-        "merge": null,
+        "zip_entries": 8,
+        "route_count": 23,
+        "rail_route_count": 23,
+        "service_start": "2026-01-01",
+        "service_end": "2030-12-31",
+        "merge": {
+          "input_feeds": 2,
+          "deduplicated_stop_rows": 0,
+          "rows_by_table": {
+            "agency.txt": 2,
+            "stops.txt": 492,
+            "routes.txt": 24,
+            "trips.txt": 346,
+            "stop_times.txt": 4561,
+            "calendar.txt": 89,
+            "calendar_dates.txt": 36,
+            "shapes.txt": 96120,
+            "frequencies.txt": 1
+          }
+        },
         "rail_filter": {
-          "rail_route_count": 4,
+          "rail_route_count": 23,
           "route_type_counts": {
-            "3": 202,
-            "4": 17,
-            "2": 4
+            "2": 23,
+            "3": 1
           },
           "included_route_types": [
             2,
@@ -3752,23 +3828,35 @@
             114,
             115,
             116,
-            117,
-            401,
-            402
+            117
           ],
           "included_agency_ids": [],
           "included_agency_names": [],
-          "trip_count": 991,
-          "stop_count": 150,
-          "stop_time_count": 21678
+          "trip_count": 345,
+          "stop_count": 491,
+          "stop_time_count": 4558
         },
         "transform_stats": {
+          "merge": {
+            "input_feeds": 2,
+            "deduplicated_stop_rows": 0,
+            "rows_by_table": {
+              "agency.txt": 2,
+              "stops.txt": 492,
+              "routes.txt": 24,
+              "trips.txt": 346,
+              "stop_times.txt": 4561,
+              "calendar.txt": 89,
+              "calendar_dates.txt": 36,
+              "shapes.txt": 96120,
+              "frequencies.txt": 1
+            }
+          },
           "rail_filter": {
-            "rail_route_count": 4,
+            "rail_route_count": 23,
             "route_type_counts": {
-              "3": 202,
-              "4": 17,
-              "2": 4
+              "2": 23,
+              "3": 1
             },
             "included_route_types": [
               2,
@@ -3789,19 +3877,56 @@
               114,
               115,
               116,
-              117,
-              401,
-              402
+              117
             ],
             "included_agency_ids": [],
             "included_agency_names": [],
-            "trip_count": 991,
-            "stop_count": 150,
-            "stop_time_count": 21678
+            "trip_count": 345,
+            "stop_count": 491,
+            "stop_time_count": 4558
           }
         }
       },
-      "release_asset": {
+      "sha256": "e4f87d0ede4ee91ece9dc01867eb6b05543854a1220bcc0ca0862157a0dbe55b",
+      "validated_at": "2026-12-06T13:33:01.777718+00:00",
+      "last_attempt": {
+        "at": "2026-12-06T13:33:01.777721+00:00",
+        "result": "published",
+        "sha256": "e4f87d0ede4ee91ece9dc01867eb6b05543854a1220bcc0ca0862157a0dbe55b"
+      }
+    },
+    {
+      "country_code": "NZ",
+      "country_name": "New Zealand",
+      "status": "published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Auckland regional passenger rail only: 1 validated rail route, 12 trips and 15 stops in the 2 December 2026 archive. This is partial New Zealand coverage; Great Journeys intercity services and other regional networks are not included.",
+      "source": {
+        "publisher": "Auckland Transport",
+        "page_url": "https://at.govt.nz/about-us/at-data/gtfs-data/",
+        "download_url": "https://gtfs.at.govt.nz/gtfs.zip",
+        "format": "GTFS static ZIP",
+        "update_frequency": "daily",
+        "timezone": "Pacific/Auckland",
+        "max_download_bytes": 100000000,
+        "check_interval_days": 1,
+        "min_service_days": 14,
+        "transform": "rail_only",
+        "note": "Official Auckland Transport multimodal GTFS, filtered to passenger rail. The validated 2 December 2026 archive contains 1 rail route, 12 trips, 15 stops and 72 stop-time records, with service from 25 November 2026 through 21 March 2027. This is limited Auckland regional rail coverage, not the full New Zealand railway network. The source also contains buses and ferries, which are excluded. The current feed uses standard GTFS route_type 2 for the rail route.",
+        "last_checked_at": "2026-12-06T13:33:25.160536+00:00",
+        "last_modified": "Thu, 03 Dec 2026 09:32:07 GMT",
+        "extra_rail_types": [
+          401,
+          402
+        ]
+      },
+      "licence": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Source: Auckland Transport GTFS – CC BY 4.0. Modified by filtering to passenger rail services. Auckland Transport does not endorse this derived service.",
+      "previous_release_asset": {
         "tag": "gtfs-NZ-20261205-390f5317",
         "name": "gtfs-NZ-20261205.zip",
         "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NZ-20261205-390f5317/gtfs-NZ-20261205.zip",
@@ -3892,12 +4017,103 @@
           }
         }
       },
-      "sha256": "390f531757216945541412cd4fbce2c73674c730ea6bd41592b05ba612348c8e",
-      "validated_at": "2026-12-05T13:27:24.463620+00:00",
+      "release_asset": {
+        "tag": "gtfs-NZ-20261206-a6c835e4",
+        "name": "gtfs-NZ-20261206.zip",
+        "url": "https://github.com/alexanderbtodorov/alhathaway-rail-data/releases/download/gtfs-NZ-20261206-a6c835e4/gtfs-NZ-20261206.zip",
+        "sha256": "a6c835e463ec35a91a1619b4997814ab07b5e5aa1aaed187b0915506872682cd",
+        "size_bytes": 254734,
+        "retrieved_at": "2026-12-06T13:33:25.160497+00:00",
+        "source_url": "https://gtfs.at.govt.nz/gtfs.zip",
+        "source_last_modified": "Thu, 03 Dec 2026 09:32:07 GMT",
+        "source_updated": null,
+        "zip_entries": 10,
+        "route_count": 4,
+        "rail_route_count": 4,
+        "service_start": "2026-11-26",
+        "service_end": "2027-03-21",
+        "merge": null,
+        "rail_filter": {
+          "rail_route_count": 4,
+          "route_type_counts": {
+            "3": 202,
+            "4": 17,
+            "2": 4
+          },
+          "included_route_types": [
+            2,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            401,
+            402
+          ],
+          "included_agency_ids": [],
+          "included_agency_names": [],
+          "trip_count": 991,
+          "stop_count": 150,
+          "stop_time_count": 21678
+        },
+        "transform_stats": {
+          "rail_filter": {
+            "rail_route_count": 4,
+            "route_type_counts": {
+              "3": 202,
+              "4": 17,
+              "2": 4
+            },
+            "included_route_types": [
+              2,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              401,
+              402
+            ],
+            "included_agency_ids": [],
+            "included_agency_names": [],
+            "trip_count": 991,
+            "stop_count": 150,
+            "stop_time_count": 21678
+          }
+        }
+      },
+      "sha256": "a6c835e463ec35a91a1619b4997814ab07b5e5aa1aaed187b0915506872682cd",
+      "validated_at": "2026-12-06T13:33:25.160527+00:00",
       "last_attempt": {
-        "at": "2026-12-05T13:27:24.463622+00:00",
+        "at": "2026-12-06T13:33:25.160531+00:00",
         "result": "published",
-        "sha256": "390f531757216945541412cd4fbce2c73674c730ea6bd41592b05ba612348c8e"
+        "sha256": "a6c835e463ec35a91a1619b4997814ab07b5e5aa1aaed187b0915506872682cd"
       }
     },
     {
