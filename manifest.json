@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "alexanderbtodorov/alhathaway-rail-data",
   "scope": "international-only",
-  "generated_at": "2026-12-16T00:31:12.678896+00:00",
+  "generated_at": "2026-12-16T15:22:25.805512+00:00",
   "distribution": {
     "method": "github-releases",
     "release_strategy": "immutable-per-country-release",
@@ -1485,7 +1485,7 @@
         "transform": "rail_only",
         "service_end": "2026-12-12",
         "note": "Current official ÖBB 2026 GTFS is valid through 12 December 2026. The 2027 MVO feed is identified as a broader next source, but it requires free manual registration and licence acceptance; see source.next_source. The current feed is automatically marked stale after expiry.",
-        "last_checked_at": "2026-12-16T00:24:11.175476+00:00",
+        "last_checked_at": "2026-12-16T15:22:20.318809+00:00",
         "last_modified": "Fri, 12 Dec 2025 09:02:01 GMT",
         "next_source": {
           "publisher": "Mobilitätsverbünde Österreich OG",
@@ -1564,7 +1564,7 @@
       "sha256": "d69f249d1c2489640f30280135bc36dfd895fda342211ea15e8f9e144bc64f85",
       "validated_at": "2026-12-02T17:02:20.794797+00:00",
       "last_attempt": {
-        "at": "2026-12-16T00:24:11.175476+00:00",
+        "at": "2026-12-16T15:22:20.318809+00:00",
         "result": "failed",
         "error": "GTFS service period already ended on 2026-12-12"
       }
