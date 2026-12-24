@@ -4,7 +4,7 @@ This repository contains **rail timetable data only**. It does not contain the A
 
 A country is marked as published only after the source archive passes ZIP/GTFS validation, has a usable service period and is attached to a release. The applicable source licence is recorded in `manifest.json`; a software project's licence does not automatically license the timetable data it processes.
 
-## Published rail datasets
+## Rail datasets with verified sources
 
 ### Luxembourg — LU
 
@@ -65,11 +65,11 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 - Publisher: ÖBB-Personenverkehr AG.
 - Dataset: [ÖBB GTFS Fahrplan](https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~).
-- Current 2026 archive: [GTFS_Fahrplan_2026.zip](https://static.web.oebb.at/open-data/soll-fahrplan-gtfs/GTFS_Fahrplan_2026.zip).
+- Current source archive: [GTFS_Fahrplan_2027.zip](https://static.web.oebb.at/open-data/soll-fahrplan-gtfs/GTFS_Fahrplan_2027.zip).
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- The current published 2026 timetable covers 14 December 2025 through 12 December 2026. It includes ÖBB passenger services and selected additional operators, not every Austrian operator.
+- The verified 2027 source covers 13 December 2026 through 11 December 2027. It includes ÖBB passenger services and selected additional operators, not every Austrian operator. Non-rail services are filtered out.
 - The 2027 MVO feed is a separate source requiring free manual registration and acceptance of its terms; no credentials are stored in this repository.
-- Attribution: **Source: ÖBB-Personenverkehr AG – GTFS Fahrplan – CC BY 4.0.**
+- Attribution: **Source: ÖBB-Personenverkehr AG – GTFS Fahrplan – CC BY 4.0. Adapted by filtering to rail services; this is not endorsed by the provider.**
 
 ### Ireland — IE
 
@@ -245,7 +245,7 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - Dataset: [Orario Ferroviario Regionale – Trips](https://www.dati.lombardia.it/d/asyc-aywm), covering Trenord and Malpensa Express.
 - GTFS download: [Current GTFS ZIP](https://www.dati.lombardia.it/download/3z4k-mxz9/application/zip).
 - Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The feed is identified as CC BY 4.0 in the Transitland feed record; Regione Lombardia's open-data policy also adopts CC BY 4.0 unless a dataset specifies otherwise.
-- The current independently validated feed version covers 26 July 2026 through 12 December 2026. The pipeline checks daily and will publish only after a refreshed feed has at least 30 days of service validity.
+- The verified regional source currently covers 13 December 2026 through 11 December 2027. The pipeline requires at least 30 days of service validity.
 - **Coverage limitation:** Lombardia regional rail only, including Trenord and Malpensa Express. This is not a national Italian timetable. Bus services are excluded by the rail-only filter.
 - Planned attribution: **Source: Trenord S.r.l. / Regione Lombardia – Orario Ferroviario Regionale (Trenord and Malpensa Express), CC BY 4.0. Modified by filtering the source GTFS to passenger rail services only.**
 
@@ -258,19 +258,36 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - **Coverage limitation:** PID regional rail services in Prague and its region only. This is not a national Czech railway timetable. The source feed is a 14-day preview and may omit information subject to stricter licences; only passenger railway services are retained.
 - Attribution: **Source: Pražská integrovaná doprava (PID) – PID GTFS timetable, CC BY. Modified by filtering the source GTFS to passenger rail services only.**
 
+### Türkiye — TR (Gaziray only; Gaziantep commuter rail)
+
+- [Gaziantep Municipality / GAZİULAŞ GTFS](https://acikveri.gaziantep.bel.tr/dataset/toplu-ulasim-gtfs-verileri), under the [Gaziantep Open Data Licence](https://acikveri.gaziantep.bel.tr/en/license).
+- Adapted by retaining Gaziray commuter rail only and capping the timetable at 17 January 2027 to avoid treating the placeholder year 2100 as confirmed service. Not a national timetable.
+
+### Hungary — HU (Budapest-region HÉV only)
+
+- [BKK Zrt. static GTFS](https://opendata.bkk.hu/data-sources), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Attribution: **Data source: BKK Zrt., CC BY 4.0.** Adapted by filtering to MÁV-HÉV suburban trains. Other Hungarian rail services are not included.
+
+### Sweden — SE
+
+- [Samtrafiken / Trafiklab GTFS Sverige 2](https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Uses the newest verified file from the operator's keyless archive, filtered to passenger rail services.
+
+### Slovakia — SK
+
+- [Železnice Slovenskej republiky (ŽSR) — 2026/27 GTFS](https://data.slovensko.sk/datasety/ebeeedf1-aca2-451a-bdc0-35d536714888), [official ZIP](https://data.slovensko.sk/download?id=65f12583-ddfc-4363-a82f-371cf62dd4ec).
+- The current distribution uses [CC BY 1.0](https://creativecommons.org/licenses/by/1.0/). Adapted by filtering to passenger rail services.
+
 ## Sources not mirrored pending rights, access or technical confirmation
 - **Estonia (EE):** Transpordiamet's official open data is free to reuse with attribution and may not be older than 7 days in public applications. However, the official [Public Transport Register Open Data page](https://transpordiamet.static.live.vportal.ee/uhistranspordi-infosusteem) points to peatus.ee/gtfs, whose documented GTFS ZIP route currently redirects to an application-closed page. No community mirror is used until its freshness and redistribution terms can be independently verified.
 
 - **Serbia (RS):** the community [GTFS generator](https://gitlab.com/vekejsn/gtfs-generators) exposes a candidate feed for Srbija Voz, but no explicit redistribution licence for the underlying timetable data has been confirmed. The generator's software licence does not license the source timetable. [Official Srbija Voz planner](https://w3.srbvoz.rs/).
-- **Türkiye (TR):** the community TCDD GTFS generator does not grant redistribution rights for the underlying TCDD timetable data. The feed is not mirrored until the data owner confirms reuse. [Official TCDD planner](https://www.tcddtasimacilik.gov.tr/).
+- **Türkiye — national TCDD network:** the community TCDD GTFS generator does not grant redistribution rights for the underlying TCDD timetable data. The feed is not mirrored until the data owner confirms reuse. [Official TCDD planner](https://www.tcddtasimacilik.gov.tr/).
 - **France (FR):** SNCF timetable data is available under ODbL 1.0 plus specific National Access Point conditions. Those conditions include republication obligations for certain derived databases. It is not mirrored until a compliant publication path is confirmed. [Dataset](https://transport.data.gouv.fr/datasets/horaires-sncf) · [ODbL conditions](https://doc.transport.data.gouv.fr/le-point-d-acces-national/cadre-juridique/conditions-dutilisation-des-donnees/licence-odbl).
-- **Hungary (HU):** MÁV's GTFS database is free of charge, but access requires a company request and acceptance of the applicable terms. [Request form](https://www.mavcsoport.hu/gtfs-igenybejelento).
-- **Sweden (SE):** Trafiklab's national GTFS is updated regularly, but an API key is required and the access/licence conditions must be confirmed. [GTFS Sweden](https://www.trafiklab.se/sv/api/gtfs-datasets/gtfs-sweden/).
+- **Hungary — national MÁV network:** MÁV's GTFS database is free of charge, but access requires a company request and acceptance of the applicable terms. [Request form](https://www.mavcsoport.hu/gtfs-igenybejelento).
 - **United Kingdom (GB):** Rail timetable data requires free registration and annual licence acceptance, with additional terms. Registration and terms review are pending. [Rail timetables](https://data.europa.eu/data/datasets/rail-timetables).
 - **Montenegro (ME) and Bosnia and Herzegovina (BA):** the available community archive combines several countries and operators. Country-specific extraction and underlying operator redistribution rights are not yet confirmed.
 - **Portugal — CP national network:** CP publishes a current GTFS feed, but the official publisher's licence is not indicated in the available source records. Only the separately licensed Fertagus commuter-rail corridor is being prepared for partial publication. [CP GTFS](https://publico.cp.pt/gtfs/gtfs.zip).
-- **Slovakia (SK):** the official data.gov.sk catalogue lists CC0 1.0, while a secondary catalogue reports CC BY 1.0; attribution would be retained. However, the candidate [ŽSR GTFS URL](https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip) returned a 221,763-byte response that is not a ZIP/GTFS archive. The feed is disabled until a valid current archive and service period are confirmed.
-- **Italy (IT):** a licensed regional source has been identified for Trenord and Malpensa Express in Lombardia only. The current feed ends 12 December 2026; the daily pipeline will publish a refreshed feed only after at least 30 days of service validity. This is not national Italian coverage.
 
 ## Bulgaria — BG
 

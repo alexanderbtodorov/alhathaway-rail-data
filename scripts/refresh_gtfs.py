@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Download, validate and publish licensed international GTFS feeds as immutable releases."""
 
+import copy
 import csv
 import datetime as dt
 import hashlib
@@ -13,6 +14,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -168,6 +170,8 @@ def resolve_url(dataset):
         source["source_updated"] = updated or date
         return url, source["source_updated"]
 
+    if resolver == "samtrafiken_sverige2_archive":
+        return resolve_sverige2_archive(source)
     if resolver != "data_public_lu_latest":
         url = source.get("download_url")
         if not url:
@@ -197,6 +201,38 @@ def resolve_url(dataset):
     source["source_updated"] = created or start
     source["service_start"] = f"{start[:4]}-{start[4:6]}-{start[6:]}"
     source["service_end"] = f"{end[:4]}-{end[4:6]}-{end[6:]}"
+    return url, source["source_updated"]
+
+
+def resolve_sverige2_archive(source):
+    base = "https://data.samtrafiken.se/trafiklab/gtfs-sverige-2/"
+    today = dt.datetime.now(dt.timezone.utc).date()
+    # The latest keyless file can be in the preceding month at rollover.
+    max_age = dt.timedelta(days=14)
+    lookback = today - max_age
+    candidates = []
+    for month in dict.fromkeys((today.strftime("%Y/%m"), lookback.strftime("%Y/%m"))):
+        listing = f"{base}{month}/"
+        try:
+            html, final_url, _ = fetch_bytes(listing, 2 * 1024 * 1024)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                continue
+            raise
+        if final_url != listing:
+            raise ValueError("Unexpected redirect for the official Swedish GTFS archive index")
+        for value in re.findall(rb'href="sweden-([0-9]{8})[.]zip"', html):
+            date_code = value.decode("ascii")
+            try:
+                date = dt.datetime.strptime(date_code, "%Y%m%d").date()
+            except ValueError:
+                continue
+            if lookback <= date <= today and date.strftime("%Y/%m") == month:
+                candidates.append((date, f"{listing}sweden-{date_code}.zip"))
+    if not candidates:
+        raise ValueError("No current official Swedish GTFS archive found")
+    date, url = max(candidates)
+    source["source_updated"] = date.isoformat()
     return url, source["source_updated"]
 
 
@@ -296,8 +332,13 @@ def run_gh(args, capture=False):
 
 
 
-def filter_rail_gtfs(payload, extra_rail_types=None, include_agency_ids=None, include_agency_names=None):
+def filter_rail_gtfs(payload, extra_rail_types=None, include_agency_ids=None,
+                     include_agency_names=None, service_end_cap=None, service_start_floor=None):
     """Reduce a multimodal GTFS archive to rail-only data without holding stop_times in memory."""
+    cutoff = dt.date.fromisoformat(service_end_cap).strftime("%Y%m%d") if service_end_cap else None
+    floor = dt.date.fromisoformat(service_start_floor).strftime("%Y%m%d") if service_start_floor else None
+    if floor and cutoff and floor > cutoff:
+        raise ValueError("GTFS service start floor exceeds the configured end cap")
     with zipfile.ZipFile(io.BytesIO(payload)) as source_zip:
         names = source_zip.namelist()
         lookup = {name.lower().split("/")[-1]: name for name in names}
@@ -420,9 +461,28 @@ def filter_rail_gtfs(payload, extra_rail_types=None, include_agency_ids=None, in
             for filename in ("calendar.txt", "calendar_dates.txt"):
                 if filename in lookup:
                     rows = read_rows(filename)
+                    if floor or cutoff:
+                        if filename == "calendar.txt":
+                            rows = [row for row in rows if (not cutoff or row["start_date"] <= cutoff)
+                                    and (not floor or row["end_date"] >= floor)]
+                            for row in rows:
+                                if cutoff:
+                                    row["end_date"] = min(row["end_date"], cutoff)
+                                if floor:
+                                    row["start_date"] = max(row["start_date"], floor)
+                        else:
+                            rows = [row for row in rows if (not floor or row["date"] >= floor)
+                                    and (not cutoff or row["date"] <= cutoff)]
                     target.writestr(filename, csv_text(rows, lambda row: row.get("service_id") in service_ids))
             if "feed_info.txt" in lookup:
-                target.writestr("feed_info.txt", csv_text(read_rows("feed_info.txt")))
+                rows = read_rows("feed_info.txt")
+                if floor or cutoff:
+                    for row in rows:
+                        if cutoff and row.get("feed_end_date"):
+                            row["feed_end_date"] = min(row["feed_end_date"], cutoff)
+                        if floor and row.get("feed_start_date"):
+                            row["feed_start_date"] = max(row["feed_start_date"], floor)
+                target.writestr("feed_info.txt", csv_text(rows))
             if "frequencies.txt" in lookup:
                 rows = read_rows("frequencies.txt")
                 target.writestr("frequencies.txt", csv_text(rows, lambda row: row.get("trip_id") in trip_ids))
@@ -740,7 +800,11 @@ def publish_dataset(dataset, today):
             flush=True,
         )
     if source.get("transform") == "rail_only":
-        payload, rail_stats = filter_rail_gtfs(payload, source.get("extra_rail_types", []), source.get("include_agency_ids", []), source.get("include_agency_names", []))
+        payload, rail_stats = filter_rail_gtfs(
+            payload, source.get("extra_rail_types", []), source.get("include_agency_ids", []),
+            source.get("include_agency_names", []), service_end_cap=source.get("service_end_cap"),
+            service_start_floor=source.get("service_start_floor"),
+        )
         transform_stats["rail_filter"] = rail_stats
     if len(payload) < 1000 or payload[:2] != b"PK":
         raise ValueError("Source did not return a ZIP archive")
@@ -749,6 +813,12 @@ def publish_dataset(dataset, today):
     today_iso = today_date.isoformat()
     if stats.get("service_end") and stats["service_end"] < today_iso:
         raise ValueError(f"GTFS service period already ended on {stats['service_end']}")
+    service_start_floor = source.get("service_start_floor")
+    if service_start_floor and (not stats.get("service_start") or stats["service_start"] < service_start_floor):
+        raise ValueError(f"Unable to validate the service window starting {service_start_floor}")
+    service_end_cap = source.get("service_end_cap")
+    if service_end_cap and (not stats.get("service_end") or stats["service_end"] > service_end_cap):
+        raise ValueError(f"Unable to validate the service window through {service_end_cap}")
     min_service_days = int(source.get("min_service_days", 0))
     if min_service_days:
         service_end = stats.get("service_end")
@@ -824,7 +894,7 @@ def publish_dataset(dataset, today):
     dataset["validated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
     dataset["status"] = "published"
     dataset["last_attempt"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "published", "sha256": digest}
-    if not download_urls:
+    if not download_urls and code != "IT":
         source["download_url"] = final_url
     source["last_checked_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
     source["last_modified"] = last_modified
@@ -832,7 +902,7 @@ def publish_dataset(dataset, today):
     return True
 
 
-def prune_releases(manifest):
+def prune_releases(manifest, *, only_countries=None, skip_countries=()):
     result = run_gh(["release", "list", "--limit", "200", "--json", "tagName,createdAt,publishedAt"], capture=True)
     releases = json.loads(result.stdout or "[]")
     protected_by_country = {}
@@ -854,6 +924,8 @@ def prune_releases(manifest):
             by_country.setdefault(match.group(1), []).append(item)
 
     for code, country_releases in by_country.items():
+        if code in skip_countries or (only_countries is not None and code not in only_countries):
+            continue
         country_releases.sort(
             key=lambda item: (item.get("createdAt") or item.get("publishedAt") or "", item.get("tagName", "")),
             reverse=True,
@@ -884,7 +956,7 @@ def source_configuration(source):
     return {key: value for key, value in source.items() if key not in runtime_fields}
 
 
-def merge_runtime_manifest(latest_manifest, run_manifest):
+def merge_runtime_manifest(latest_manifest, run_manifest, original_lu):
     """
     Preserve manual source/licence/catalogue edits made while a refresh was running,
     while merging only the run's validation and release results into unchanged sources.
@@ -907,17 +979,35 @@ def merge_runtime_manifest(latest_manifest, run_manifest):
         result = run_by_code.get(code)
         if not result or not latest.get("enabled_for_mirroring"):
             continue
-        latest_source_config = source_configuration(latest.get("source"))
-        run_source_config = source_configuration(result.get("source"))
+        # Luxembourg's resolver changes its own dates and URL during the run.
+        # Compare latest main with the pre-run input, not these derived values.
+        # For other datasets the existing comparison is unchanged.
+        is_lu = code == "LU"
+        if is_lu and not (original_lu and original_lu.get("enabled_for_mirroring")):
+            continue
+        original = original_lu if is_lu else result
+        latest_source = latest.get("source") or {}
+        original_source = original.get("source") or {}
+        latest_source_config = source_configuration(latest_source)
+        original_source_config = source_configuration(original_source)
+        if is_lu:
+            # Even a concurrent change to LU's resolved URL can represent a
+            # newer refresh; fail closed rather than overwrite its data.
+            latest_source_config["download_url"] = latest_source.get("download_url")
+            original_source_config["download_url"] = original_source.get("download_url")
         source_diff_keys = sorted(
-            key for key in set(latest_source_config) | set(run_source_config)
-            if latest_source_config.get(key) != run_source_config.get(key)
+            key for key in set(latest_source_config) | set(original_source_config)
+            if latest_source_config.get(key) != original_source_config.get(key)
         )
         same_source = not source_diff_keys
-        same_licence = latest.get("licence") == result.get("licence")
-        same_attribution = latest.get("attribution") == result.get("attribution")
-        same_scope = latest.get("transport_scope") == result.get("transport_scope")
-        if not (same_source and same_licence and same_attribution and same_scope):
+        same_licence = latest.get("licence") == original.get("licence")
+        same_attribution = latest.get("attribution") == original.get("attribution")
+        same_scope = latest.get("transport_scope") == original.get("transport_scope")
+        same_pins = not is_lu or all(
+            latest.get(field) == original.get(field)
+            for field in ("release_asset", "previous_release_asset")
+        )
+        if not (same_source and same_licence and same_attribution and same_scope and same_pins):
             mismatches = []
             if source_diff_keys:
                 mismatches.append("source fields: " + ", ".join(source_diff_keys))
@@ -927,6 +1017,8 @@ def merge_runtime_manifest(latest_manifest, run_manifest):
                 mismatches.append("attribution")
             if not same_scope:
                 mismatches.append("transport_scope")
+            if not same_pins:
+                mismatches.append("release pins")
             print(
                 f"{code}: preserved newer manual source/licence configuration during manifest merge "
                 f"({'; '.join(mismatches)})",
@@ -940,7 +1032,19 @@ def merge_runtime_manifest(latest_manifest, run_manifest):
                 latest.pop(field, None)
         target_source = latest.setdefault("source", {})
         result_source = result.get("source") or {}
-        for field in runtime_source_fields:
+        source_fields = runtime_source_fields
+        if is_lu:
+            # Only a successfully published new asset may move the
+            # catalogue URL/dates; a rejected ZIP must not advance them.
+            new_asset = result.get("release_asset")
+            if (
+                new_asset and new_asset != original.get("release_asset")
+                and (result.get("last_attempt") or {}).get("result") == "published"
+            ):
+                source_fields += ("download_url", "service_start", "service_end")
+            else:
+                source_fields = tuple(field for field in source_fields if field != "source_updated")
+        for field in source_fields:
             if field in result_source:
                 target_source[field] = result_source[field]
             else:
@@ -949,7 +1053,29 @@ def merge_runtime_manifest(latest_manifest, run_manifest):
     return latest_manifest
 
 
-def sync_manifest_to_main(run_manifest):
+def release_pins(dataset):
+    return tuple(
+        (dataset.get(field) or {}).get("tag")
+        for field in ("release_asset", "previous_release_asset")
+    )
+
+
+def luxembourg_dataset(manifest):
+    return next((d for d in manifest.get("datasets", []) if d.get("country_code") == "LU"), None)
+
+
+def prune_synced_luxembourg(merged, run_manifest):
+    published = luxembourg_dataset(merged)
+    candidate = luxembourg_dataset(run_manifest)
+    if (
+        published and published.get("enabled_for_mirroring") and candidate
+        and release_pins(published)[0]
+        and release_pins(published) == release_pins(candidate)
+    ):
+        prune_releases(merged, only_countries={"LU"})
+
+
+def sync_manifest_to_main(run_manifest, original_lu, selected=None):
     subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=ROOT, check=True)
     subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], cwd=ROOT, check=True)
 
@@ -959,13 +1085,17 @@ def sync_manifest_to_main(run_manifest):
         # run results remain in memory and are merged into the newest remote manifest.
         subprocess.run(["git", "reset", "--hard", "origin/main"], cwd=ROOT, check=True)
         latest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        merged = merge_runtime_manifest(latest, run_manifest)
-        prune_releases(merged)
+        merged = merge_runtime_manifest(latest, run_manifest, original_lu)
+        # Keep LU releases until its manifest update is durable. A rejected
+        # push must not remove either the existing fallback or the candidate.
+        prune_scope = {"only_countries": selected} if selected is not None else {}
+        prune_releases(merged, skip_countries={"LU"}, **prune_scope)
         MANIFEST_PATH.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         subprocess.run(["git", "add", "manifest.json"], cwd=ROOT, check=True)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
         if diff.returncode == 0:
             print("Manifest is already current; no commit is needed.", flush=True)
+            prune_synced_luxembourg(merged, run_manifest)
             return
         subprocess.run(["git", "commit", "-m", "Update verified GTFS release manifest"], cwd=ROOT, check=True)
         pushed = subprocess.run(
@@ -974,6 +1104,7 @@ def sync_manifest_to_main(run_manifest):
         )
         if pushed.returncode == 0:
             print("Updated the main manifest successfully.", flush=True)
+            prune_synced_luxembourg(merged, run_manifest)
             return
         print(
             f"Manifest push attempt {attempt} raced with another update; retrying against latest main. "
@@ -983,10 +1114,42 @@ def sync_manifest_to_main(run_manifest):
     raise RuntimeError("Could not update manifest after three concurrent-update retries")
 
 
+def selected_push_countries():
+    """Limit a maintenance push with a Rail-Refresh-Countries commit trailer."""
+    if os.environ.get("GITHUB_EVENT_NAME") != "push":
+        return None
+    event_path = os.environ.get("GITHUB_EVENT_PATH")
+    if not event_path:
+        raise ValueError("Missing Actions push payload (GITHUB_EVENT_PATH)")
+    event = json.loads(pathlib.Path(event_path).read_text(encoding="utf-8"))
+    message = (event.get("head_commit") or {}).get("message") or ""
+    matches = re.findall(r"^Rail-Refresh-Countries:[ 	]*(.*)$", message, re.MULTILINE)
+    if not matches:
+        return None
+    if len(matches) != 1 or not re.fullmatch(r"[A-Z]{2}(?:[ 	]*,[ 	]*[A-Z]{2})*", matches[0].strip()):
+        raise ValueError("Rail-Refresh-Countries must be a comma-separated list of country codes")
+    return tuple(dict.fromkeys(code.strip() for code in matches[0].split(",")))
+
+
+def limit_manifest_datasets(manifest, selected):
+    if selected is None:
+        return
+    by_code = {dataset["country_code"]: dataset for dataset in manifest.get("datasets", [])}
+    invalid = [code for code in selected if not by_code.get(code, {}).get("enabled_for_mirroring")]
+    if invalid:
+        raise ValueError("No enabled GTFS source for " + ", ".join(invalid))
+    manifest["datasets"] = [by_code[code] for code in selected]
+
+
 def main():
     if not os.environ.get("GH_TOKEN"):
         raise SystemExit("GH_TOKEN is required")
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    selected = selected_push_countries()
+    limit_manifest_datasets(manifest, selected)
+    original_lu = copy.deepcopy(luxembourg_dataset(manifest))
+    if selected is not None:
+        print(f"Scoped refresh: {', '.join(selected)}", flush=True)
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
     for dataset in manifest.get("datasets", []):
         if not dataset.get("enabled_for_mirroring"):
@@ -1006,7 +1169,7 @@ def main():
             print(f"{dataset.get('country_code')}: FAILED - {exc}", file=sys.stderr)
     manifest["generated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
     run_gh(["release", "list", "--limit", "1"])
-    sync_manifest_to_main(manifest)
+    sync_manifest_to_main(manifest, original_lu, selected)
     print("GTFS refresh completed. Existing published datasets remain available when an upstream source fails.")
 
 

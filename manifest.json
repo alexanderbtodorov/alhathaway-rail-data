@@ -1240,24 +1240,41 @@
     {
       "country_code": "TR",
       "country_name": "Türkiye",
-      "status": "pending_source_terms_confirmation",
-      "enabled_for_mirroring": false,
-      "transport_scope": "TCDD passenger railway timetable; underlying data terms need confirmation.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Partial local coverage: Gaziray passenger commuter rail, Başpınar–Taşlıca, Gaziantep. Not a national Turkish timetable.",
       "source": {
-        "publisher": "TCDD Taşımacılık / community GTFS generator",
-        "page_url": "https://github.com/yasinkaraaslan/tcdd-gtfs",
-        "download_url": "https://raw.githubusercontent.com/yasinkaraaslan/tcdd-gtfs/main/output/tcdd.zip",
+        "publisher": "Gaziantep Metropolitan Municipality / GAZİULAŞ",
+        "page_url": "https://acikveri.gaziantep.bel.tr/dataset/toplu-ulasim-gtfs-verileri",
+        "download_url": "https://acikveri.gaziantep.bel.tr/dataset/12d26c98-edc5-4be3-8988-c753764b84f4/resource/b3254aa0-359e-4b7c-87a3-d5d56ad27353/download/attached_gtfs.zip",
         "format": "GTFS static ZIP",
         "timezone": "Europe/Istanbul",
+        "source_updated": "2026-08-20T06:41:00Z",
         "max_download_bytes": 50000000,
-        "note": "MIT covers the generator; do not assume it also licenses the underlying TCDD timetable data."
+        "check_interval_days": 1,
+        "transform": "rail_only",
+        "include_agency_ids": [
+          "1"
+        ],
+        "service_end_cap": "2027-01-17",
+        "note": "Validated against the GAZİULAŞ published route timetable in December 2026. The feed's nominal year-2100 service end is a placeholder, not a confirmed timetable. Review operator schedules before extending the capped window.",
+        "next_source": {
+          "publisher": "TCDD Taşımacılık / community GTFS generator",
+          "page_url": "https://github.com/yasinkaraaslan/tcdd-gtfs",
+          "download_url": "https://raw.githubusercontent.com/yasinkaraaslan/tcdd-gtfs/main/output/tcdd.zip",
+          "format": "GTFS static ZIP",
+          "timezone": "Europe/Istanbul",
+          "max_download_bytes": 50000000,
+          "note": "MIT covers the generator; do not assume it also licenses the underlying TCDD timetable data."
+        },
+        "service_start_floor": "2026-12-24"
       },
       "licence": {
-        "name": "Pending confirmation",
-        "identifier": null,
-        "url": null
+        "name": "Gaziantep Metropolitan Municipality Open Data Licence",
+        "identifier": "Gaziantep-Open-Data",
+        "url": "https://acikveri.gaziantep.bel.tr/en/license"
       },
-      "attribution": "Attribution pending confirmation of underlying timetable-data terms.",
+      "attribution": "Source: Gaziantep Metropolitan Municipality Open Data Portal / GAZİULAŞ – Toplu Ulaşım GTFS Verileri, Gaziantep Open Data Licence. Adapted by retaining Gaziray rail and limiting the timetable period.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
@@ -1477,15 +1494,14 @@
       "source": {
         "publisher": "ÖBB-Personenverkehr AG",
         "page_url": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
-        "download_url": "https://static.web.oebb.at/open-data/soll-fahrplan-gtfs/GTFS_Fahrplan_2026.zip",
+        "download_url": "https://static.web.oebb.at/open-data/soll-fahrplan-gtfs/GTFS_Fahrplan_2027.zip",
         "format": "GTFS static ZIP",
         "update_frequency": "annually",
         "timezone": "Europe/Vienna",
         "max_download_bytes": 200000000,
         "transform": "rail_only",
-        "service_end": "2026-12-12",
-        "note": "Current official ÖBB 2026 GTFS is valid through 12 December 2026. The 2027 MVO feed is identified as a broader next source, but it requires free manual registration and licence acceptance; see source.next_source. The current feed is automatically marked stale after expiry.",
-        "last_checked_at": "2026-12-23T11:32:23.184192+00:00",
+        "service_end": "2027-12-11",
+        "note": "Official ÖBB 2027 GTFS. Verified rail service from 13 December 2026 through 11 December 2027. Not all Austrian operators are included. The separate broader MVO source remains gated by account/licence acceptance.",
         "last_modified": "Fri, 12 Dec 2025 09:02:01 GMT",
         "next_source": {
           "publisher": "Mobilitätsverbünde Österreich OG",
@@ -1509,14 +1525,16 @@
           "last_checked_at": "2026-12-03T10:35:00Z"
         },
         "check_interval_days": 1,
-        "min_service_days": 30
+        "min_service_days": 30,
+        "service_start": "2026-12-13",
+        "source_updated": "2026-12-18"
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
         "identifier": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "attribution": "Source: ÖBB-Personenverkehr AG – GTFS Fahrplan – CC BY 4.0.",
+      "attribution": "Source: ÖBB-Personenverkehr AG – GTFS Fahrplan – CC BY 4.0. Adapted by filtering to rail services. The provider does not endorse this derived service.",
       "release_asset": {
         "tag": "gtfs-AT-20261202-d69f249d",
         "name": "gtfs-AT-20261202.zip",
@@ -1601,34 +1619,49 @@
     {
       "country_code": "HU",
       "country_name": "Hungary",
-      "status": "pending_access_request",
-      "enabled_for_mirroring": false,
-      "transport_scope": "MÁV passenger railway GTFS; official data is free of charge but access requires a company request.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Partial regional coverage: MÁV-HÉV suburban railway lines in Budapest and its surrounding region only. Not a national Hungarian train timetable.",
       "source": {
-        "publisher": "MÁV-csoport",
-        "page_url": "https://www.mavcsoport.hu/gtfs-igenybejelento",
-        "download_url": null,
+        "publisher": "BKK Zrt.",
+        "page_url": "https://opendata.bkk.hu/data-sources",
+        "download_url": "https://go.bkk.hu/api/static/v1/public-gtfs/budapest_gtfs.zip",
         "format": "GTFS static ZIP",
         "timezone": "Europe/Budapest",
-        "access_mode": "company_request_form",
-        "free_of_charge": true,
-        "note": "MÁV says its regularly updated GTFS timetable database is free, but its request form requires company name, address, contact person, phone and email. No automatic scraping or mirroring before access and terms are approved. MÁV has published its 2026/27 domestic public-service timetable, valid 13 December 2026 through 11 December 2027; the published PDF is not a substitute for GTFS.",
-        "official_timetable_2027": {
+        "max_download_bytes": 150000000,
+        "check_interval_days": 1,
+        "min_service_days": 7,
+        "transform": "rail_only",
+        "include_agency_ids": [
+          "HEV"
+        ],
+        "note": "Retain only BKK feed agency HEV. MÁV national service is not included.",
+        "next_source": {
           "publisher": "MÁV-csoport",
-          "title": "2026–2027. évi belföldi közszolgáltatási menetrend",
-          "published_on": "2026-12-02",
-          "valid_from": "2026-12-13",
-          "valid_through": "2027-12-11",
-          "url": "https://www.mavcsoport.hu/printpdf/210973",
-          "note": "Official timetable PDF is public, but this is not a GTFS feed. GTFS remains free of charge but requires a company request and confirmation of reuse conditions."
+          "page_url": "https://www.mavcsoport.hu/gtfs-igenybejelento",
+          "download_url": null,
+          "format": "GTFS static ZIP",
+          "timezone": "Europe/Budapest",
+          "access_mode": "company_request_form",
+          "free_of_charge": true,
+          "note": "MÁV says its regularly updated GTFS timetable database is free, but its request form requires company name, address, contact person, phone and email. No automatic scraping or mirroring before access and terms are approved. MÁV has published its 2026/27 domestic public-service timetable, valid 13 December 2026 through 11 December 2027; the published PDF is not a substitute for GTFS.",
+          "official_timetable_2027": {
+            "publisher": "MÁV-csoport",
+            "title": "2026–2027. évi belföldi közszolgáltatási menetrend",
+            "published_on": "2026-12-02",
+            "valid_from": "2026-12-13",
+            "valid_through": "2027-12-11",
+            "url": "https://www.mavcsoport.hu/printpdf/210973",
+            "note": "Official timetable PDF is public, but this is not a GTFS feed. GTFS remains free of charge but requires a company request and confirmation of reuse conditions."
+          }
         }
       },
       "licence": {
-        "name": "Pending confirmation",
-        "identifier": null,
-        "url": null
+        "name": "Creative Commons Attribution 4.0 International",
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "attribution": "Attribution and reuse conditions pending the MÁV data-access response.",
+      "attribution": "Data source: BKK Zrt., CC BY 4.0. Modified by filtering the BKK timetable to MÁV-HÉV suburban rail services.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
@@ -3367,25 +3400,38 @@
     {
       "country_code": "SE",
       "country_name": "Sweden",
-      "status": "pending_api_key",
-      "enabled_for_mirroring": false,
-      "transport_scope": "National GTFS Sweden 3 multimodal timetable, updated daily; includes railway services.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Swedish passenger rail services in the national Samtrafiken GTFS Sverige 2 dataset; other modes are excluded.",
       "source": {
         "publisher": "Samtrafiken / Trafiklab",
-        "page_url": "https://www.trafiklab.se/sv/api/gtfs-datasets/gtfs-sweden/",
-        "download_url": null,
+        "page_url": "https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/",
+        "catalogue_url": "https://data.samtrafiken.se/trafiklab/gtfs-sverige-2/",
+        "resolver": "samtrafiken_sverige2_archive",
         "format": "GTFS static ZIP",
-        "update_frequency": "daily",
         "timezone": "Europe/Stockholm",
-        "access_mode": "api_key_required",
-        "note": "Trafiklab requires an API key to download the national static dataset. Register for a key and confirm applicable data terms before automated mirroring."
+        "max_download_bytes": 120000000,
+        "check_interval_days": 1,
+        "min_service_days": 14,
+        "transform": "rail_only",
+        "note": "Select newest actual file from official keyless archive. Do not use the separately gated Sweden 3 API.",
+        "next_source": {
+          "publisher": "Samtrafiken / Trafiklab",
+          "page_url": "https://www.trafiklab.se/sv/api/gtfs-datasets/gtfs-sweden/",
+          "download_url": null,
+          "format": "GTFS static ZIP",
+          "update_frequency": "daily",
+          "timezone": "Europe/Stockholm",
+          "access_mode": "api_key_required",
+          "note": "Trafiklab requires an API key to download the national static dataset. Register for a key and confirm applicable data terms before automated mirroring."
+        }
       },
       "licence": {
-        "name": "Pending confirmation",
-        "identifier": null,
-        "url": null
+        "name": "CC0 1.0 Universal",
+        "identifier": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "attribution": "Attribution and reuse conditions pending Trafiklab access and licence confirmation.",
+      "attribution": "Source: Samtrafiken / Trafiklab – GTFS Sverige 2 (CC0 1.0). Modified by filtering to passenger rail services.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
@@ -3473,9 +3519,7 @@
         "transform": "rail_only",
         "min_service_days": 30,
         "check_interval_days": 1,
-        "source_updated": "2026-06-30",
-        "note": "Official regional dataset for Trenord and Malpensa Express. The current independently validated feed version covers 26 July 2026 through 12 December 2026 and is too close to expiry for publication under the 30-day safety rule. The pipeline checks daily for the next timetable version. Coverage is Lombardia only, not all of Italy. Only passenger rail routes are retained; any bus services in the source are excluded.",
-        "last_checked_at": "2026-12-20T10:18:45.112486+00:00"
+        "note": "Official Trenord regional dataset for Lombardia only, including Malpensa Express. Current rail service validated for 13 December 2026 through 11 December 2027. Keep this stable publisher URL to follow future versions; the final redirect is recorded in release metadata."
       },
       "licence": {
         "name": "Creative Commons Attribution 4.0 International",
@@ -3995,13 +4039,13 @@
     {
       "country_code": "SK",
       "country_name": "Slovakia",
-      "status": "pending_download_format_confirmation",
-      "enabled_for_mirroring": false,
-      "transport_scope": "ŽSR national passenger rail timetable; the published GTFS is filtered to passenger railway route types only.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Passenger rail services in the official ŽSR 2026/27 GTFS archive; includes Železničná spoločnosť Slovensko, RegioJet and Leo Express.",
       "source": {
         "publisher": "Železnice Slovenskej republiky (ŽSR)",
-        "page_url": "https://data.slovensko.sk/dataset/grafikon-vlakovej-dopravy-vo-formate-gtfs",
-        "download_url": "https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip",
+        "page_url": "https://data.slovensko.sk/datasety/ebeeedf1-aca2-451a-bdc0-35d536714888",
+        "download_url": "https://data.slovensko.sk/download?id=65f12583-ddfc-4363-a82f-371cf62dd4ec",
         "format": "GTFS static ZIP",
         "update_frequency": "when the national timetable changes; daily checks during the December timetable transition",
         "timezone": "Europe/Bratislava",
@@ -4009,14 +4053,15 @@
         "check_interval_days": 1,
         "min_service_days": 30,
         "transform": "rail_only",
-        "note": "The candidate direct ŽSR URL returned a 221,763-byte response that is not a ZIP/GTFS archive. The official data.gov.sk catalogue lists CC0 1.0, but the live download endpoint and current timetable format must be confirmed before enabling mirroring."
+        "note": "Official ŽSR archive of 18 December 2026. Its ZIP bytes are valid despite a generic Content-Type. This distribution explicitly uses CC BY 1.0, unlike the retired catalogue entry.",
+        "source_updated": "2026-12-18"
       },
       "licence": {
-        "name": "CC0 1.0 Universal (official data.gov.sk catalogue; attribution retained as a precaution)",
-        "identifier": "CC0-1.0",
-        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        "name": "Creative Commons Attribution 1.0",
+        "identifier": "CC-BY-1.0",
+        "url": "https://creativecommons.org/licenses/by/1.0/"
       },
-      "attribution": "Source: Železnice Slovenskej republiky (ŽSR), national GTFS dataset via data.gov.sk. CC0 1.0; attribution retained.",
+      "attribution": "Source: Železnice Slovenskej republiky – GTFS_ZSR_2026_12_18, Slovak National Open Data Portal, CC BY 1.0. Modified by filtering to rail services.",
       "last_attempt": null
     },
     {
