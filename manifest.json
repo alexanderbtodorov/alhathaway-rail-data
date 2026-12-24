@@ -790,24 +790,37 @@
     {
       "country_code": "FR",
       "country_name": "France",
-      "status": "pending_specific_conditions_review",
-      "enabled_for_mirroring": false,
-      "transport_scope": "SNCF Voyageurs TGV, Intercités and TER only; not the complete French rail network.",
+      "status": "source_verified_not_published",
+      "enabled_for_mirroring": true,
+      "transport_scope": "Partial regional coverage: Région Sud ZOU! passenger rail in Provence-Alpes-Côte d’Azur including named cross-border services. Not a national French timetable.",
       "source": {
-        "publisher": "SNCF Voyageurs / transport.data.gouv.fr",
-        "page_url": "https://transport.data.gouv.fr/datasets/horaires-sncf",
-        "download_url": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+        "publisher": "Région Provence-Alpes-Côte d’Azur / Région Sud",
+        "page_url": "https://transport.data.gouv.fr/datasets/trains-zou-en-provence-alpes-cote-dazur",
+        "download_url": "https://proxy-data.zou.maregionsud.fr/GTFS/GTFS_SIBR_zou_ferre_datasud.zip",
         "format": "GTFS static ZIP",
         "timezone": "Europe/Paris",
-        "max_download_bytes": 100000000,
-        "note": "Do not mirror until the ODbL-specific conditions and National Access Point republication requirements have been assessed."
+        "source_updated": "2026-12-24",
+        "max_download_bytes": 20000000,
+        "check_interval_days": 1,
+        "min_service_days": 7,
+        "transform": "rail_only",
+        "note": "Official ZOU! regional archive only. Includes the Transdev Intermétropole service; do not merge its separate feed (which would duplicate the corridor). Do not mix in the separate SNCF Voyageurs national distribution with its ODbL and PAN-specific derivative redistribution terms.",
+        "next_source": {
+          "publisher": "SNCF Voyageurs / transport.data.gouv.fr",
+          "page_url": "https://transport.data.gouv.fr/datasets/horaires-sncf",
+          "download_url": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+          "format": "GTFS static ZIP",
+          "timezone": "Europe/Paris",
+          "max_download_bytes": 100000000,
+          "note": "Do not mirror until the ODbL-specific conditions and National Access Point republication requirements have been assessed."
+        }
       },
       "licence": {
-        "name": "ODbL 1.0 plus specific conditions of use",
-        "identifier": "ODbL-1.0+PAN-specific-conditions",
-        "url": "https://doc.transport.data.gouv.fr/le-point-d-acces-national/cadre-juridique/conditions-dutilisation-des-donnees/licence-odbl"
+        "name": "Licence Ouverte / Open Licence 2.0",
+        "identifier": "Etalab-2.0",
+        "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
       },
-      "attribution": "SNCF Voyageurs / transport.data.gouv.fr – ODbL 1.0; publication pending review.",
+      "attribution": "Source: Région Provence-Alpes-Côte d’Azur / Région Sud – Trains ZOU!, Licence Ouverte 2.0. Modified by filtering to passenger rail services. Source publication 24 December 2026.",
       "release_asset": null,
       "previous_release_asset": null,
       "sha256": null,
@@ -1048,17 +1061,17 @@
         "max_download_bytes": 50000000,
         "check_interval_days": 1,
         "transform": "rail_only",
-        "note": "Rechecked 3 December 2026: HŽPP's official timetable page was last changed 25 November and still states the 2025/26 timetable ends 12 December 2026. Transitland's latest captured official GTFS version (fetched 27 November) contains 143 routes and service dates 8 December 2025–13 December 2026; no 2026/27 replacement is visible. The Croatian Open Data Portal identifies the dataset as public and refreshes the source daily, but does not state a licence in its dataset metadata; the default CC BY policy must be checked against the current dataset terms. Do not publish until a refreshed feed, licence basis and at least 30 days of service validity are verified.",
+        "note": "Current 2026/27 official HŽPP GTFS. Operator terms explicitly permit redistribution under the Croatian Open Licence (NN 67/17, Annex I) with attribution and independent-service notice.",
         "min_service_days": 30,
-        "last_checked_at": "2026-12-23T11:28:56.962486+00:00",
-        "last_modified": "Wed, 23 Dec 2026 01:01:48 GMT"
+        "last_modified": "Wed, 23 Dec 2026 01:01:48 GMT",
+        "licence_terms_url": "https://hzpp.hr/api/v1/repository/download/a36968de-b7ba-4699-a76e-6a9f24d665ee"
       },
       "licence": {
-        "name": "Creative Commons Attribution (CC BY), default data.gov.hr reuse licence",
-        "identifier": "CC-BY",
-        "url": "https://www.data.gov.hr/en/cesto-postavljana-pitanja"
+        "name": "Croatian Open Licence (Otvorena dozvola, NN 67/17, Annex I)",
+        "identifier": "HR-Open-Licence-NN-67-17",
+        "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2017_07_67_1577.html"
       },
-      "attribution": "Source: HŽ Putnički prijevoz d.o.o., via the Croatian Open Data Portal; CC BY. Adapted by filtering to railway routes. HŽPP does not endorse this derived service.",
+      "attribution": "Source: HŽ Putnički prijevoz d.o.o. GTFS timetable, https://www.hzpp.hr/en/timetable. Croatian Open Licence (NN 67/17, Annex I). Official timetable page changed 22 December 2026; archive checked daily. Adapted by filtering to passenger rail services. This is an independent service, not an official service of or endorsed by HŽPP.",
       "release_asset": {
         "tag": "gtfs-HR-20261223-b4f39865",
         "name": "gtfs-HR-20261223.zip",

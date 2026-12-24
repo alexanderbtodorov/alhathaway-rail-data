@@ -224,12 +224,10 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 ### Croatia — HR
 
-- Publisher: HŽ Putnički prijevoz d.o.o.
-- Dataset: [HŽPP timetable in GTFS format](https://m-data.gov.hr/ckan/en/dataset/vozni-red-h-putni-kog-prijevoza-u-gtfs-obliku).
-- Download: [HŽPP GTFS](https://www.hzpp.hr/GTFS_files.zip).
-- The Croatian Open Data Portal states that catalogued datasets default to a Creative Commons Attribution licence unless another licence is specified; reuse is permitted commercially and non-commercially with attribution. [Portal FAQ](https://www.data.gov.hr/en/cesto-postavljana-pitanja).
-- The currently discoverable 2025/26 archive has fewer than 30 days of service remaining. The pipeline checks daily and will publish only when a replacement timetable has at least 30 days of validity.
-- Planned attribution: **Source: HŽ Putnički prijevoz d.o.o., via the Croatian Open Data Portal; CC BY.**
+- Source: [HŽ Putnički prijevoz d.o.o. — official GTFS timetable](https://www.hzpp.hr/en/timetable), official page updated 22 December 2026; source checked daily.
+- [Operator terms](https://hzpp.hr/api/v1/repository/download/a36968de-b7ba-4699-a76e-6a9f24d665ee) permit redistribution under the [Croatian Open Licence (Otvorena dozvola, NN 67/17, Annex I)](https://narodne-novine.nn.hr/clanci/sluzbeni/2017_07_67_1577.html). The source is adapted by filtering to passenger rail.
+- This is not an official HŽPP application. Contact the navigator provider for problems with the navigator, and HŽPP for official travel information and transport complaints.
+
 
 ### Romania — RO
 
@@ -273,6 +271,11 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 - [Samtrafiken / Trafiklab GTFS Sverige 2](https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - Uses the newest verified file from the operator's keyless archive, filtered to passenger rail services.
 
+### France — FR (Région Sud only)
+
+- [Région Sud Trains ZOU! GTFS](https://transport.data.gouv.fr/datasets/trains-zou-en-provence-alpes-cote-dazur) uses [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Source distribution published 24 December 2026. Data adapted by filtering to rail services.
+- Separate from the national SNCF ODbL data and its specific terms.
+
 ### Slovakia — SK
 
 - [Železnice Slovenskej republiky (ŽSR) — 2026/27 GTFS](https://data.slovensko.sk/datasety/ebeeedf1-aca2-451a-bdc0-35d536714888), [official ZIP](https://data.slovensko.sk/download?id=65f12583-ddfc-4363-a82f-371cf62dd4ec).
@@ -283,7 +286,7 @@ A country is marked as published only after the source archive passes ZIP/GTFS v
 
 - **Serbia (RS):** the community [GTFS generator](https://gitlab.com/vekejsn/gtfs-generators) exposes a candidate feed for Srbija Voz, but no explicit redistribution licence for the underlying timetable data has been confirmed. The generator's software licence does not license the source timetable. [Official Srbija Voz planner](https://w3.srbvoz.rs/).
 - **Türkiye — national TCDD network:** the community TCDD GTFS generator does not grant redistribution rights for the underlying TCDD timetable data. The feed is not mirrored until the data owner confirms reuse. [Official TCDD planner](https://www.tcddtasimacilik.gov.tr/).
-- **France (FR):** SNCF timetable data is available under ODbL 1.0 plus specific National Access Point conditions. Those conditions include republication obligations for certain derived databases. It is not mirrored until a compliant publication path is confirmed. [Dataset](https://transport.data.gouv.fr/datasets/horaires-sncf) · [ODbL conditions](https://doc.transport.data.gouv.fr/le-point-d-acces-national/cadre-juridique/conditions-dutilisation-des-donnees/licence-odbl).
+- **France — national SNCF network:** SNCF timetable data is available under ODbL 1.0 plus specific National Access Point conditions. Those conditions include republication obligations for certain derived databases. It is not mirrored until a compliant publication path is confirmed. [Dataset](https://transport.data.gouv.fr/datasets/horaires-sncf) · [ODbL conditions](https://doc.transport.data.gouv.fr/le-point-d-acces-national/cadre-juridique/conditions-dutilisation-des-donnees/licence-odbl).
 - **Hungary — national MÁV network:** MÁV's GTFS database is free of charge, but access requires a company request and acceptance of the applicable terms. [Request form](https://www.mavcsoport.hu/gtfs-igenybejelento).
 - **United Kingdom (GB):** Rail timetable data requires free registration and annual licence acceptance, with additional terms. Registration and terms review are pending. [Rail timetables](https://data.europa.eu/data/datasets/rail-timetables).
 - **Montenegro (ME) and Bosnia and Herzegovina (BA):** the available community archive combines several countries and operators. Country-specific extraction and underlying operator redistribution rights are not yet confirmed.

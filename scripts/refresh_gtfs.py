@@ -894,7 +894,8 @@ def publish_dataset(dataset, today):
     dataset["validated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
     dataset["status"] = "published"
     dataset["last_attempt"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "published", "sha256": digest}
-    if not download_urls and code != "IT":
+    # Publisher redirects for these stable URLs are release metadata, not manual configuration.
+    if not download_urls and code not in {"IT", "FR"}:
         source["download_url"] = final_url
     source["last_checked_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
     source["last_modified"] = last_modified
