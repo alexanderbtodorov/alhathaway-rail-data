@@ -729,16 +729,49 @@ def release_asset_exists(asset):
         return False
 
 
+DELIVERY_ZIP_COMMENT = b"Al Hathaway GTFS archive"
+# European feeds served by the affected proxy; the independent BG feed is not in this workflow.
+TRANSPORT_SAFE_ZIP_COUNTRIES = frozenset("RO TR HR HU SK AT IT LU CZ FR SE".split())
+
+
+def transport_safe_zip(payload):
+    """Keep ZIP bytes intact through transports that strip trailing NULs."""
+    with io.BytesIO(payload) as output:
+        with zipfile.ZipFile(output, "a") as archive:
+            if not archive.comment.endswith(DELIVERY_ZIP_COMMENT):
+                previous = archive.comment
+                comment = previous + (b" | " if previous else b"") + DELIVERY_ZIP_COMMENT
+                if len(comment) > 65535:
+                    raise ValueError("ZIP comment is too long to add the delivery marker")
+                archive.comment = comment
+        return output.getvalue()
+
+
+def pull_verified_release_for_repack(asset, limit):
+    url = asset.get("url") or ""
+    if not re.fullmatch(
+        r"https://github[.]com/alexanderbtodorov/alhathaway-rail-data/releases/download/"
+        r"gtfs-[A-Z]{2}-[0-9]{8}-[a-f0-9]{8}/gtfs-[A-Z]{2}-[0-9]{8}[.]zip", url
+    ):
+        raise ValueError("Invalid existing GTFS release URL")
+    payload, _, _ = fetch_bytes(url, limit)
+    if len(payload) != asset.get("size_bytes") or hashlib.sha256(payload).hexdigest() != asset.get("sha256"):
+        raise ValueError("Existing release failed manifest size or SHA-256 verification")
+    return payload
+
+
 def publish_dataset(dataset, today):
     code = dataset["country_code"]
     source = dataset["source"]
     current = dataset.get("release_asset")
     previous = dataset.get("previous_release_asset")
     current_asset_exists = release_asset_exists(current)
+    use_transport_comment = code in TRANSPORT_SAFE_ZIP_COUNTRIES
+    upgrade_delivery = use_transport_comment and not (current or {}).get("archive_transport_comment")
 
     interval_days = int(source.get("check_interval_days", 0))
     last_checked = source.get("last_checked_at")
-    if interval_days and last_checked:
+    if interval_days and last_checked and not upgrade_delivery:
         checked_at = dt.datetime.fromisoformat(last_checked.replace("Z", "+00:00"))
         elapsed = (dt.datetime.now(dt.timezone.utc) - checked_at).total_seconds()
         today_for_interval = dt.datetime.now(dt.timezone.utc).date().isoformat()
@@ -754,58 +787,81 @@ def publish_dataset(dataset, today):
     transform_stats = {}
     download_urls = source.get("download_urls") or []
     nested_members = source.get("nested_gtfs_members") or []
-    if download_urls:
-        source_payloads, resolved_urls, modified_headers = [], [], []
-        nested_source_index = int(source.get("nested_gtfs_source_index", 0))
-        if nested_members and not (0 <= nested_source_index < len(download_urls)):
-            raise ValueError("nested_gtfs_source_index is outside the configured download_urls list")
-        for source_index, source_url in enumerate(download_urls):
-            print(f"{code}: downloading {source_url}", flush=True)
-            source_payload, resolved_url, modified = fetch_bytes(source_url, limit)
-            if nested_members and source_index == nested_source_index:
-                nested_payloads = extract_nested_gtfs(source_payload, nested_members)
-                source_payloads.extend(nested_payloads)
-                resolved_urls.append(
-                    resolved_url + " [members: " + ", ".join(nested_members) + "]"
-                )
-                print(f"{code}: extracted {len(nested_payloads)} nested GTFS source(s)", flush=True)
+    repacked = False
+    if upgrade_delivery and current_asset_exists and (
+        (current or {}).get("service_end", "") >= dt.date.fromisoformat(
+            f"{today[:4]}-{today[4:6]}-{today[6:]}"
+        ).isoformat()
+    ):
+        try:
+            if not current.get("source_url"):
+                raise ValueError("Existing release has no source attribution")
+            payload = pull_verified_release_for_repack(current, limit)
+            final_url = current["source_url"]
+            last_modified = current.get("source_last_modified")
+            source_update = current.get("source_updated")
+            transform_stats = current.get("transform_stats") or {
+                "merge": current.get("merge"), "rail_filter": current.get("rail_filter", {}),
+            }
+            repacked = True
+            print(f"{code}: repacking existing validated release for ZIP delivery", flush=True)
+        except Exception as exc:
+            print(f"{code}: verified repack unavailable ({exc}); refreshing the official source", flush=True)
+    if not repacked:
+        if download_urls:
+            source_payloads, resolved_urls, modified_headers = [], [], []
+            nested_source_index = int(source.get("nested_gtfs_source_index", 0))
+            if nested_members and not (0 <= nested_source_index < len(download_urls)):
+                raise ValueError("nested_gtfs_source_index is outside the configured download_urls list")
+            for source_index, source_url in enumerate(download_urls):
+                print(f"{code}: downloading {source_url}", flush=True)
+                source_payload, resolved_url, modified = fetch_bytes(source_url, limit)
+                if nested_members and source_index == nested_source_index:
+                    nested_payloads = extract_nested_gtfs(source_payload, nested_members)
+                    source_payloads.extend(nested_payloads)
+                    resolved_urls.append(
+                        resolved_url + " [members: " + ", ".join(nested_members) + "]"
+                    )
+                    print(f"{code}: extracted {len(nested_payloads)} nested GTFS source(s)", flush=True)
+                else:
+                    source_payloads.append(source_payload)
+                    resolved_urls.append(resolved_url)
+                modified_headers.append(modified or "not supplied")
+            if len(source_payloads) > 1:
+                payload, merge_stats = merge_gtfs_feeds(source_payloads)
+                transform_stats["merge"] = merge_stats
             else:
-                source_payloads.append(source_payload)
-                resolved_urls.append(resolved_url)
-            modified_headers.append(modified or "not supplied")
-        if len(source_payloads) > 1:
-            payload, merge_stats = merge_gtfs_feeds(source_payloads)
-            transform_stats["merge"] = merge_stats
+                payload = source_payloads[0]
+            final_url = "; ".join(resolved_urls)
+            last_modified = "; ".join(modified_headers)
+            source_update = None
+            print(f"{code}: downloaded and assembled {len(source_payloads)} GTFS source(s); merged size {len(payload)} bytes", flush=True)
         else:
-            payload = source_payloads[0]
-        final_url = "; ".join(resolved_urls)
-        last_modified = "; ".join(modified_headers)
-        source_update = None
-        print(f"{code}: downloaded and assembled {len(source_payloads)} GTFS source(s); merged size {len(payload)} bytes", flush=True)
-    else:
-        url, source_update = resolve_url(dataset)
-        print(f"{code}: downloading {url}", flush=True)
-        payload, final_url, last_modified = fetch_bytes(url, limit)
-        print(f"{code}: downloaded {len(payload)} bytes; validating", flush=True)
-    if nested_members and not download_urls:
-        nested_payloads = extract_nested_gtfs(payload, nested_members)
-        if len(nested_payloads) > 1:
-            payload, merge_stats = merge_gtfs_feeds(nested_payloads)
-            transform_stats["merge"] = merge_stats
-        else:
-            payload = nested_payloads[0]
-        print(
-            f"{code}: extracted {len(nested_payloads)} nested GTFS feed(s); "
-            f"merged size {len(payload)} bytes",
-            flush=True,
-        )
-    if source.get("transform") == "rail_only":
-        payload, rail_stats = filter_rail_gtfs(
-            payload, source.get("extra_rail_types", []), source.get("include_agency_ids", []),
-            source.get("include_agency_names", []), service_end_cap=source.get("service_end_cap"),
-            service_start_floor=source.get("service_start_floor"),
-        )
-        transform_stats["rail_filter"] = rail_stats
+            url, source_update = resolve_url(dataset)
+            print(f"{code}: downloading {url}", flush=True)
+            payload, final_url, last_modified = fetch_bytes(url, limit)
+            print(f"{code}: downloaded {len(payload)} bytes; validating", flush=True)
+        if nested_members and not download_urls:
+            nested_payloads = extract_nested_gtfs(payload, nested_members)
+            if len(nested_payloads) > 1:
+                payload, merge_stats = merge_gtfs_feeds(nested_payloads)
+                transform_stats["merge"] = merge_stats
+            else:
+                payload = nested_payloads[0]
+            print(
+                f"{code}: extracted {len(nested_payloads)} nested GTFS feed(s); "
+                f"merged size {len(payload)} bytes",
+                flush=True,
+            )
+        if source.get("transform") == "rail_only":
+            payload, rail_stats = filter_rail_gtfs(
+                payload, source.get("extra_rail_types", []), source.get("include_agency_ids", []),
+                source.get("include_agency_names", []), service_end_cap=source.get("service_end_cap"),
+                service_start_floor=source.get("service_start_floor"),
+            )
+            transform_stats["rail_filter"] = rail_stats
+    if use_transport_comment:
+        payload = transport_safe_zip(payload)
     if len(payload) < 1000 or payload[:2] != b"PK":
         raise ValueError("Source did not return a ZIP archive")
     stats = validate_gtfs(payload)
@@ -836,8 +892,11 @@ def publish_dataset(dataset, today):
         if previous and not release_asset_exists(previous):
             dataset["previous_release_asset"] = None
         dataset["status"] = "published"
+        if use_transport_comment:
+            current["archive_transport_comment"] = True
         dataset["last_attempt"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "unchanged", "sha256": digest}
-        source["last_checked_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        if not repacked:
+            source["last_checked_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
         print(f"{code}: unchanged; keeping {current.get('tag')}")
         return False
 
@@ -895,10 +954,13 @@ def publish_dataset(dataset, today):
     dataset["status"] = "published"
     dataset["last_attempt"] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "published", "sha256": digest}
     # Publisher redirects for these stable URLs are release metadata, not manual configuration.
-    if not download_urls and code not in {"IT", "FR"}:
-        source["download_url"] = final_url
-    source["last_checked_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
-    source["last_modified"] = last_modified
+    if use_transport_comment:
+        dataset["release_asset"]["archive_transport_comment"] = True
+    if not repacked:
+        if not download_urls and code not in {"IT", "FR"}:
+            source["download_url"] = final_url
+        source["last_checked_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        source["last_modified"] = last_modified
     print(f"{code}: published {tag} ({len(payload)} bytes; {stats['rail_route_count']} rail routes)")
     return True
 
